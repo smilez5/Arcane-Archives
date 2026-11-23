@@ -8,7 +8,7 @@
 #jump{position:fixed!important;right:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:110px;min-height:52px;z-index:6}
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.74</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75 shelf-alignment preview</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -458,25 +458,29 @@ const shelfFeet=new THREE.InstancedMesh(new THREE.CylinderGeometry(.115,.15,.16,
 const shelfFinials=new THREE.InstancedMesh(new THREE.SphereGeometry(.105,9,7),agedBronze,SHELVES*2);
 const shelfCrown=new THREE.InstancedMesh(new THREE.CylinderGeometry(.085,.085,2.36,10),walnut,SHELVES);
 const shelfPlinth=new THREE.InstancedMesh(new THREE.BoxGeometry(2.35,.12,.84),walnut,SHELVES);
+// All ornamental elements are authored in shelf-local coordinates.
+// This prevents unrotated crowns, feet, lips and pillars on curved/angled bays.
 for(let i=0;i<SHELVES;i++){
  const sh=shelves[i];
- const set=(mesh,index,x,y,z,rz=0)=>{
-   dummy.position.set(sh.x+(x-sh.x)*Math.cos(sh.angle)+(z-sh.z)*Math.sin(sh.angle),y,sh.z-(x-sh.x)*Math.sin(sh.angle)+(z-sh.z)*Math.cos(sh.angle));dummy.rotation.set(0,sh.angle,rz);dummy.scale.set(.87,.9,.9);
+ const set=(mesh,index,dx,dy,dz,rz=0)=>{
+   const a=sh.angle;
+   dummy.position.set(sh.x+dx*Math.cos(a)+dz*Math.sin(a),sh.y+dy,sh.z-dx*Math.sin(a)+dz*Math.cos(a));
+   dummy.rotation.set(0,a,rz);dummy.scale.set(.87,.9,.9);
    dummy.updateMatrix();mesh.setMatrixAt(index,dummy.matrix);
  };
- set(shelfInnerShadow,i,sh.x,sh.y,sh.z-.20);
- set(shelfCrown,i,sh.x,sh.y+1.37,sh.z+.46,Math.PI/2);
- set(shelfPlinth,i,sh.x,sh.y-1.31,sh.z+.17);
+ set(shelfInnerShadow,i,0,0,-.20);
+ set(shelfCrown,i,0,1.37,.46,Math.PI/2);
+ set(shelfPlinth,i,0,-1.31,.17);
  for(let j=0;j<2;j++){
-   const x=sh.x+(j?1.075:-1.075);
-   set(shelfPillars,i*2+j,x,sh.y,sh.z+.54);
-   set(shelfFeet,i*2+j,x,sh.y-1.37,sh.z+.47);
-   set(shelfFinials,i*2+j,x,sh.y+1.41,sh.z+.48);
+   const dx=j?1.075:-1.075;
+   set(shelfPillars,i*2+j,dx,0,.54);
+   set(shelfFeet,i*2+j,dx,-1.37,.47);
+   set(shelfFinials,i*2+j,dx,1.41,.48);
  }
  for(let j=0;j<5;j++){
-   const y=sh.y-1.13+j*.58;
-   set(shelfLip,i*5+j,sh.x,y,sh.z+.60,Math.PI/2);
-   set(shelfGoldBead,i*5+j,sh.x,y+.057,sh.z+.61,Math.PI/2);
+   const dy=-1.13+j*.58;
+   set(shelfLip,i*5+j,0,dy,.60,Math.PI/2);
+   set(shelfGoldBead,i*5+j,0,dy+.057,.61,Math.PI/2);
  }
 }
 for(const mesh of [shelfPillars,shelfInnerShadow,shelfLip,shelfGoldBead,shelfFeet,shelfFinials,shelfCrown,shelfPlinth]){
