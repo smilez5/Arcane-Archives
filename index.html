@@ -8,7 +8,7 @@
 #jump{position:fixed!important;right:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:110px;min-height:52px;z-index:6}
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75 shelf-alignment preview</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.1 collision repair</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -1349,6 +1349,36 @@ function bridgeZone(x,z){return Math.abs(x)>=BRIDGE_INNER&&Math.abs(x)<=BRIDGE_O
 function stairHeight(z){return GROUND_EYE+(UPPER_EYE-GROUND_EYE)*Math.max(0,Math.min(1,(STAIR_BOTTOM-z)/(STAIR_BOTTOM-STAIR_TOP)))}
 // Persist the player's exact viewpoint independently of the book-progress save.
 // Mobile Safari can reload a page when switching orientation or opening Control Center.
+// v0.9.75.1: physical case footprint and safe player recovery.
+// Shelves use their own rotated local axes; circular center-distance checks were too small.
+const PLAYER_RADIUS=.34;
+function shelfBlocksPlayer(px,pz,sh){
+ const dx=px-sh.x,dz=pz-sh.z,a=sh.angle;
+ const localX=dx*Math.cos(a)-dz*Math.sin(a);
+ const localZ=dx*Math.sin(a)+dz*Math.cos(a);
+ return Math.abs(localX)<1.19+PLAYER_RADIUS&&Math.abs(localZ)<.38+PLAYER_RADIUS;
+}
+function playerSpotClear(x,z,level){
+ if(!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>25.5||Math.abs(z)>26.0)return false;
+ for(const sh of shelves)if(sh.floor===level&&shelfBlocksPlayer(x,z,sh))return false;
+ return true;
+}
+function recoverPlayer(showMessage=true){
+ // Center of the entry hall, away from wall-mounted shelves and stairs.
+ const safe=[[0,18],[0,14],[0,10],[0,0]];
+ const dest=safe.find(([x,z])=>playerSpotClear(x,z,0))||[0,0];
+ camera.position.set(dest[0],GROUND_EYE,dest[1]);
+ upperLevel=false;stairTravel=false;ladderTravel=false;fallingFromBalcony=false;
+ jumpOffset=0;jumpVelocity=0;camera.rotation.set(0,Math.PI,0);
+ yaw=Math.PI;pitch=0;storePlayerPose();
+ if(showMessage)toast('Returned to a safe location. Your books and progress are preserved.');
+}
+function addUnstuckButton(){
+ const b=document.createElement('button');b.id='unstuck';b.textContent='↩ UNSTUCK';
+ b.style.cssText='position:fixed;right:10px;top:calc(132px + env(safe-area-inset-top));z-index:7;background:#32264e;border:1px solid #f1bf66;font-size:11px;padding:8px 12px';
+ b.onclick=()=>recoverPlayer();document.body.appendChild(b);
+}
+addUnstuckButton();
 const poseStorage='arcane_archives_player_pose_v1';
 function storePlayerPose(){
  try{localStorage.setItem(poseStorage,JSON.stringify({x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw,pitch,upperLevel,stairTravel,stamp:Date.now()}))}catch(e){}
@@ -1361,6 +1391,8 @@ try{
   camera.rotation.set(pitch,yaw,0);
  }
 }catch(e){}
+// Old saves can place the player behind a shelf. Recover without touching progression.
+if(!playerSpotClear(camera.position.x,camera.position.z,upperLevel?1:0))recoverPlayer(false);
 let lastPoseWrite=0;
 function suspendArchive(){storePlayerPose();resetJoy();lookId=null;prev=performance.now();}
 addEventListener('pagehide',suspendArchive);
@@ -1670,13 +1702,13 @@ function loop(now){
   const dz=(-Math.sin(yaw)*x-Math.cos(yaw)*z)*speed;
   const oldX=camera.position.x,oldZ=camera.position.z;
   function can(a,b){
-   if(Math.abs(a)>25.9||Math.abs(b)>26.1)return false;
+   if(Math.abs(a)>25.5||Math.abs(b)>26.0)return false;
    const onStairs=Math.abs(Math.abs(a)-16.8)<1.9&&b>5.8&&b<19.5;
    if(upperLevel&&!stairTravel&&!ladderTravel&&!fallingFromBalcony&&Math.abs(a)<19.6&&Math.abs(b)<22.8&&!onStairs&&!bridgeZone(a,b)){if(jumpOffset>.48&&jumpVelocity!==0){fallingFromBalcony=true;}else return false;}
    if(stairTravel&&!onStairs&&!bridgeZone(a,b))return false;
    // Wall shelving collision, while allowing approach to shelf faces.
    for(const sh of shelves){if(sh.floor!==Number(upperLevel||stairTravel&&camera.position.z<=STAIR_TOP))continue;
-    if(Math.hypot(a-sh.x,b-sh.z)<.65)return false;
+    if(shelfBlocksPlayer(a,b,sh))return false;
    }
    return true;
   }
@@ -1711,6 +1743,7 @@ function loop(now){
   camera.position.y+=(desired-camera.position.y)*Math.min(1,dt*12);
   if(Math.abs(camera.position.y-desired)<.05)ladderTravel=false;
  }
+ if(!stairTravel&&!ladderTravel&&!playerSpotClear(camera.position.x,camera.position.z,upperLevel?1:0))recoverPlayer(false);
  if(now-lastPoseWrite>900){lastPoseWrite=now;storePlayerPose();} abilityTick(abilityClock(),dt);bookwormTick(dt,now);animateLivingArchive(dt,now);animateBookFlights(dt);syncLoose();signTick+=dt;if(signTick>.55){signTick=0;refreshShelfNumbers()}hudTick+=dt;if(hudTick>.12){hudTick=0;updateHUD()}renderer.render(scene,camera)}refreshLoose();refreshShelfNumbers();updateHUD();requestAnimationFrame(loop);function resizeArchive(){const w=document.documentElement.clientWidth||innerWidth,h=innerHeight;camera.aspect=w/h;camera.fov=FIXED_FOV;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';}addEventListener('resize',resizeArchive);addEventListener('orientationchange',resizeArchive);window.visualViewport?.addEventListener('resize',resizeArchive);resizeArchive();statusBox.remove();
 } catch(error) {
  console.error('Arcane Archives startup failed:',error);
