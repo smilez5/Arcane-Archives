@@ -8,7 +8,7 @@
 #jump{position:fixed!important;right:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:110px;min-height:52px;z-index:6}
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.1 collision repair</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.2 ladder clearance</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -224,9 +224,12 @@ for(const side of [-1,1]){
  floorPanel(x,GALLERY_CENTER,4.85,6.9,.34,3.5);
  floorPanel(x,GALLERY_CENTER,6.35,3.5,.34,1.6);
 }
-for(const z of [-22.7,22.7]){
- for(const x of [-.55,.55])box(x,GALLERY_TOP/2,z,.11,GALLERY_TOP+.22,.13,railWood);
- for(let y=.32;y<GALLERY_TOP+.2;y+=.35)box(0,y,z,1.18,.075,.13,railGold);
+// v0.9.75.2: Offset both ladders to the right of the portal sightline.
+// Use one shared anchor for their visible geometry and climb interaction.
+const LADDER_X=4.5, LADDER_Z=22.7;
+for(const z of [-LADDER_Z,LADDER_Z]){
+ for(const offset of [-.55,.55])box(LADDER_X+offset,GALLERY_TOP/2,z,.11,GALLERY_TOP+.22,.13,railWood);
+ for(let y=.32;y<GALLERY_TOP+.2;y+=.35)box(LADDER_X,y,z,1.18,.075,.13,railGold);
 }
 // v0.9.62: illustrated celestial skylight and architectural coffered ceiling.
 // All geometry is decorative; navigation, raycasts, stairs, and saved progress are untouched.
@@ -1730,7 +1733,7 @@ function loop(now){
   }
   // Front and rear ladders: walk up to a ladder and hold forward to climb;
   // hold backward to descend when on the upper balcony.
-  const nearLadder=Math.abs(camera.position.x)<1.35&&Math.abs(Math.abs(camera.position.z)-22.7)<1.1;
+  const nearLadder=Math.abs(camera.position.x-LADDER_X)<1.35&&Math.abs(Math.abs(camera.position.z)-LADDER_Z)<1.1;
   if(nearLadder&&Math.abs(z)>.22){
    if(!upperLevel&&z>0){ladderTravel=true;upperLevel=true;toast('Climbed to the balcony')}
    else if(upperLevel&&z<0){ladderTravel=true;upperLevel=false;toast('Descended to the hall')}
