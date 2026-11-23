@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.74</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.79</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:none}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -8,7 +8,7 @@
 #jump{position:fixed!important;right:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:110px;min-height:52px;z-index:6}
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75 shelf-alignment preview</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.79 Oval Roof Upgrade</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -93,8 +93,19 @@ function archiveTexture(kind){
 const oakTexture=archiveTexture('wood'),masonryTexture=archiveTexture('stone'),floorTexture=archiveTexture('floor');
 const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.82}),wood=material(0x503075),gold=material(0xffca68),stone=new THREE.MeshStandardMaterial({map:masonryTexture,roughness:.98}),shelfMat=new THREE.MeshStandardMaterial({map:oakTexture,color:0xb6a48f,roughness:.78}),bookMats=[0xb96877,0x507b82,0x9b5742,0x6d548b,0x627f57,0xb38d4d,0x52649b,0x8b6755].map(material);
 function box(x,y,z,w,h,d,mat,parent=scene){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m}
-box(0,-.18,0,56,.3,60,stone);for(let x of [-28,28])box(x,6.4,0,.3,12.8,60,stone);for(let z of [-30,30])box(0,6.4,z,56,12.8,.3,stone);
-
+// v0.9.79: true elliptical shell; each wall segment is tangent to the ellipse.
+const OVAL_X=29.2,OVAL_Z=31.4,OVAL_SEGMENTS=144;
+function ovalPoint(t,rx=OVAL_X,rz=OVAL_Z){return {x:rx*Math.cos(t),z:rz*Math.sin(t)}}
+function ovalInside(x,z,rx=OVAL_X,rz=OVAL_Z){return (x*x)/(rx*rx)+(z*z)/(rz*rz)<=1}
+function ovalBand(rx,rz,y,width,height,mat,segments=OVAL_SEGMENTS){
+ for(let k=0;k<segments;k++){const a=2*Math.PI*k/segments,b=2*Math.PI*(k+1)/segments;
+ const p=ovalPoint(a,rx,rz),q=ovalPoint(b,rx,rz),len=Math.hypot(q.x-p.x,q.z-p.z);
+ const part=box((p.x+q.x)/2,y,(p.z+q.z)/2,len+.018,height,width,mat);
+ part.rotation.y=-Math.atan2(q.z-p.z,q.x-p.x);
+ }
+}
+box(0,-.18,0,63,.3,67,stone);
+ovalBand(OVAL_X,OVAL_Z,6.4,.35,12.8,stone);
 // v0.9.62: Initialize gallery elevations before window geometry uses them.
 const GALLERY_TOP=5.89,GALLERY_CENTER=5.72,UPPER_BASE=7.35,ROOF_RISE=2.1;
 // v0.9.26 Sunlit Gothic Windows: lightweight emissive glass and daylight pools.
@@ -105,42 +116,41 @@ const windowFrame=material(0x5b4139),windowLead=material(0xc7a56d);
 const sunlightMat=new THREE.MeshBasicMaterial({color:0xffdfa0,transparent:true,opacity:.115,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
 const sunbeamMat=new THREE.MeshBasicMaterial({color:0xffe2a6,transparent:true,opacity:.052,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
 const sunlightPatches=[],sunbeamMeshes=[];
-function addSunWindow(side,z,level){
-  const x=side*27.77,cy=level?9.35:2.38,glassHeight=2.48;
-  // Luminous glass set just inside the existing wall, with a lancet-style apex.
-  box(x,cy,z,.055,glassHeight,1.45,daylightGlass);
-  box(x-side*.065,cy,z,.012,glassHeight*.85,1.14,daylightCore);
-  for(const edge of [-.79,.79])box(x-side*.13,cy,z+edge,.18,glassHeight+.32,.14,windowFrame);
-  for(const edge of [-1.35,1.35])box(x-side*.13,cy+edge,z,.18,.13,1.75,windowFrame);
-  box(x-side*.16,cy,z,.19,.065,1.56,windowLead);
-  box(x-side*.16,cy+.56,z,.19,.055,1.56,windowLead);
-  box(x-side*.16,cy,z,.19,glassHeight+.12,.045,windowLead);
-  // Three small stained-glass jewels: a warm sun amid cool blue glass.
-  for(let k=-1;k<=1;k++){
-    const gem=new THREE.Mesh(new THREE.SphereGeometry(.12,7,6),
-      new THREE.MeshBasicMaterial({color:k===0?0xffe2a0:0x77cdd8,transparent:true,opacity:.85}));
-    gem.position.set(x-side*.18,cy+.88,z+k*.4);scene.add(gem);
-  }
-  // Elliptical shafts aimed diagonally toward the floor. No costly real-time shadows.
-  const start=new THREE.Vector3(x-side*.2,cy-.12,z);
-  const end=new THREE.Vector3(x-side*8.2,level?GALLERY_TOP+.03:.051,z+(side>0?-2.2:2.2));
-  const direction=new THREE.Vector3().subVectors(end,start),distance=direction.length();
-  const beam=new THREE.Mesh(new THREE.ConeGeometry(1.3,distance,8,1,true),sunbeamMat);
-  beam.position.copy(start).add(end).multiplyScalar(.5);
-  beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.clone().normalize());
-  // daylight stays diffuse
-  const patch=new THREE.Mesh(new THREE.CircleGeometry(2.5,24),sunlightMat);
-  patch.rotation.x=-Math.PI/2;
-  patch.scale.set(1,.48,1);
-  patch.position.set(end.x,level?GALLERY_TOP+.015:.057,end.z);
-  // no bright circular floor spotlight
+// v0.9.79: Every window is attached to the oval's tangent plane, not a legacy x-wall.
+// Each panel, mullion, arch and light pool shares the same local-to-world transform.
+function addSunWindow(theta,level){
+ const rx=OVAL_X-.32,rz=OVAL_Z-.32;
+ const x=rx*Math.cos(theta),z=rz*Math.sin(theta),cy=level?9.35:2.38;
+ const normal=new THREE.Vector3(Math.cos(theta)/rx,0,Math.sin(theta)/rz).normalize();
+ const tangent=new THREE.Vector3(-normal.z,0,normal.x);
+ const local=(u,y,depth=0)=>new THREE.Vector3(x+tangent.x*u-normal.x*depth,y,z+tangent.z*u-normal.z*depth);
+ const group=new THREE.Group();group.position.set(x,cy,z);
+ // Local X runs along the wall tangent; local Z points inward.
+ group.rotation.y=Math.atan2(-tangent.z,tangent.x);
+ scene.add(group);
+ const panel=(u,v,depth,w,h,d,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(u,v,depth);group.add(m);return m};
+ panel(0,0,.06,1.48,2.48,.055,daylightGlass);
+ panel(0,0,.09,1.13,2.1,.018,daylightCore);
+ for(const u of [-.79,.79])panel(u,0,.13,.14,2.8,.17,windowFrame);
+ for(const v of [-1.35,1.35])panel(0,v,.13,1.75,.14,.17,windowFrame);
+ panel(0,0,.19,1.55,.065,.08,windowLead);
+ panel(0,.56,.19,1.55,.055,.08,windowLead);
+ panel(0,0,.19,.05,2.55,.08,windowLead);
+ for(let k=-1;k<=1;k++){
+  const gem=new THREE.Mesh(new THREE.SphereGeometry(.12,7,6),new THREE.MeshBasicMaterial({color:k===0?0xffe2a0:0x77cdd8,transparent:true,opacity:.85}));
+  gem.position.set(k*.4,.88,.24);group.add(gem);
+ }
+ const crown=new THREE.Mesh(new THREE.TorusGeometry(.72,.06,6,20,Math.PI),windowLead);
+ crown.position.set(0,1.23,.19);group.add(crown);
+ // Subtle floor glow lies inside the oval; no rectangular-world-coordinate shafts.
+ const end=local(0,level?GALLERY_TOP+.02:.055,7.8);
+ const patch=new THREE.Mesh(new THREE.CircleGeometry(2.2,20),sunlightMat);
+ patch.rotation.x=-Math.PI/2;patch.scale.set(1,.52,1);patch.position.copy(end);scene.add(patch);
 }
-for(const z of [-20,-8,4,16])for(const side of [-1,1])for(const level of [0,1])addSunWindow(side,z,level);
-// Rounded ornamental crowns distinguish the windows from plain glowing rectangles.
-const archTrim=material(0xe7be7b);
-const lancet=new THREE.TorusGeometry(.72,.06,6,20,Math.PI);
-for(const z of [-20,-8,4,16])for(const side of [-1,1])for(const level of [0,1]){
- const arch=new THREE.Mesh(lancet,archTrim);arch.position.set(side*27.5,(level?9.35:2.38)+1.23,z);arch.rotation.y=Math.PI/2;scene.add(arch);
+// Evenly distributed bays around the perimeter; keep the stair approach unobstructed.
+for(let i=0;i<16;i++){
+ const theta=(i+.5)*Math.PI*2/16;
+ for(const level of [0,1])addSunWindow(theta,level);
 }
 // Ambient daylight softens the darker fantasy lighting without overexposing the archive.
 const jewelFill=new THREE.DirectionalLight(0x65dfff,.52);jewelFill.position.set(16,9,12);scene.add(jewelFill);
@@ -155,42 +165,38 @@ function floorPanel(x,y,z,w,h,d){const tex=floorTexture.clone();tex.needsUpdate=
 floorPanel(0,-.012,0,55,.08,58);
 const railWood=material(0x503a2b),railGold=material(0xc2a477);
 // Gallery walks extend over the side walls and around the ends; no center slab.
-for(const x of [-23.7,23.7])floorPanel(x,GALLERY_CENTER,0,7.6,.34,57);
-for(const z of [-26,26])floorPanel(0,GALLERY_CENTER,z,40,.34,6);
-// Gallery railings have a deliberate opening where each stair bridge joins the walkway.
-// Each rail segment is independent, so no beam or baluster crosses the entry.
-const LANDING_OPEN_MIN=3.0, LANDING_OPEN_MAX=7.55;
-for(const x of [-19.7,19.7]){
- for(const [start,end] of [[-22.9,LANDING_OPEN_MIN],[LANDING_OPEN_MAX,22.9]]){
-  const length=end-start,mid=(start+end)/2;
-  box(x,GALLERY_TOP+.98,mid,.16,.15,length,railWood);
-  box(x,GALLERY_TOP+.05,mid,.17,.13,length,railWood);
-  for(let z=start+.32;z<end-.15;z+=1.55)box(x,GALLERY_TOP+.52,z,.09,.94,.09,railGold);
+// Elliptical gallery made from annular sectors (no square corners or holes).
+function annularGallery(innerX,innerZ,outerX,outerZ,y,mat){
+ const vertices=[],indices=[],N=160;
+ for(let i=0;i<=N;i++){let t=i/N*Math.PI*2;
+  vertices.push(innerX*Math.cos(t),y,innerZ*Math.sin(t),outerX*Math.cos(t),y,outerZ*Math.sin(t));
  }
-  // Guard the actual landing perimeter, leaving the stair entry at z=6.2
-  // and the gallery doorway at x=+/-19.7 entirely unobstructed.
-  const side=Math.sign(x),landingInner=side*13.25,landingOuter=side*19.7;
-  function landingRail(ax,az,bx,bz){
-   const cx=(ax+bx)/2,cz=(az+bz)/2,len=Math.hypot(bx-ax,bz-az);
-   const alongX=Math.abs(bx-ax)>Math.abs(bz-az);
-   box(cx,GALLERY_TOP+.98,cz,alongX?len:.12,.15,alongX?.12:len,railWood);
-   box(cx,GALLERY_TOP+.05,cz,alongX?len:.12,.13,alongX?.12:len,railWood);
-   const n=Math.max(1,Math.ceil(len/1.4));
-   for(let k=0;k<=n;k++){
-    const t=k/n;
-    box(ax+(bx-ax)*t,GALLERY_TOP+.52,az+(bz-az)*t,.09,.94,.09,railGold);
-   }
-  }
-  landingRail(landingInner,3.08,landingOuter,3.08);
-  landingRail(landingInner,3.08,landingInner,6.18);
-  // The stair opening across z=7.15 must NOT have a railing: that rail
-  // previously cut straight across the walking path at the stair top.
-
+ for(let i=0;i<N;i++){let k=i*2;indices.push(k,k+2,k+1,k+1,k+2,k+3)}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();
+ const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:floorTexture,side:THREE.DoubleSide,roughness:.7}));scene.add(mesh);
 }
-for(const z of [-22.9,22.9]){
- box(0,GALLERY_TOP+.98,z,39.4,.15,.16,railWood);
- box(0,GALLERY_TOP+.05,z,39.4,.13,.16,railWood);
- for(let x=-19;x<=19;x+=1.55)box(x,GALLERY_TOP+.52,z,.09,.94,.09,railGold);
+annularGallery(21.8,23.9,29.0,31.2,GALLERY_TOP,plank);
+// Rounded inner balustrade, with openings at the two stair bridge approaches.
+function galleryRail(){const N=152;for(let i=0;i<N;i++){
+ const t=(i+.5)*Math.PI*2/N,p=ovalPoint(t,21.8,23.9);
+ // The east/west bridge approaches are intentionally unobstructed.
+ if(p.z>3.0&&p.z<8.1&&Math.abs(p.x)>19)continue;
+ const q=ovalPoint(t+Math.PI*2/N,21.8,23.9),len=Math.hypot(q.x-p.x,q.z-p.z);
+ const rail=box((p.x+q.x)/2,GALLERY_TOP+1.02,(p.z+q.z)/2,len+.025,.13,.12,railWood);
+ rail.rotation.y=-Math.atan2(q.z-p.z,q.x-p.x);
+ if(i%2===0)box(p.x,GALLERY_TOP+.52,p.z,.09,.96,.09,railGold);
+ }}galleryRail();
+// Bridges retain the proven straight staircase path and connect it to the curved gallery.
+for(const side of [-1,1]){
+ floorPanel(side*19.5,GALLERY_CENTER,6.2,9.1,.34,3.6);
+ // Edge guards run parallel to the bridge: never block the stair entrance.
+ // Leave a central 3.5m clear channel aligned with the staircase.
+ for(const z of [4.37,8.03]){
+  for(const xSegment of [side*14.3,side*22.3]){
+   const guard=box(xSegment,GALLERY_TOP+1.0,z,3.0,.12,.12,railWood);
+   for(const dx of [-1.35,1.35])box(xSegment+dx,GALLERY_TOP+.52,z,.1,.98,.1,railGold);
+  }
+ }
 }
 // Side stairways terminate at y=3.88 (exact gallery top), not in midair.
 const stairOak=new THREE.MeshStandardMaterial({map:oakTexture,roughness:.75});
@@ -223,6 +229,8 @@ for(const side of [-1,1]){
  // The stair's upper landing joins the gallery side by a flush wooden bridge.
  floorPanel(x,GALLERY_CENTER,4.85,6.9,.34,3.5);
  floorPanel(x,GALLERY_CENTER,6.35,3.5,.34,1.6);
+ // A solid flush threshold prevents a visual seam between top tread and landing.
+ floorPanel(x,GALLERY_CENTER,6.08,3.45,.34,.7);
 }
 for(const z of [-22.7,22.7]){
  for(const x of [-.55,.55])box(x,GALLERY_TOP/2,z,.11,GALLERY_TOP+.22,.13,railWood);
@@ -236,9 +244,17 @@ const ceilingInset=new THREE.MeshStandardMaterial({color:0x4c3023,roughness:.82,
 const ceilingBrass=new THREE.MeshStandardMaterial({color:0xf4bc64,metalness:.35,roughness:.32,emissive:0x8a4b16,emissiveIntensity:.22});
 const ceilingDark=material(0x26180f);
 const ceilingGlow=new THREE.MeshBasicMaterial({color:0xffd18a,side:THREE.DoubleSide});
-// Solid roof border: the blue above the central opening is glass, not outdoor sky.
-for(const side of [-1,1])box(side*25.5,ceilingY,0,5,.18,60,ceilingOak);
-for(const side of [-1,1])box(0,ceilingY,side*27.25,46,.18,5.5,ceilingOak);
+// v0.9.79: annular elliptical roof replaces rectangular roof border.
+function ovalRoofAnnulus(outerX,outerZ,innerX,innerZ,y,mat){
+ const shape=new THREE.Shape();
+ for(let i=0;i<=192;i++){const t=i*Math.PI*2/192;const x=outerX*Math.cos(t),z=outerZ*Math.sin(t);if(i===0)shape.moveTo(x,z);else shape.lineTo(x,z)}
+ const hole=new THREE.Path();
+ for(let i=192;i>=0;i--){const t=i*Math.PI*2/192;const x=innerX*Math.cos(t),z=innerZ*Math.sin(t);if(i===192)hole.moveTo(x,z);else hole.lineTo(x,z)}
+ shape.holes.push(hole);
+ const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape,12),mat);
+ mesh.rotation.x=Math.PI/2;mesh.position.y=y;scene.add(mesh);return mesh;
+}
+ovalRoofAnnulus(28.75,30.95,23.15,25.20,ceilingY,ceilingOak);
 // Make a richly illustrated glass atlas once, rather than dozens of costly materials.
 function celestialGlassTexture(){
  const c=document.createElement('canvas');c.width=1024;c.height=1024;
@@ -278,24 +294,16 @@ const galleryArt=new THREE.TextureLoader().load('./celestial-skylight.webp',
   undefined,()=>{console.warn('Using procedural celestial glass fallback')});
 // Basic material retains luminous blue and engraved gold when viewed from below.
 const skyGlass=new THREE.MeshBasicMaterial({map:celestialTex,color:0xe0efff,side:THREE.DoubleSide});
-const glassPlane=new THREE.Mesh(new THREE.PlaneGeometry(46,49),skyGlass);
-glassPlane.rotation.x=Math.PI/2;glassPlane.position.set(0,ceilingY-.035,0);scene.add(glassPlane);
-// A second, faint frosted layer prevents any remaining open-sky appearance.
-box(0,ceilingY+.075,0,46,.035,49,new THREE.MeshBasicMaterial({color:0x7194bd,side:THREE.DoubleSide}));
-// Inset gilded trim around the entire glass and warm carved timber framing.
-for(const x of [-23.02,23.02]){
- box(x,ceilingY-.18,0,.52,.37,49.7,ceilingDark);
- box(x,ceilingY-.40,0,.17,.07,49.7,ceilingBrass);
- box(x+(x>0?.34:-.34),ceilingY-.23,0,.10,.09,49.7,ceilingBrass);
+// Elliptical glass inset and matching backing, with no rectangular corners.
+function ovalGlass(rx,rz,y,mat){
+ const shape=new THREE.Shape();shape.absellipse(0,0,rx,rz,0,Math.PI*2,false,0);
+ const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape,96),mat);
+ mesh.rotation.x=Math.PI/2;mesh.position.set(0,y,0);scene.add(mesh);return mesh;
 }
-for(const z of [-24.52,24.52]){
- box(0,ceilingY-.18,z,46.7,.37,.52,ceilingDark);
- box(0,ceilingY-.40,z,46.7,.07,.17,ceilingBrass);
- box(0,ceilingY-.23,z+(z>0?.34:-.34),46.7,.09,.10,ceilingBrass);
-}
-// Golden mullions are below the glass and therefore visible from the balcony.
-for(let x of [-23,0,23]){box(x,ceilingY-.115,0,.20,.22,49,ceilingDark);box(x,ceilingY-.242,0,.065,.045,49,ceilingBrass)}
-for(let z of [-24.5,0,24.5]){box(0,ceilingY-.115,z,46,.22,.20,ceilingDark);box(0,ceilingY-.242,z,46,.045,.065,ceilingBrass)}
+ovalGlass(23.10,25.15,ceilingY-.035,skyGlass);
+ovalGlass(23.10,25.15,ceilingY+.075,new THREE.MeshBasicMaterial({color:0x7194bd,side:THREE.DoubleSide}));
+ovalBand(23.15,25.2,ceilingY-.24,.20,.13,ceilingBrass,144);
+ovalBand(23.42,25.48,ceilingY-.18,.22,.16,ceilingDark,144);
 // Shared hand-illustrated coffer texture: engraved walnut, concentric gilt frames,
 // botanical corner flourishes and a glowing eight-point star lamp.
 function cofferTexture(){
@@ -327,48 +335,35 @@ function ceilingCoffer(x,z,w,d){
  const ring=new THREE.Mesh(lampRing,ceilingBrass);ring.rotation.x=Math.PI/2;ring.position.set(x,ceilingY-.205,z);scene.add(ring);
  const lamp=new THREE.Mesh(new THREE.CircleGeometry(.30,16),lampStar);lamp.rotation.x=Math.PI/2;lamp.position.set(x,ceilingY-.215,z);scene.add(lamp);
 }
-// Coffers fit entirely within the solid border; no overlap with the glass.
-for(const side of [-1,1])for(let z=-26.5;z<=26.51;z+=6.5)ceilingCoffer(side*25.5,z,3.8,5.7);
-for(const side of [-1,1])for(let x=-19.5;x<=19.51;x+=6.5)ceilingCoffer(x,side*27.25,5.7,4.1);
+// Curved radial coffer bays fit the annular roof rather than forming square corners.
+for(let i=0;i<48;i++){
+ const t=i*2*Math.PI/48;
+ const p=ovalPoint(t,25.8,28.0);
+ const radial=Math.atan2(28.0*Math.cos(t),-25.8*Math.sin(t));
+ const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.6,3.3),cofferSurface);
+ panel.rotation.set(Math.PI/2,0,-radial);panel.position.set(p.x,ceilingY-.17,p.z);scene.add(panel);
+}
 // v0.9.62: sculptural illuminated glazing and fine metalwork. The full-size
 // celestial artwork is a genuine in-game texture, not a HUD image.
 const giltLight=new THREE.MeshBasicMaterial({color:0xffbc65,side:THREE.DoubleSide});
 const goldMetal=new THREE.MeshStandardMaterial({color:0xf5bd6e,metalness:.75,roughness:.23,emissive:0x4a2308,emissiveIntensity:.32});
 const edgeWarm=new THREE.MeshBasicMaterial({color:0xffd18a});
-// Fine concentric trim adds readable depth around the perimeter.
-for(const x of [-22.63,22.63]){
- box(x,ceilingY-.33,0,.075,.065,49.4,edgeWarm);
- box(x+(x>0?.20:-.20),ceilingY-.30,0,.06,.08,49.4,goldMetal);
-}
-for(const z of [-24.14,24.14]){
- box(0,ceilingY-.33,z,45.5,.065,.075,edgeWarm);
- box(0,ceilingY-.30,z+(z>0?.20:-.20),45.5,.08,.06,goldMetal);
-}
-// Gilded bosses at glass lattice intersections, using a single instanced draw.
-const bossPositions=[];
-for(let x of [-23,0,23])for(let z of [-24.5,0,24.5])bossPositions.push([x,z]);
-const bosses=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.19,0),goldMetal,bossPositions.length);
-const bossDummy=new THREE.Object3D();
-bossPositions.forEach(([x,z],i)=>{bossDummy.position.set(x,ceilingY-.31,z);bossDummy.scale.set(1,.44,1);bossDummy.updateMatrix();bosses.setMatrixAt(i,bossDummy.matrix)});
-bosses.instanceMatrix.needsUpdate=true;scene.add(bosses);
-// Luminous architectural cove: a low-cost, continuous line, not dozens of point lights.
-for(const x of [-26.96,26.96]){
- box(x,ceilingY-.55,0,.09,.075,56,edgeWarm);
- box(x,ceilingY-.48,0,.28,.08,56,goldMetal);
-}
-for(const z of [-29.3,29.3]){
- box(0,ceilingY-.55,z,53,.075,.09,edgeWarm);
- box(0,ceilingY-.48,z,53,.08,.28,goldMetal);
-}
+// Nested curved gilt trims replace the old straight lattice and corner bosses.
+ovalBand(23.0,25.0,ceilingY-.32,.09,.07,edgeWarm,144);
+ovalBand(23.6,25.6,ceilingY-.30,.08,.08,goldMetal,144);
+ovalBand(27.2,29.25,ceilingY-.55,.09,.08,edgeWarm,144);
+ovalBand(27.4,29.45,ceilingY-.48,.26,.09,goldMetal,144);
 // A small number of warm point lights reinforce the glow on the gallery walls.
 for(const z of [-18,0,18])for(const x of [-21,21]){
  const l=new THREE.PointLight(0xffc57a,7.0,23,2);
  l.position.set(x,11.8,z);scene.add(l);
 }
-// Small emissive strips make the upper shelves read as warmly illuminated.
+// Oval warm-light band follows the upper shelving perimeter.
 const warmTrim=new THREE.MeshBasicMaterial({color:0xffc77c});
-for(const x of [-27.25,27.25])box(x,12.13,0,.065,.065,55,warmTrim);
-for(const z of [-29.1,29.1])box(0,12.13,z,53,.065,.065,warmTrim);
+ovalBand(28.0,30.0,12.13,.065,.065,warmTrim,144);
+// Continuous elliptical crown moulding visually ties roof to the rounded shell.
+ovalBand(28.7,30.9,ceilingY-.42,.22,.13,ceilingBrass,144);
+ovalBand(28.9,31.1,ceilingY-.18,.34,.26,ceilingDark,144);
 const skylightFill=new THREE.HemisphereLight(0xfff4e5,0x82706a,1.65);scene.add(skylightFill);
 const softSun=new THREE.DirectionalLight(0xffe3b8,1.35);softSun.position.set(-12,24,-9);scene.add(softSun);
 // v0.9.62: decorative freestanding colonnades and arches removed for clear gallery sightlines.
@@ -380,22 +375,17 @@ for(let g=0;g<0;g++){const x=[-23,-18,-13,-8,8,13,18,23][g];for(const level of [
 const seriesColor=series=>new THREE.Color().setHSL(((series*0.61803398875)%1),.67+(series%4)*.055,.47+(series%3)*.065);
 const shelves=[],shelfGroup=new THREE.Group();scene.add(shelfGroup);
 const baseShelf=new THREE.BoxGeometry(2.18,2.46,.085),shelfMesh=new THREE.InstancedMesh(baseShelf,shelfMat,SHELVES),dummy=new THREE.Object3D();shelfGroup.add(shelfMesh);
-// 200 shelves per floor, 10 columns x 20 rows. Wide longitudinal aisles;
-// center columns moved away from the stairwell to leave an unobstructed route.
+// 100 bays per level, each with two vertically stacked shelf modules.
+// Tangent orientations follow the ellipse; every ornament and book shares the pose.
 const shelfXs=[];
 for(let i=0;i<SHELVES;i++){
- const floor=i>=200?1:0,local=i%200,wall=Math.floor(local/50),within=local%50,tier=within%2,slot=Math.floor(within/2);
- const along=(wall===1||wall===2?25.0-slot*2.07:-25.0+slot*2.07);
- let x,z,angle=0;
- if(wall===0){x=along;z=-27.2;angle=0;}
- else if(wall===1){x=along;z=27.2;angle=Math.PI;}
- else if(wall===2){x=-26.9;z=along;angle=Math.PI/2;}
- else{x=26.9;z=along;angle=-Math.PI/2;}
- // Sequential shelf numbering follows the perimeter clockwise: consecutive numbers share a vertical bay (lower then upper), then advance to the next bay.
- // Upper gallery cases are stacked with enough clearance for the complete frame, crown and feet.
-  // The previous .18-unit tier offset placed nearly identical bookcases inside one another.
-  const y = (floor ? UPPER_BASE : 1.29) + tier * 2.60;
- dummy.position.set(x,y,z);dummy.rotation.set(0,angle,0);dummy.scale.set(.87,.90,.90);dummy.updateMatrix();
+ const floor=i>=200?1:0,local=i%200,tier=local%2,bay=Math.floor(local/2);
+ const t=2*Math.PI*(bay+.5)/100;
+ const p=ovalPoint(t,27.9,30.0);
+ const tangent=Math.atan2(30.0*Math.cos(t),-27.9*Math.sin(t));
+ const angle=-tangent; // local +X follows ellipse tangent
+ const x=p.x,z=p.z,y=(floor?UPPER_BASE:1.29)+tier*2.60;
+ dummy.position.set(x,y,z);dummy.rotation.set(0,angle,0);dummy.scale.set(.79,.90,.90);dummy.updateMatrix();
  shelfMesh.setMatrixAt(i,dummy.matrix);shelves.push({x,y,z,floor,series:i,placed:0,angle});
 }
 shelfMesh.instanceMatrix.needsUpdate=true;
@@ -435,10 +425,10 @@ function refreshShelfNumbers(){
 // Thin brass shelves and vertical trim give the archive more depth without heavy textures.
 const shelfTrim=new THREE.InstancedMesh(new THREE.BoxGeometry(2.25,.075,.73),trim,SHELVES*2);
 for(let i=0;i<SHELVES;i++){let s=shelves[i];for(let j=0;j<2;j++){
-  dummy.position.set(s.x,s.y+(j?1.16:-1.16),s.z);dummy.rotation.set(0,s.angle,0);dummy.scale.set(.87,.9,.9);dummy.updateMatrix();shelfTrim.setMatrixAt(i*2+j,dummy.matrix)
+  dummy.position.set(s.x,s.y+(j?1.16:-1.16),s.z);dummy.rotation.set(0,s.angle,0);dummy.scale.set(.79,.9,.9);dummy.updateMatrix();shelfTrim.setMatrixAt(i*2+j,dummy.matrix)
 }}shelfTrim.instanceMatrix.needsUpdate=true;scene.add(shelfTrim);
 // Shelf frame, five horizontal shelves, and side posts: shared geometry + instancing.
-function addShelfDetail(geo,mat,count,position){const mesh=new THREE.InstancedMesh(geo,mat,count);for(let i=0;i<SHELVES;i++){const sh=shelves[i];for(let j=0;j<count/SHELVES;j++){const [dx,dy,dz]=position(j);dummy.position.set(sh.x+dx*Math.cos(sh.angle)+dz*Math.sin(sh.angle),sh.y+dy,sh.z-dx*Math.sin(sh.angle)+dz*Math.cos(sh.angle));dummy.rotation.set(0,sh.angle,0);dummy.scale.set(.87,.9,.9);dummy.updateMatrix();mesh.setMatrixAt(i*(count/SHELVES)+j,dummy.matrix)}}mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);return mesh}
+function addShelfDetail(geo,mat,count,position){const mesh=new THREE.InstancedMesh(geo,mat,count);for(let i=0;i<SHELVES;i++){const sh=shelves[i];for(let j=0;j<count/SHELVES;j++){const [dx,dy,dz]=position(j);dummy.position.set(sh.x+dx*Math.cos(sh.angle)+dz*Math.sin(sh.angle),sh.y+dy,sh.z-dx*Math.sin(sh.angle)+dz*Math.cos(sh.angle));dummy.rotation.set(0,sh.angle,0);dummy.scale.set(.79,.9,.9);dummy.updateMatrix();mesh.setMatrixAt(i*(count/SHELVES)+j,dummy.matrix)}}mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);return mesh}
 const shelfOak=new THREE.MeshStandardMaterial({map:oakTexture,roughness:.75}),shelfEdge=material(0xffca71);
 addShelfDetail(new THREE.BoxGeometry(2.3,.09,.78),shelfOak,SHELVES*5,j=>[0,-1.16+j*.58,.19]);
 addShelfDetail(new THREE.BoxGeometry(.11,2.62,.82),shelfOak,SHELVES*2,j=>[j?-1.12:1.12,0,.17]);
@@ -465,7 +455,7 @@ for(let i=0;i<SHELVES;i++){
  const set=(mesh,index,dx,dy,dz,rz=0)=>{
    const a=sh.angle;
    dummy.position.set(sh.x+dx*Math.cos(a)+dz*Math.sin(a),sh.y+dy,sh.z-dx*Math.sin(a)+dz*Math.cos(a));
-   dummy.rotation.set(0,a,rz);dummy.scale.set(.87,.9,.9);
+   dummy.rotation.set(0,a,rz);dummy.scale.set(.79,.9,.9);
    dummy.updateMatrix();mesh.setMatrixAt(index,dummy.matrix);
  };
  set(shelfInnerShadow,i,0,0,-.20);
@@ -518,7 +508,7 @@ batchOrnaments(new THREE.TorusGeometry(.13,.032,5,10),gold,crestPlaces);
 // Rotate the slot offset and the depth offset together to match the shelf's facing.
 function shelfBookPose(sh,slot,vertical=0,depth=.35){
  const row=Math.floor(slot/8),col=slot%8;
- const lateral=-.83+col*.235,a=sh.angle;
+ const lateral=(-.83+col*.235)*.79/.87,a=sh.angle;
  const y=sh.y-1.02+row*.59+vertical;
  return {x:sh.x+lateral*Math.cos(a)+depth*Math.sin(a),y,
  z:sh.z-lateral*Math.sin(a)+depth*Math.cos(a),angle:a};
@@ -1308,7 +1298,7 @@ function showSkills(tab=magicTab){magicTab=tab;
  if($('autoSort'))$('autoSort').onclick=()=>{inventory.sort((a,b)=>a-b);save();toast('Satchel sorted!');showSkills()};
 }
 let mapFloor=0,mapMode='progress';
-function mapXY(x,z){return [18+(x+27)/54*384,18+(z+27)/54*384]}
+function mapXY(x,z){return [18+(x+32)/64*384,18+(z+34)/68*384]}
 function mapView(){
  panel('Enchanted Archive Atlas',`<div class="mapTools"><button id="mapF0">Ground floor</button><button id="mapF1">Upper floor</button></div><div class="mapTools"><button id="mapProgress">Progress</button><button id="mapBooks">Loose books</button></div><canvas id="mapCanvas" width="420" height="420"></canvas><div id="mapInfo">Tap a shelf to inspect its series and collection progress.</div><p><small>🟡 You · 🟣 Stairs · 🟢 Complete · 🟠 Partial · 🔵 Empty · ◻ Reserve. Tap any shelf to see details. ${oracleSeries!==null&&abilityClock()<oracleUntil?'🟡 Oracle highlights missing volumes (both floors). ':''}${xpPerks.radar?'Book Radar active.':'Unlock Book Radar with XP to locate scattered books.'} ${xpPerks.compass?'Compass automatically follows the destination shelf of the first book displayed in your satchel.':'Unlock Waypoint Compass to track the first book in your satchel.'}</small></p>`);
  const ctx=$('mapCanvas').getContext('2d');ctx.fillStyle='#171525';ctx.fillRect(0,0,420,420);
@@ -1339,13 +1329,13 @@ function mapView(){
  };
 }
 $('map').onclick=()=>{mapFloor=floorNow();mapView()};
-$('help').onclick=()=>{panel('How to Play',`<p>A mischievous fairy scattered 12,800 books across this two-story archive. Restore all 400 thirty-two-volume series on 400 shelves.</p><p><b>Controls:</b> Left thumb joystick to move; right thumb drag to look. Both work simultaneously. Tap PICK UP or PLACE BOOK. Desktop: WASD + mouse drag + E, Space to jump. Mobile: tap JUMP to hop or vault the balcony railing.</p><p><b>Sorting:</b> Pick up to 10 books. Each book has a genre, series and volume (1–32). Find its numbered shelf and place volumes in any order. A complete series earns a skill point.</p><p><b>Keys:</b> Find 6 keys. The upstairs first chest opens with 3 keys and unlocks sprint. The second opens with all 6 and awards mega-jump access (jump physics not yet implemented).</p><p><b>Shelf Sight:</b> Spend 1 skill point in MAGIC to reveal nearby shelf numbers above bookcases. Spend 2 more to extend visibility.</p><p><b>Dropping:</b> Open SATCHEL and tap DROP BOOK. Books remain on the floor and can be recovered.</p><p><b>Progress:</b> Saved on this browser/device. v0.9.6 improves two-way staircase travel and retains precise crosshair targeting and shelf progress to the improved library layout; it remains a foundation build; decoration and navigation remain under development.</p><button id="restart">Reset all progress</button>`);const resetButton=$('content').querySelector('#restart');if(resetButton)resetButton.onclick=()=>{if(confirm('Erase all v0.7 progress?')){localStorage.removeItem(storage);localStorage.removeItem(poseStorage);location.reload()}}};
+$('help').onclick=()=>{panel('How to Play',`<p>A mischievous fairy scattered 12,800 books across this two-story archive. Restore all 400 thirty-two-volume series on 400 shelves.</p><p><b>Controls:</b> Left thumb joystick to move; right thumb drag to look. Both work simultaneously. Tap PICK UP or PLACE BOOK. Desktop: WASD + mouse drag + E, Space to jump. Mobile: tap JUMP to hop or vault the balcony railing.</p><p><b>Sorting:</b> Pick up to 10 books. Each book has a genre, series and volume (1–32). Find its numbered shelf and place volumes in any order. A complete series earns a skill point.</p><p><b>Keys:</b> Find 6 keys. The upstairs first chest opens with 3 keys and unlocks sprint. The second opens with all 6 and awards mega-jump access (jump physics not yet implemented).</p><p><b>Shelf Sight:</b> Spend 1 skill point in MAGIC to reveal nearby shelf numbers above bookcases. Spend 2 more to extend visibility.</p><p><b>Dropping:</b> Open SATCHEL and tap DROP BOOK. Books remain on the floor and can be recovered.</p><p><b>Progress:</b> Saved on this browser/device. v0.9.79 extends the bridge navigation zone into the curved balcony, opens the inner railings at both approaches, and adds flush staircase thresholds while preserving staircase travel and retains precise crosshair targeting and shelf progress to the improved library layout; it remains a foundation build; decoration and navigation remain under development.</p><button id="restart">Reset all progress</button>`);const resetButton=$('content').querySelector('#restart');if(resetButton)resetButton.onclick=()=>{if(confirm('Erase all v0.7 progress?')){localStorage.removeItem(storage);localStorage.removeItem(poseStorage);location.reload()}}};
 let stairTravel=false,upperLevel=false,ladderTravel=false,jumpVelocity=0,jumpOffset=0,jumpQueued=false,fallingFromBalcony=false;
 const jumpButton=document.createElement("button");jumpButton.id="jump";jumpButton.textContent="JUMP";jumpButton.style.cssText="position:fixed;right:12px;bottom:calc(235px + env(safe-area-inset-bottom));z-index:4;background:#66448c;border:1px solid #f1bf66;border-radius:28px;padding:14px 17px;touch-action:manipulation";document.body.appendChild(jumpButton);jumpButton.addEventListener("pointerdown",e=>{e.preventDefault();jumpQueued=true});window.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat){e.preventDefault();jumpQueued=true}});
 const GROUND_EYE=1.78,UPPER_EYE=GALLERY_TOP+1.78;
 const STAIR_TOP=6.2,STAIR_BOTTOM=19.0;
-const BRIDGE_INNER=13.3,BRIDGE_OUTER=20.35;
-function bridgeZone(x,z){return Math.abs(x)>=BRIDGE_INNER&&Math.abs(x)<=BRIDGE_OUTER&&z>=3.05&&z<=7.2;}
+const BRIDGE_INNER=13.3,BRIDGE_OUTER=24.0;
+function bridgeZone(x,z){return Math.abs(x)>=BRIDGE_INNER&&Math.abs(x)<=BRIDGE_OUTER&&z>=3.05&&z<=8.0;}
 function stairHeight(z){return GROUND_EYE+(UPPER_EYE-GROUND_EYE)*Math.max(0,Math.min(1,(STAIR_BOTTOM-z)/(STAIR_BOTTOM-STAIR_TOP)))}
 // Persist the player's exact viewpoint independently of the book-progress save.
 // Mobile Safari can reload a page when switching orientation or opening Control Center.
@@ -1670,9 +1660,9 @@ function loop(now){
   const dz=(-Math.sin(yaw)*x-Math.cos(yaw)*z)*speed;
   const oldX=camera.position.x,oldZ=camera.position.z;
   function can(a,b){
-   if(Math.abs(a)>25.9||Math.abs(b)>26.1)return false;
+   if(!ovalInside(a,b,28.1,30.2))return false;
    const onStairs=Math.abs(Math.abs(a)-16.8)<1.9&&b>5.8&&b<19.5;
-   if(upperLevel&&!stairTravel&&!ladderTravel&&!fallingFromBalcony&&Math.abs(a)<19.6&&Math.abs(b)<22.8&&!onStairs&&!bridgeZone(a,b)){if(jumpOffset>.48&&jumpVelocity!==0){fallingFromBalcony=true;}else return false;}
+   if(upperLevel&&!stairTravel&&!ladderTravel&&!fallingFromBalcony&&ovalInside(a,b,21.8,23.9)&&!onStairs&&!bridgeZone(a,b)){if(jumpOffset>.48&&jumpVelocity!==0){fallingFromBalcony=true;}else return false;}
    if(stairTravel&&!onStairs&&!bridgeZone(a,b))return false;
    // Wall shelving collision, while allowing approach to shelf faces.
    for(const sh of shelves){if(sh.floor!==Number(upperLevel||stairTravel&&camera.position.z<=STAIR_TOP))continue;
@@ -1692,7 +1682,7 @@ function loop(now){
      &&Math.abs(camera.position.x)<19.65&&camera.position.z>=STAIR_TOP-.12&&dz>0)stairTravel=true;
   if(stairTravel){
    if(camera.position.z>=STAIR_BOTTOM-.12){stairTravel=false;upperLevel=false;}
-   else if(Math.abs(camera.position.x)>=19.65&&camera.position.z<=7.2){
+   else if(Math.abs(camera.position.x)>=19.65&&camera.position.z<=8.0){
     stairTravel=false;upperLevel=true;
    }
   }
