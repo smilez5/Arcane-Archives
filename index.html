@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.3</title><style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:none}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.4</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
 #buttons{left:12px;right:auto;bottom:calc(144px + env(safe-area-inset-bottom));width:188px;max-width:calc(50vw - 15px);grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;z-index:5}
@@ -8,7 +8,8 @@
 #jump{position:fixed!important;right:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:110px;min-height:52px;z-index:6}
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.3 · Living Archive</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+#joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.4 · Touch Recovery</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -43,8 +44,6 @@ let placed=new Set((saved.placed||[]).filter(x=>Number.isInteger(x)&&x>=0&&x<TOT
 const save=()=>{try{localStorage.setItem(storage,JSON.stringify({placed:[...placed],inventory,skill,xp,xpSpent,xpPerks,points,keys:[...keys],chests:[...chests],dropped,bookwormElapsed,bookwormTrips}))}catch{toast('Save storage full; progress may not persist')}};
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb9ca);scene.fog=new THREE.Fog(0x9bb9ca,65,135);const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.07,130),renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.3));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.20;renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);renderer.domElement.style.touchAction='none';renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';
 for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,e=>e.preventDefault(),{passive:false});
-renderer.domElement.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-renderer.domElement.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 const FIXED_FOV=72;renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();statusBox.style.display='block';statusBox.textContent='3D graphics context lost. Reload this page to restore the library.'});camera.rotation.order='YXZ';camera.position.set(0,1.78,18.0);const lanternLight=new THREE.PointLight(0xffd58a,0,12,2);scene.add(lanternLight);
 scene.add(new THREE.HemisphereLight(0xf2f2ed,0x5d4b43,1.7));for(let z of [-20,0,20]){let l=new THREE.PointLight(0xe7c6a0,19,35);l.position.set(0,5,z);scene.add(l)};
 // v0.9.26: deterministic hand-painted procedural materials; no remote textures.
@@ -852,9 +851,125 @@ archiveMotes.frustumCulled=false;
 const keyObjs=[];for(let k=0;k<6;k++){let x=-21+(k%3)*21,z=-18+Math.floor(k/3)*36,mesh=box(x,.28,z,.32,.18,.15,gold);mesh.rotation.z=.4;mesh.visible=!keys.has(k);keyObjs.push({mesh,x,z,k})}
 const chestObjs=[];for(let k=0;k<2;k++){let x=k?20:-20,z=-22,mesh=box(x,4.18,z,1,.75,.7,gold);mesh.visible=!chests.has(k);chestObjs.push({mesh,x,z,k})}
 // The detailed oak staircase above is the only visible stair geometry.
-let yaw=0,pitch=0,joyId=null,lookId=null,jx=0,jy=0,lookX=0,lookY=0;const joy=$('joy'),knob=$('knob');function resetJoy(){joyId=null;jx=jy=0;knob.style.transform='translate(0,0)';joy.style.opacity='.35'}function joyMove(e){let r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,max=r.width*.29,len=Math.hypot(dx,dy);if(len>max){dx*=max/len;dy*=max/len}jx=dx/max;jy=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}
-joy.addEventListener('pointerdown',e=>{if(joyId!==null)return;joyId=e.pointerId;joy.setPointerCapture(e.pointerId);joy.style.opacity='.9';joyMove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});for(let t of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(t,e=>{if(e.pointerId===joyId)resetJoy()});
-renderer.domElement.addEventListener('pointerdown',e=>{if($('panel').style.display==='block')return;if(e.clientX<innerWidth*.42&&e.clientY>innerHeight*.4&&joyId===null){joyId=e.pointerId;renderer.domElement.setPointerCapture(e.pointerId);joyMove(e)}else if(lookId===null){lookId=e.pointerId;lookX=e.clientX;lookY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)}});renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId===joyId){joyMove(e);return}if(e.pointerId!==lookId)return;yaw-=(e.clientX-lookX)*.004;pitch=Math.max(-1.25,Math.min(1.25,pitch-(e.clientY-lookY)*.0035));lookX=e.clientX;lookY=e.clientY});for(let t of ['pointerup','pointercancel','lostpointercapture'])renderer.domElement.addEventListener(t,e=>{if(e.pointerId===joyId)resetJoy();if(e.pointerId===lookId)lookId=null});const keysDown={};addEventListener('keydown',e=>{keysDown[e.code]=true;if(e.code==='KeyE')interact()});addEventListener('keyup',e=>keysDown[e.code]=false);
+// BEGIN CONTROL RECOVERY v0.9.75.4
+let yaw=0,pitch=0,joyId=null,lookId=null,jx=0,jy=0,lookX=0,lookY=0;
+const joy=$('joy'),knob=$('knob'),controlCanvas=renderer.domElement,keysDown={};
+let joyOriginX=0,joyOriginY=0,joyRadius=1;
+const pointerCaptures=new Map();
+const nativeTouchInput=('ontouchstart' in window)||(typeof window.TouchEvent==='function'&&navigator.maxTouchPoints>0);
+const inputBlocked=()=>document.hidden||$('panel').style.display==='block';
+const coordValid=p=>Number.isFinite(p.clientX)&&Number.isFinite(p.clientY);
+function resetJoy(){joyId=null;jx=jy=0;knob.style.transform='translate(0,0)';joy.style.opacity='.35'}
+function resetLook(){lookId=null;lookX=lookY=0}
+function dropCapture(id){
+ const owner=pointerCaptures.get(id);pointerCaptures.delete(id);
+ if(owner)try{if(owner.el.hasPointerCapture(owner.pointerId))owner.el.releasePointerCapture(owner.pointerId)}catch{}
+}
+function releaseControl(id){
+ if(id===joyId)resetJoy();
+ if(id===lookId)resetLook();
+ dropCapture(id);
+}
+function joyMove(p){
+ if(!coordValid(p))return;
+ let dx=p.clientX-joyOriginX,dy=p.clientY-joyOriginY,len=Math.hypot(dx,dy);
+ if(len>joyRadius){dx*=joyRadius/len;dy*=joyRadius/len}
+ jx=dx/joyRadius;jy=dy/joyRadius;
+ // A small dead zone suppresses thumb drift without changing full-speed travel.
+ if(Math.hypot(jx,jy)<.065)jx=jy=0;
+ knob.style.transform=`translate(${jx*joyRadius}px,${jy*joyRadius}px)`;
+}
+function beginControl(id,p,target,isTouch){
+ if(inputBlocked()||!coordValid(p)||id===joyId||id===lookId)return false;
+ const onJoy=joy.contains(target),onWorld=target===controlCanvas;
+ if(!onJoy&&!onWorld)return false; // Buttons, panel, and map never acquire either control.
+ const moveZone=onJoy||(isTouch&&p.clientX<innerWidth*.42&&p.clientY>innerHeight*.4);
+ if(moveZone){
+  if(joyId!==null)return false; // Never let an extra movement finger become the look finger.
+  const r=joy.getBoundingClientRect();
+  joyRadius=Math.max(1,r.width*.29);
+  joyOriginX=onJoy?r.left+r.width/2:p.clientX;
+  joyOriginY=onJoy?r.top+r.height/2:p.clientY;
+  joyId=id;joy.style.opacity='.9';joyMove(p);return true;
+ }
+ if(lookId!==null)return false;
+ lookId=id;lookX=p.clientX;lookY=p.clientY;return true;
+}
+function moveControl(id,p){
+ if(inputBlocked()||!coordValid(p))return false;
+ if(id===joyId){joyMove(p);return true}
+ if(id!==lookId)return false;
+ yaw-=(p.clientX-lookX)*.004;
+ pitch=Math.max(-1.25,Math.min(1.25,pitch-(p.clientY-lookY)*.0035));
+ lookX=p.clientX;lookY=p.clientY;return true;
+}
+function neutralizeArchiveInput(){
+ const owners=[joyId,lookId,...pointerCaptures.keys()];
+ resetJoy();resetLook();
+ for(const id of owners)dropCapture(id);
+ for(const key of Object.keys(keysDown))delete keysDown[key];
+ jumpQueued=false;
+}
+const touchKey=t=>'t:'+t.identifier;
+const pointerKey=e=>'p:'+e.pointerId;
+function reconcileTouches(touches){
+ const live=new Set(Array.from(touches,touchKey));
+ for(const id of [joyId,lookId])if(typeof id==='string'&&id.startsWith('t:')&&!live.has(id))releaseControl(id);
+}
+function touchControl(e){
+ // Native TouchEvents use persistent contact IDs independently of Safari pointer capture.
+ // The complete active list repairs stale ownership if an end/cancel event was missed.
+ reconcileTouches(e.touches);
+ if(inputBlocked()){neutralizeArchiveInput();return}
+ let handled=false,gameSurface=false;
+ for(const t of e.changedTouches){
+  const id=touchKey(t);
+  if(e.type==='touchstart'){
+   releaseControl(id); // A new contact may reuse an identifier after an interrupted gesture.
+   gameSurface=gameSurface||joy.contains(t.target)||t.target===controlCanvas;
+   handled=beginControl(id,t,t.target,true)||handled;
+  }else if(e.type==='touchmove'){
+   handled=moveControl(id,t)||handled;
+  }else{
+   handled=(id===joyId||id===lookId)||handled;releaseControl(id);
+  }
+ }
+ // Never prevent menu/button taps, including a third finger tapping JUMP.
+ if(e.cancelable&&(e.type==='touchstart'?gameSurface:e.type==='touchmove'&&handled))e.preventDefault();
+}
+if(nativeTouchInput){
+ for(const type of ['touchstart','touchmove','touchend','touchcancel'])
+  window.addEventListener(type,touchControl,{capture:true,passive:false});
+}
+function pointerControl(e){
+ if(nativeTouchInput&&e.pointerType==='touch')return; // Exactly one input stream per contact.
+ const id=pointerKey(e),isTouch=e.pointerType==='touch';
+ if(e.type==='pointerdown'){
+  if(!isTouch&&e.button!==0)return;
+  // A mouse/pen cannot have two active contacts with the same pointer id.
+  releaseControl(id);
+  if(!beginControl(id,e,e.target,isTouch))return;
+  const el=joy.contains(e.target)?joy:controlCanvas;
+  try{el.setPointerCapture(e.pointerId);pointerCaptures.set(id,{el,pointerId:e.pointerId})}catch{} // Global events remain active without capture.
+ }else if(e.type==='pointermove'){
+  if(!isTouch&&e.buttons===0){releaseControl(id);return}
+  moveControl(id,e);
+ }else if(e.type==='lostpointercapture'){
+  // Ignore delayed loss events for a capture that has already been reacquired.
+  const owner=pointerCaptures.get(id);
+  if(!owner||owner.el!==e.target)return;
+  try{if(owner.el.hasPointerCapture(owner.pointerId))return}catch{}
+  releaseControl(id);
+ }else releaseControl(id);
+}
+for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])
+ window.addEventListener(type,pointerControl,{capture:true});
+window.addEventListener('keydown',e=>{
+ if(inputBlocked()||e.target?.matches?.('input,textarea,select,[contenteditable="true"]'))return;
+ keysDown[e.code]=true;if(e.code==='KeyE'&&!e.repeat)interact();
+});
+window.addEventListener('keyup',e=>delete keysDown[e.code]);
+// END CONTROL RECOVERY
 
 // Arcane Archives Mystical Fantasy Audio — Web Audio, no external sound files.
 const audioPrefs=(()=>{try{return {...{music:55,effects:70,ambience:35,mute:false},...JSON.parse(localStorage.getItem('arcane_audio_v1')||'{}')}}catch{return {music:55,effects:70,ambience:35,mute:false}}})();
@@ -1197,7 +1312,7 @@ function animateFairy(now){
 function awardRow(){audioCue('complete');xp+=25;points+=1;toast('✨ Series complete! +25 XP · +1 skill point')}
 function placeBook(id,shelfId){if(shelfId>=SERIES||catalog[id].series!==shelfId){triggerFairy();return false}/* Any volume may be shelved in its matching series, regardless of order. */if(placed.has(id)){toast('That volume is already shelved.');return false}const sh=shelves[shelfId];flyBook(id,'shelf',{x:camera.position.x,y:camera.position.y-.32,z:camera.position.z});placed.add(id);inventory.splice(inventory.indexOf(id),1);spineMesh.setColorAt(id,shelfLeatherTint(id));spineMesh.instanceColor.needsUpdate=true;updateBindingBands(id);const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;const gainedXP=shelfCount*2+perkRank('fortune')*2;audioCue('shelf',shelfCount);xp+=gainedXP;if(shelfCount===VOLUMES){awardRow();toast(`Shelved ${name(id)} · 32/32 · +${gainedXP+25} XP · +1 SP · Series complete!`)}else toast(`Shelved ${name(id)} · ${shelfCount}/${VOLUMES} · +${gainedXP} XP`);save();return true}
 function interact(){if($('panel').style.display==='block')return;let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:.16+(t.id%3)*.06,z:t.obj.z});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done)refreshLoose()}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${keys.size}/6`)}else if(t.type==='chest'){if(keys.size<3+t.id*3){toast(`Need ${3+t.id*3} hidden keys to open this chest`);return}chests.add(t.id);t.obj.mesh.visible=false;save();toast(t.id===0?'Sprint unlocked! Movement speed increased.':'Mega-jump chest opened! Jump is now available.') }updateHUD()}
-$('act').onclick=interact;function panel(title,html){$('panelTitle').textContent=title;$('content').innerHTML=html;$('panel').style.display='block';resetJoy();lookId=null}function close(){ $('panel').style.display='none'}$('close').onclick=close;
+$('act').onclick=interact;function panel(title,html){neutralizeArchiveInput();$('panelTitle').textContent=title;$('content').innerHTML=html;$('panel').style.display='block'}function close(){neutralizeArchiveInput();$('panel').style.display='none'}$('close').onclick=close;
 function dropBook(id){if(!inventory.includes(id))return;let forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw);let x=Math.max(-25.5,Math.min(25.5,camera.position.x+forwardX*1.4)),z=Math.max(-27.5,Math.min(27.5,camera.position.z+forwardZ*1.4));const safe=findSafeDrop(x,z,id);if(!safe){toast('No clear space to drop that book here');return}dropped[id]=safe;inventory.splice(inventory.indexOf(id),1);active=0;save();refreshLoose();toast('Dropped '+name(id));openSatchel()}
 let satchelView='series';
 function satchelList(){
@@ -1344,7 +1459,7 @@ function mapView(){
 $('map').onclick=()=>{mapFloor=floorNow();mapView()};
 $('help').onclick=()=>{panel('How to Play',`<p>A mischievous fairy scattered 12,800 books across this two-story archive. Restore all 400 thirty-two-volume series on 400 shelves.</p><p><b>Controls:</b> Left thumb joystick to move; right thumb drag to look. Both work simultaneously. Tap PICK UP or PLACE BOOK. Desktop: WASD + mouse drag + E, Space to jump. Mobile: tap JUMP to hop or vault the balcony railing.</p><p><b>Sorting:</b> Pick up to 10 books. Each book has a genre, series and volume (1–32). Find its numbered shelf and place volumes in any order. A complete series earns a skill point.</p><p><b>Keys:</b> Find 6 keys. The upstairs first chest opens with 3 keys and unlocks sprint. The second opens with all 6 and awards mega-jump access (jump physics not yet implemented).</p><p><b>Shelf Sight:</b> Spend 1 skill point in MAGIC to reveal nearby shelf numbers above bookcases. Spend 2 more to extend visibility.</p><p><b>Dropping:</b> Open SATCHEL and tap DROP BOOK. Books remain on the floor and can be recovered.</p><p><b>Progress:</b> Saved on this browser/device. v0.9.6 improves two-way staircase travel and retains precise crosshair targeting and shelf progress to the improved library layout; it remains a foundation build; decoration and navigation remain under development.</p><button id="restart">Reset all progress</button>`);const resetButton=$('content').querySelector('#restart');if(resetButton)resetButton.onclick=()=>{if(confirm('Erase all v0.7 progress?')){localStorage.removeItem(storage);localStorage.removeItem(poseStorage);location.reload()}}};
 let stairTravel=false,upperLevel=false,ladderTravel=false,jumpVelocity=0,jumpOffset=0,jumpQueued=false,fallingFromBalcony=false;
-const jumpButton=document.createElement("button");jumpButton.id="jump";jumpButton.textContent="JUMP";jumpButton.style.cssText="position:fixed;right:12px;bottom:calc(235px + env(safe-area-inset-bottom));z-index:4;background:#66448c;border:1px solid #f1bf66;border-radius:28px;padding:14px 17px;touch-action:manipulation";document.body.appendChild(jumpButton);jumpButton.addEventListener("pointerdown",e=>{e.preventDefault();jumpQueued=true});window.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat){e.preventDefault();jumpQueued=true}});
+const jumpButton=document.createElement("button");jumpButton.id="jump";jumpButton.textContent="JUMP";jumpButton.style.cssText="position:fixed;right:12px;bottom:calc(235px + env(safe-area-inset-bottom));z-index:4;background:#66448c;border:1px solid #f1bf66;border-radius:28px;padding:14px 17px;touch-action:manipulation";document.body.appendChild(jumpButton);jumpButton.addEventListener("pointerdown",e=>{e.preventDefault();if(!inputBlocked())jumpQueued=true});window.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&!inputBlocked()&&!e.target?.matches?.('input,textarea,select,[contenteditable="true"]')){e.preventDefault();jumpQueued=true}});
 const GROUND_EYE=1.78,UPPER_EYE=GALLERY_TOP+1.78;
 const STAIR_TOP=6.2,STAIR_BOTTOM=19.0;
 const BRIDGE_INNER=13.3,BRIDGE_OUTER=20.35;
@@ -1372,8 +1487,9 @@ function recoverPlayer(showMessage=true){
  const dest=safe.find(([x,z])=>playerSpotClear(x,z,0))||[0,0];
  camera.position.set(dest[0],GROUND_EYE,dest[1]);
  upperLevel=false;stairTravel=false;ladderTravel=false;fallingFromBalcony=false;
- jumpOffset=0;jumpVelocity=0;camera.rotation.set(0,Math.PI,0);
- yaw=Math.PI;pitch=0;storePlayerPose();
+ jumpOffset=0;jumpVelocity=0;
+ if(showMessage){neutralizeArchiveInput();yaw=Math.PI;pitch=0;}
+ camera.rotation.set(pitch,yaw,0);storePlayerPose();
  if(showMessage)toast('Returned to a safe location. Your books and progress are preserved.');
 }
 function addUnstuckButton(){
@@ -1397,19 +1513,15 @@ try{
 // Old saves can place the player behind a shelf. Recover without touching progression.
 if(!playerSpotClear(camera.position.x,camera.position.z,upperLevel?1:0))recoverPlayer(false);
 let lastPoseWrite=0;
-function neutralizeArchiveInput(){
- const owners=[joyId,lookId];
- resetJoy();lookId=null;lookX=lookY=0;
- for(const key of Object.keys(keysDown))delete keysDown[key];
- jumpQueued=false;
- for(const el of [joy,renderer.domElement])for(const owner of owners){
-  if(owner!==null&&el.hasPointerCapture(owner))try{el.releasePointerCapture(owner)}catch(e){}
- }
-}
-function suspendArchive(){storePlayerPose();neutralizeArchiveInput();prev=performance.now();}
+function suspendArchive(){neutralizeArchiveInput();storePlayerPose();prev=performance.now();}
+function resumeArchive(){neutralizeArchiveInput();prev=performance.now();}
 addEventListener('pagehide',suspendArchive);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendArchive();else prev=performance.now()});
+addEventListener('pageshow',resumeArchive);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendArchive();else resumeArchive()});
 addEventListener('blur',suspendArchive);
+addEventListener('focus',resumeArchive);
+addEventListener('orientationchange',resumeArchive);
+renderer.domElement.addEventListener('webglcontextlost',suspendArchive);
 
 // v0.9.74 Living Archive: free-standing portal, reading nooks and ambient visitors.
 // Ground floor only. Keep a 4m clear shelf-access corridor along the entire perimeter,
@@ -1711,7 +1823,7 @@ function animateLivingArchive(dt,now){
 let prev=performance.now(),hudTick=0;
 function loop(now){
  requestAnimationFrame(loop);
- const dt=Math.min(.05,(now-prev)/1000);prev=now;audioFrame(now/1000,$('panel').style.display!=='block'&&(Math.abs(jx)+Math.abs(jy)>.15||keysDown.KeyW||keysDown.KeyA||keysDown.KeyS||keysDown.KeyD),magnetRank()>0&&magnetCycleActive&&inventory.length<satchelLimit());
+ const dt=Math.max(0,Math.min(.05,(now-prev)/1000));prev=now;audioFrame(now/1000,$('panel').style.display!=='block'&&(Math.abs(jx)+Math.abs(jy)>.15||keysDown.KeyW||keysDown.KeyA||keysDown.KeyS||keysDown.KeyD),magnetRank()>0&&magnetCycleActive&&inventory.length<satchelLimit());
  const fairyReaction=animateFairy(now/1000);camera.rotation.set(pitch+fairyReaction.pitch,yaw+fairyReaction.yaw,fairyReaction.roll);
  if($('panel').style.display!=='block'){
   let x=jx+(keysDown.KeyD?1:0)-(keysDown.KeyA?1:0);
