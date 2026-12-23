@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.4</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.5</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -9,7 +9,7 @@
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.4 · Touch Recovery</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.5 · Enchanted Cast</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -1237,7 +1237,8 @@ for(let i=0;i<18;i++){
 let fairyStart=-100, fairyLast=-100, fairyActive=false;
 function fairySound(kind){
  if(!audioCtx||audioCtx.state!=='running'||audioPrefs.mute)return;
- if(kind==='slap'){
+ if(kind==='chime'){[880,1174,1568].forEach((hz,i)=>audioNote(hz,.24,'sine','effects',.12,i*.065));
+ }else if(kind==='slap'){
   const duration=.19,n=Math.floor(audioCtx.sampleRate*duration),buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate),samples=buf.getChannelData(0);
   for(let i=0;i<n;i++)samples[i]=(Math.random()*2-1)*Math.exp(-i/n*15);
   const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
@@ -1252,29 +1253,30 @@ function fairySound(kind){
 function triggerFairy(){
  const now=performance.now()/1000;
  if(fairyActive||now-fairyLast<5)return;
- fairyActive=true;fairyStart=now;fairyLast=now;fairyRoot.visible=true;animateFairy.slapped=false;animateFairy.giggled=false;
+ fairyActive=true;fairyStart=now;fairyLast=now;fairyRoot.visible=true;animateFairy.slapped=false;animateFairy.giggled=false;lastFairyPose=now;
  // Fairy reaction is visual and audible only; no announcement toast.
 }
 function animateFairy(now){
  if(!fairyActive)return {yaw:0,pitch:0,roll:0};
  const t=now-fairyStart;
- if(t>3.15){fairyActive=false;fairyRoot.visible=false;return {yaw:0,pitch:0,roll:0}}
- // Deliberate animation beats: arrive, notice, recoil, strike, giggle, retreat.
+ if(t>3.75){fairyActive=false;fairyRoot.visible=false;return {yaw:0,pitch:0,roll:0}}
+ // The mischievous fairy swoops into view, pauses, points, laughs, and departs.
  const smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
- const arrival=smooth(t/.85);
- const retreat=smooth((t-1.65)/1.45);
- const windup=smooth((t-.62)/.22)*(1-smooth((t-.86)/.10));
- const strike=smooth((t-.87)/.11)*(1-smooth((t-1.02)/.21));
- const laugh=smooth((t-1.27)/.16)*(1-smooth((t-1.7)/.18));
- const hover=Math.sin(t*7)*.027;
- fairyRoot.position.set(1.05-1.05*arrival+1.25*retreat,.10+.09*arrival+hover+.92*retreat,-2.15+1.10*arrival-.85*retreat);
- fairyRoot.rotation.set(-.06*windup+.10*strike,.10*Math.sin(t*2.5)+retreat*2.8,-.05*Math.sin(t*4)-.22*strike+.16*retreat);
- fairyBody.rotation.set(.07*Math.sin(t*3)+.24*windup-.32*strike,.05*Math.sin(t*3),.045*Math.sin(t*4)-.18*strike);
- fairyHead.rotation.set(-.08*windup+.15*strike-.06*laugh,.13*Math.sin(t*2.4),-.06*windup+.12*strike);
+ const arrival=smooth(t/.9),retreat=smooth((t-2.20)/1.5);
+ const windup=smooth((t-.75)/.4)*(1-smooth((t-1.28)/.3));
+ const strike=smooth((t-1.15)/.3)*(1-smooth((t-1.78)/.45));
+ const laugh=smooth((t-1.65)/.2)*(1-smooth((t-2.15)/.18));
+ const hover=Math.sin(t*5.5)*.024;
+ fairyRoot.position.set(.94-.77*arrival+1.22*retreat,.08+.12*arrival+hover+.78*retreat,-2.25+.88*arrival-.9*retreat);
+ fairyRoot.rotation.set(-.07*arrival+.18*retreat,.16*Math.sin(t*2)+retreat*1.5,-.14*(1-arrival)+.20*retreat+.035*Math.sin(t*4));
+ const poseDt=Math.max(0,Math.min(.05,now-lastFairyPose));lastFairyPose=now;
+ if(fairyHeroRig)fairyFlightPose(fairyHeroRig,poseDt,t,strike,retreat,windup);
+ fairyBody.rotation.set(.04*Math.sin(t*3)+.12*windup-.12*strike,.05*Math.sin(t*3),.045*Math.sin(t*4)-.08*strike);
+ fairyHead.rotation.set(-.08*windup+.10*strike-.06*laugh,.13*Math.sin(t*2.4),-.06*windup+.12*strike);
  for(const {shoulder,elbow,wrist,side} of fairyArms){
   if(side===1){
-   shoulder.rotation.set(-.25-.85*windup+1.6*strike,0,-.2-.6*windup+.8*strike);
-   elbow.rotation.set(.10+.65*windup-.9*strike,0,-.35*windup+.28*strike);
+   shoulder.rotation.set(-.25-.28*windup-.48*strike,0,-.2-.18*windup+.44*strike);
+   elbow.rotation.set(.10+.30*windup-.40*strike,0,-.18*windup+.18*strike);
    wrist.rotation.set(.25*windup-.42*strike,0,-.16*strike);
   }else{
    shoulder.rotation.set(-.12+.12*Math.sin(t*3),0,-.20+.15*laugh);
@@ -1304,10 +1306,10 @@ function animateFairy(now){
   const dot=fairySparkTrail[i];dot.position.set(-.15-Math.sin(a)*.18-lag*.8,.06+Math.cos(a)*.15-lag*.4,-.15-lag*.2);
   dot.material.opacity=Math.max(.05,.7*(1-i/fairySparkTrail.length));
  }
- if(t>=.98&&!animateFairy.slapped){animateFairy.slapped=true;fairySound('slap')}
- if(t>=1.39&&!animateFairy.giggled){animateFairy.giggled=true;fairySound('giggle')}
- const hit=Math.max(0,(t-.98)/.42),impulse=t>=.98&&t<1.57?Math.exp(-hit*4)*Math.sin(hit*12):0;
- return {yaw:impulse*.22,pitch:-impulse*.085,roll:impulse*.17};
+ if(t>=1.22&&!animateFairy.slapped){animateFairy.slapped=true;fairySound('chime')}
+ if(t>=1.83&&!animateFairy.giggled){animateFairy.giggled=true;fairySound('giggle')}
+ // Visual-only response; never override touch-driven camera orientation.
+ return {yaw:0,pitch:0,roll:0};
 }
 function awardRow(){audioCue('complete');xp+=25;points+=1;toast('✨ Series complete! +25 XP · +1 skill point')}
 function placeBook(id,shelfId){if(shelfId>=SERIES||catalog[id].series!==shelfId){triggerFairy();return false}/* Any volume may be shelved in its matching series, regardless of order. */if(placed.has(id)){toast('That volume is already shelved.');return false}const sh=shelves[shelfId];flyBook(id,'shelf',{x:camera.position.x,y:camera.position.y-.32,z:camera.position.z});placed.add(id);inventory.splice(inventory.indexOf(id),1);spineMesh.setColorAt(id,shelfLeatherTint(id));spineMesh.instanceColor.needsUpdate=true;updateBindingBands(id);const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;const gainedXP=shelfCount*2+perkRank('fortune')*2;audioCue('shelf',shelfCount);xp+=gainedXP;if(shelfCount===VOLUMES){awardRow();toast(`Shelved ${name(id)} · 32/32 · +${gainedXP+25} XP · +1 SP · Series complete!`)}else toast(`Shelved ${name(id)} · ${shelfCount}/${VOLUMES} · +${gainedXP} XP`);save();return true}
@@ -1646,67 +1648,6 @@ const ledger=livingBox(desk,-.55,1.16,.16,.67,.055,.45,livingPurple);
 // The desk faces the open floor (+Z). The librarian belongs behind its back edge,
 // with the front of her body toward visitors, not on the public side.
 const witch=makeVisitor(0x493064,true,0);witch.position.set(0,0,-17.72);witch.rotation.y=0;
-// v0.9.74: load the generated witch GLB without blocking startup.
-// The original procedural character remains available if CDN/model loading fails.
-const WITCH_GLB_URL='https://v3b.fal.media/files/b/0ab35ed9/iBagjLuB27cbzU_Q8k8M-_base_basic_pbr.glb';
-let witchModel=null,witchMixer=null,witchModelReady=false;
-let witchRestY=0; // preserve the GLB floor-alignment offset during idle animation
-const WITCH_MODEL_DESK_LIFT=0.0; // raised seated/standing desk anchor: keeps face and torso above counter
-(async()=>{
- try{
-  // ESM CDN rewrites the Three.js dependency into a self-contained module URL.
-  const addon=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js');
-  // The loader above expects a bare `three` specifier; import map in the head resolves it.
-  const loader=new addon.GLTFLoader();
-  const gltf=await loader.loadAsync(WITCH_GLB_URL);
-  const model=gltf.scene;
-  let bounds=new THREE.Box3().setFromObject(model);
-  const dimensions=bounds.getSize(new THREE.Vector3());
-  if(!Number.isFinite(dimensions.y)||dimensions.y<.01)throw new Error('Invalid character geometry');
-  model.scale.multiplyScalar(2.72/dimensions.y);
-  model.updateMatrixWorld(true);
-  bounds.setFromObject(model);
-  const center=bounds.getCenter(new THREE.Vector3());
-  // Center model in its own pivot; keep the feet on the ground.
-  model.position.x-=center.x;model.position.z-=center.z;model.position.y-=bounds.min.y;
-  // This model has a low visual origin; elevate its rig behind the counter, not below it.
-  model.position.y+=WITCH_MODEL_DESK_LIFT;
-  witchRestY=model.position.y;
-  // Recolor the existing model's skin-tone texture regions to warm deep brown.
-  // This is a provisional texture adaptation; a purpose-built Black model remains preferable.
-  const tintedMaps=new Map();
-  function toneSkin(map){
-   if(!map?.image || !map.image.width || !map.image.height)return map;
-   if(tintedMaps.has(map))return tintedMaps.get(map);
-   try{
-    const c=document.createElement('canvas');c.width=map.image.width;c.height=map.image.height;
-    const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(map.image,0,0);
-    const im=ctx.getImageData(0,0,c.width,c.height),a=im.data;
-    for(let i=0;i<a.length;i+=4){
-     const r=a[i],g=a[i+1],b=a[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);
-     // Select peach/beige skin shades while leaving purple fabric, teal trim and dark details alone.
-     if(r>104 && g>67 && b>48 && r>g*1.12 && g>b*1.07 && (hi-lo)>22 && (hi-lo)<155){
-      const light=(r+g+b)/765,sh=.72+light*.35;
-      a[i]=Math.round(112*sh);a[i+1]=Math.round(62*sh);a[i+2]=Math.round(43*sh);
-     }
-    }
-    ctx.putImageData(im,0,0);const tx=map.clone();tx.image=c;tx.needsUpdate=true;
-    tintedMaps.set(map,tx);return tx;
-   }catch(e){console.warn('Skin texture adaptation unavailable',e);return map}
-  }
-  model.traverse(obj=>{if(obj.isMesh){
-   obj.castShadow=false;obj.frustumCulled=true;
-   const mats=Array.isArray(obj.material)?obj.material:[obj.material];
-   const adjusted=mats.map(m=>{if(!m)return m;const clone=m.clone();if(clone.map)clone.map=toneSkin(clone.map);return clone});
-   obj.material=Array.isArray(obj.material)?adjusted:adjusted[0];
-  }});
-  witch.add(model);witchModel=model;witchModelReady=true;
-  // Hide the primitive mesh, but keep the original rig group for existing idle motion.
-  for(const child of witch.children){if(child!==model)child.visible=false}
-  if(gltf.animations?.length){witchMixer=new THREE.AnimationMixer(model);witchMixer.clipAction(gltf.animations[0]).play()}
- }catch(error){console.warn('Witch 3D model unavailable; using existing librarian:',error)}
-})();
-
 const npcColors=[0x386d75,0x87506d,0x6a7041,0x4e558e];
 // Seat anchors are on the OUTSIDE of each table, at the chair centers.
 // Readers face the table rather than intersecting its surface.
@@ -1767,55 +1708,225 @@ function beginWalk(v,mode){v.mode=mode;v.timer=0;v.routeIndex=0;
  // Depart the portal through the same clear outer aisle.
  if(mode==='enter')v.route=[new THREE.Vector3(v.seat[0]<0?-17:17,0,-21),new THREE.Vector3(v.seat[0]<0?-17:17,0,v.seat[1]),new THREE.Vector3(v.seat[0],0,v.seat[1])];
 }
-function setSeated(n,seated){const u=n.userData;n.scale.y=1;
- u.legs.forEach((leg,i)=>{leg.rotation.x=seated?-1.18:0});
- u.arms.forEach((arm,i)=>{arm.rotation.x=seated?-.7:0});
+// BEGIN ARCHIVE CAST v0.9.75.5
+// Six locally authored articulated models; no paid assets, external character URL or live API.
+const CAST_URL='assets/archive-cast.glb';
+const CAST_ROLES=['Archivist','Fairy','Reader0','Reader1','Reader2','Reader3'];
+let archivistRig=null, fairyHeroRig=null, fairyAmbientRig=null, castState='loading';
+const castClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const castSmooth=v=>{const x=castClamp(v,0,1);return x*x*(3-2*x)};
+const castDamp=(v,target,dt,speed=12)=>v+(target-v)*(1-Math.exp(-speed*Math.max(0,Math.min(.05,dt))));
+function castNode(root,name,suffix,required=true){
+ const node=root.getObjectByName(name+'_'+suffix);
+ if(!node&&required)throw new Error('Missing cast pivot '+name+'_'+suffix);
+ if(node)node.rotation.order='YXZ';return node;
 }
+function buildCastRig(root,name){
+ const lookup=s=>castNode(root,name,s),side=s=>({arm:lookup('Arm'+s),elbow:lookup('Elbow'+s),hand:lookup('Hand'+s),thigh:lookup('Thigh'+s),knee:lookup('Knee'+s),foot:lookup('Foot'+s),eye:lookup('Eye'+s),sign:s==='L'?-1:1});
+ const rig={root,name,torso:lookup('Torso'),head:lookup('Head'),limbs:[side('L'),side('R')],wings:[],petals:[]};
+ if(name==='Fairy'){
+  for(const s of ['L','R'])for(const lower of [false,true])rig.wings.push({joint:lookup('Wing'+s+(lower?'Lower':'Upper')),sign:s==='L'?-1:1,lower});
+  for(const [label,n] of [['Petal',9],['Veil',6]])for(let i=0;i<n;i++)rig.petals.push({joint:lookup(label+i),angle:(i/n)*Math.PI*2+(label==='Veil'?Math.PI/6:0)});
+ }
+ root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;o.frustumCulled=true;}});
+ return rig;
+}
+// These hand targets are in the authored rig's local torso coordinates. Two-link
+// solve is bounded to the actual .288/.244 m arm lengths, without stretch.
+function castArmAngles(dx,dy,dz){
+ const A=.288,B=.244;const h=Math.hypot(dx,dz),raw=Math.hypot(h,dy);
+ const d=castClamp(raw,.075,A+B-.009);
+ const target=Math.atan2(h,-dy),offset=Math.acos(castClamp((A*A+d*d-B*B)/(2*A*d),-1,1));
+ const bend=Math.PI-Math.acos(castClamp((A*A+B*B-d*d)/(2*A*B),-1,1));
+ return {pitch:-(target-offset),yaw:castClamp(Math.atan2(dx,Math.max(.001,dz)),-1.05,1.05),bend:-bend};
+}
+function castPoseJoint(node,x,y,z,dt,speed=12){
+ node.rotation.x=castDamp(node.rotation.x,x,dt,speed);node.rotation.y=castDamp(node.rotation.y,y,dt,speed);node.rotation.z=castDamp(node.rotation.z,z,dt,speed);
+}
+function castReach(limb,x,y,z,dt,twist=0){
+ const sol=castArmAngles(x-limb.sign*.194,y-1.44,z);
+ castPoseJoint(limb.arm,sol.pitch,sol.yaw,0,dt,16);
+ castPoseJoint(limb.elbow,sol.bend,0,0,dt,16);
+ // Keep wrist softly flexed rather than stretching through the book.
+ castPoseJoint(limb.hand,.10,twist,limb.sign*.06,dt,14);
+}
+function castBlink(rig,t,offset=0){
+ const a=((t+offset)%4.2+4.2)%4.2;
+ const blink=1-castSmooth(Math.abs(a-.18)/.12);
+ for(const limb of rig.limbs)limb.eye.scale.y=1-.94*blink;
+}
+function castBook(parent,x,y,z,scale=1){
+ const root=new THREE.Group();root.position.set(x,y,z);root.scale.setScalar(scale);parent.add(root);
+ const cover=new THREE.MeshStandardMaterial({color:0x493252,roughness:.83});
+ const paper=new THREE.MeshStandardMaterial({color:0xf4dfb0,roughness:.95});
+ livingBox(root,0,0,0,.55,.028,.36,cover);livingBox(root,-.134,.018,0,.254,.025,.329,paper);livingBox(root,.134,.018,0,.254,.025,.329,paper);
+ const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#ead2a0';ctx.fillRect(0,0,128,128);ctx.strokeStyle='#bb965b';ctx.lineWidth=1;ctx.strokeRect(7,7,114,114);
+ ctx.fillStyle='#9d4e43';ctx.font='italic 15px Georgia';ctx.fillText('✧',13,25);ctx.fillStyle='#776047';
+ for(let j=0;j<9;j++){const y=34+j*9;for(let k=0;k<5;k++){const x=13+k*19;ctx.fillRect(x,y,6+(j*7+k*3)%11,1.2);}}
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+ const ink=new THREE.MeshStandardMaterial({map:tex,roughness:1,side:THREE.DoubleSide});
+ const page=xx=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.251,.324),ink);m.rotation.x=-Math.PI/2;m.position.set(xx,.032,0);return m;};
+ root.add(page(-.134),page(.134));
+ const flip=new THREE.Group();flip.position.set(0,.002,0);root.add(flip);flip.add(page(.132));flip.visible=false;
+ return {root,flip};
+}
+function castQuill(parent){
+ const q=new THREE.Group();q.position.set(.014,-.050,.021);q.rotation.z=-.45;parent.add(q);
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.003,.002,.22,6),new THREE.MeshStandardMaterial({color:0xc7a36b,metalness:.25,roughness:.55}));shaft.position.y=.037;q.add(shaft);
+ const shape=new THREE.Shape();shape.moveTo(0,.035);shape.bezierCurveTo(-.045,.08,-.035,.17,.01,.195);shape.bezierCurveTo(.045,.125,.036,.078,0,.035);
+ const feather=new THREE.Mesh(new THREE.ShapeGeometry(shape,8),new THREE.MeshStandardMaterial({color:0xb5c6ca,roughness:.8,side:THREE.DoubleSide}));q.add(feather);return q;
+}
+const archiveBook=castBook(desk,-.16,1.135,-.43,1.10);archiveBook.root.rotation.y=-.05;
+let archivistBookClock=0,archivistNear=false,archivistGreeting=0;
+function poseLibrarian(dt,t){
+ if(!archivistRig){
+  witch.rotation.y=.025*Math.sin(t*.5);witch.userData.arms[0].rotation.x=-.35+.15*Math.sin(t*2.1);witch.userData.arms[1].rotation.x=-.55+.18*Math.sin(t*1.6);return;
+ }
+ const rig=archivistRig;
+ const dx=camera.position.x-witch.position.x,dz=camera.position.z-witch.position.z;
+ const visitorNear=Math.hypot(dx,dz)<5&&dz>.3;
+ if(visitorNear&&!archivistNear)archivistGreeting=0;
+ archivistNear=visitorNear;
+ if(visitorNear)archivistGreeting+=Math.max(0,dt);
+ const greeting=visitorNear&&archivistGreeting<2.8;
+ if(!greeting)archivistBookClock=(archivistBookClock+Math.max(0,dt))%18;
+ const phase=archivistBookClock,writing=phase<8.1&&!greeting;
+ const flip=phase>=8.1&&phase<10.2&&!greeting;
+ const pagePhase=castSmooth((phase-8.1)/2.1);
+ // The hand reaches the ledger's near edge, which is within the authored arm reach.
+ const leftX=flip?-.22+.37*pagePhase:-.24;
+ const leftY=flip?1.21+.13*Math.sin(pagePhase*Math.PI):1.21;
+ castReach(rig.limbs[0],leftX,leftY,.30,dt,2.45);
+ if(greeting){
+  // One calm acknowledgment on approach, then return to the ledger.
+  const greet=castSmooth(archivistGreeting/.55)*(1-castSmooth((archivistGreeting-1.65)/1.05));
+  castReach(rig.limbs[1],.12+.19*greet,1.23+.20*greet,.33,dt);
+ }else{
+  const stroke=writing?.025*Math.sin(t*3.8):0;
+  castReach(rig.limbs[1],.12+stroke,writing?1.20:1.24,writing?.36+.018*Math.sin(t*2.3):.30,dt,2.45);
+ }
+ castPoseJoint(rig.head,visitorNear?.015:writing?.24:.12,visitorNear?castClamp(Math.atan2(dx,dz),-.55,.55):-.09,.018*Math.sin(t*.5),dt,6);
+ castBlink(rig,t,.7);
+ if(rig.quill)rig.quill.visible=writing;
+ archiveBook.flip.visible=flip;archiveBook.flip.rotation.z=flip?Math.PI*pagePhase:0;
+ // feet and desk anchor never bob vertically or slide around.
+}
+function poseReader(v,dt,t,seated,walk){
+ const n=v.npc,rig=v.cast;
+ if(!rig){
+  const u=n.userData;for(let i=0;i<2;i++){const s=i===0?1:-1;u.arms[i].rotation.x=castDamp(u.arms[i].rotation.x,seated*-.65+(1-seated)*s*.32*walk,dt);u.legs[i].rotation.x=castDamp(u.legs[i].rotation.x,seated*-1.18-(1-seated)*s*.30*walk,dt);}
+  return;
+ }
+ const readPhase=(v.timer+v.index*2.1)%12,flip=seated>.95&&readPhase>8.5&&readPhase<10;
+ const turn=castSmooth((readPhase-8.5)/1.5);
+ for(const l of rig.limbs){
+  if(seated>.62){
+   const reachX=l.sign*.15+(flip&&l.sign===1?-.22*turn:0),reachY=1.34+(flip&&l.sign===1?.07*Math.sin(turn*Math.PI):0);
+   castReach(l,reachX,reachY,.43,dt,2.45);
+  }else{
+   castPoseJoint(l.arm,-l.sign*.28*walk*(1-seated)-seated*.45,0,l.sign*.045,dt);
+   castPoseJoint(l.elbow,-.13-seated*.66-(1-seated)*.16*Math.max(0,-l.sign*walk),0,0,dt);
+   castPoseJoint(l.hand,0,0,0,dt);
+  }
+  castPoseJoint(l.thigh,seated*-1.38+(1-seated)*l.sign*.40*walk,0,l.sign*.035*seated,dt);
+  castPoseJoint(l.knee,seated*1.52+(1-seated)*Math.max(0,-l.sign*walk)*.56,0,0,dt);
+  castPoseJoint(l.foot,seated*-.10,0,0,dt);
+ }
+ castPoseJoint(rig.head,seated*(.24+.03*Math.sin(t*.9+v.index)),seated*.10*Math.sin(t*.62+v.index),.018*walk,dt,7);
+ castBlink(rig,t,v.index*.9);
+ if(rig.book){rig.book.root.visible=seated>.88;rig.book.flip.visible=flip;rig.book.flip.rotation.z=flip?Math.PI*turn:0;}
+}
+function fairyFlightPose(rig,dt,t,gesture=0,departure=0,curiosity=0){
+ if(!rig)return;
+ const rate=34+departure*12,beat=Math.sin(t*rate),down=Math.cos(t*rate);
+ for(const w of rig.wings){w.joint.rotation.y=w.sign*(.28+.52*Math.sin(t*rate+(w.lower?.8:0)));w.joint.rotation.z=w.sign*(.04+(w.lower?.09:.065)*down);}
+ for(const l of rig.limbs){
+  const reach=l.sign===1?gesture:0;
+  castPoseJoint(l.arm,-.32-.75*reach+.40*departure, l.sign*(.2+.32*reach),l.sign*(.35+.12*Math.sin(t*5)),dt,18);
+  castPoseJoint(l.elbow,-.58+.43*reach-.26*curiosity,0,l.sign*.04,dt,18);
+  castPoseJoint(l.hand,-.09+.32*reach,0,l.sign*.07,dt,18);
+  castPoseJoint(l.thigh,.08+departure*.32+l.sign*.13*Math.sin(t*4),0,l.sign*.07,dt,14);
+  castPoseJoint(l.knee,.28+.35*departure+l.sign*.08*Math.sin(t*4),0,0,dt,14);
+  castPoseJoint(l.foot,-.12,0,0,dt);
+ }
+ castPoseJoint(rig.head,.05-.09*gesture+.12*curiosity,.11*Math.sin(t*2.5),.08*curiosity,dt,10);castBlink(rig,t,1.8);
+ for(const p of rig.petals){p.joint.rotation.x=.05*Math.cos(p.angle)*beat+.10*departure*Math.cos(p.angle);p.joint.rotation.z=.05*Math.sin(p.angle)*beat+.10*departure*Math.sin(p.angle);}
+}
+let lastFairyPose=0;
+function animateAmbientFairy(dt,t){
+ if(!fairyAmbientRig)return;
+ const root=fairyAmbientRig.root;root.visible=!fairyActive;if(!root.visible)return;
+ // A continuous, bounded oval in the open aisle in front of the desk.
+ const a=t*.28,dx=-2.15*.28*Math.sin(a),dz=1.48*.28*Math.cos(a);
+ root.position.set(2.15*Math.cos(a),1.36+.20*Math.sin(a*2)+.035*Math.sin(t*5),-12.45+1.48*Math.sin(a));
+ const heading=Math.atan2(dx,dz);const delta=heading-root.rotation.y;
+ root.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-4*dt));
+ root.rotation.z=.10*Math.sin(a);root.rotation.x=-.065;
+ fairyFlightPose(fairyAmbientRig,dt,t,0,.15,.3);
+}
+function installArchiveCast(gltf){
+ // Validate the entire pack before hiding any existing fallback character.
+ const models=new Map();
+ for(const name of CAST_ROLES){const source=gltf.scene.getObjectByName(name);if(!source)throw new Error('Missing cast model '+name);models.set(name,buildCastRig(source,name));}
+ const lib=models.get('Archivist'),hero=models.get('Fairy');
+ const ambient=buildCastRig(hero.root.clone(true),'Fairy');
+ const libQuill=castQuill(lib.limbs[1].hand);const books=[];
+ for(let i=0;i<visitors.length;i++){const rig=models.get('Reader'+i);books.push(castBook(rig.root,0,1.294,.64,.84));}
+ // Local rigs share the established NPC anchors. No player physics or save changes.
+ for(const child of witch.children)child.visible=false;
+ witch.add(lib.root);witch.position.set(0,0,-17.58);lib.quill=libQuill;archivistRig=lib;
+ hero.root.scale.setScalar(.44);hero.root.position.y=-.40;fairyRoot.add(hero.root);fairyBody.visible=false;fairyHeroRig=hero;
+ ambient.root.scale.setScalar(.37);living.add(ambient.root);fairyAmbientRig=ambient;
+ for(let i=0;i<visitors.length;i++){
+  const v=visitors[i],rig=models.get('Reader'+i);
+  for(const child of v.npc.children)child.visible=false;
+  v.npc.add(rig.root);rig.book=books[i];rig.book.root.visible=false;v.cast=rig;
+ }
+ castState='ready';
+}
+(async()=>{
+ try{
+  const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js');
+  installArchiveCast(await new GLTFLoader().loadAsync(CAST_URL));
+ }catch(error){castState='fallback';console.warn('Archive cast asset unavailable; keeping original NPCs.',error);}
+})();
+// END ARCHIVE CAST
+
 function animateLivingArchive(dt,now){
  const t=now/1000;
  portalDisk.material.opacity=.43+.12*Math.sin(t*2.2);
  portalRings.forEach((ring,i)=>{ring.rotation.z=t*(i%2?-.38:.27)+i*1.4});
- witch.rotation.y=.025*Math.sin(t*.5);
- if(witchModelReady){witchModel.rotation.y=.055*Math.sin(t*.75);witchModel.position.y=witchRestY+.015*Math.sin(t*1.5);witchMixer?.update(dt)}
- witch.userData.arms[0].rotation.x=-.35+.15*Math.sin(t*2.1);
- witch.userData.arms[1].rotation.x=-.55+.18*Math.sin(t*1.6);
- witch.position.x=0;witch.position.z=-17.72;witch.position.y=.012*Math.sin(t*1.8);
+ poseLibrarian(dt,t);animateAmbientFairy(dt,t);
  for(const v of visitors){
-  v.timer+=dt;const n=v.npc,u=n.userData;
-  if(v.mode==='read'){
-   setSeated(n,true);
-   n.position.y=-.43+.012*Math.sin(t*1.2+v.index);
-   n.rotation.y=v.seat[0]<0?Math.PI/2:-Math.PI/2;
-   u.arms[0].rotation.x=-.65+.18*Math.sin(t*.9+v.index);
-   u.arms[1].rotation.x=-.65+.12*Math.sin(t*1.1+v.index);
-   if(v.timer>38+v.index*9){n.position.y=0;setSeated(n,false);beginWalk(v,'leave')}
+  v.timer+=dt;const n=v.npc;
+  if(v.mode==='read'||v.mode==='sit'||v.mode==='stand'){
+   const seated=v.mode==='read'?1:v.mode==='sit'?castSmooth(v.timer/1.25):1-castSmooth(v.timer/1.15);
+   const face=v.seat[0]<0?Math.PI/2:-Math.PI/2;
+   const delta=face-n.rotation.y;n.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-10*dt));
+   n.position.y=-.37*seated;poseReader(v,dt,t,seated,0);
+   if(v.mode==='sit'&&v.timer>=1.25){v.mode='read';v.timer=0;}
+   else if(v.mode==='read'&&v.timer>38+v.index*9){v.mode='stand';v.timer=0;}
+   else if(v.mode==='stand'&&v.timer>=1.15){n.position.y=0;beginWalk(v,'leave');}
   }else if(v.mode==='wait'){
    if(v.timer>6+v.index*2){n.position.set(0,0,-22);n.visible=true;beginWalk(v,'enter')}
   }else{
-   const dest=v.route[v.routeIndex];if(!dest){
-    if(v.mode==='leave'){v.mode='wait';v.timer=0;n.visible=false}
-    else{v.mode='read';v.timer=0;n.position.set(v.seat[0],0,v.seat[1])}
+   const dest=v.route[v.routeIndex];
+   if(!dest){
+    if(v.mode==='leave'){v.mode='wait';v.timer=0;n.visible=false;}
+    else{v.mode='sit';v.timer=0;n.position.set(v.seat[0],0,v.seat[1]);}
     continue;
    }
    const dx=dest.x-n.position.x,dz=dest.z-n.position.z,dist=Math.hypot(dx,dz);
-   const step=Math.min(dist,1.45*Math.min(dt,.05));
+   const speed=1.45,step=Math.min(dist,speed*Math.min(dt,.05));
    if(dist>.001){
     n.position.x+=dx/dist*step;n.position.z+=dz/dist*step;
     const targetYaw=Math.atan2(dx,dz),delta=targetYaw-n.rotation.y;
     n.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-12*dt));
    }
    if(dist<.12)v.routeIndex++;
-   // Distance-driven gait, with damped joint poses rather than frame-driven resets.
-   const travel=dist>.001?step:0;
-   v.walkPhase+=travel*5.5;
-   const blend=1-Math.exp(-14*dt),weight=Math.min(1,travel/Math.max(.001,dt)/1.45);
-   const swing=Math.sin(v.walkPhase)*weight;
-   n.position.y+=(.025*Math.abs(swing)-n.position.y)*blend;
-   for(let i=0;i<2;i++){
-    const sign=i===0?1:-1;
-    u.arms[i].rotation.x+=(sign*.32*swing-u.arms[i].rotation.x)*blend;
-    u.legs[i].rotation.x+=(-sign*.30*swing-u.legs[i].rotation.x)*blend;
-   }
+   const travel=dist>.001?step:0;v.walkPhase+=travel*5.5;
+   const weight=Math.min(1,travel/Math.max(.001,dt)/speed),swing=Math.sin(v.walkPhase)*weight;
+   n.position.y=castDamp(n.position.y,.018*Math.abs(swing),dt,14);poseReader(v,dt,t,0,swing);
   }
  }
 }
