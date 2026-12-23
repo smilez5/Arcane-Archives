@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.9</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.12</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -9,7 +9,9 @@
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.9 · The Head Archivist</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+
+#npcQuestHUD{margin-top:4px;color:#f2d895;font-size:11px;line-height:1.25;max-width:46vw}#npcBark{position:fixed;left:50%;top:29%;transform:translateX(-50%);max-width:min(62vw,420px);padding:8px 12px;background:#17152bea;border:1px solid #9a7a54;border-radius:11px;text-align:center;color:#fff1d0;pointer-events:none;z-index:5}#npcBark[hidden],#npcQuestHUD[hidden]{display:none}#panel.npc-panel{inset:auto 10% calc(10px + env(safe-area-inset-bottom)) 10%;max-height:72dvh;padding:12px 14px;box-shadow:0 0 0 100vmax #0004;border-color:#c0a16c;background:#17162df5}#panel.npc-panel h2{font-size:17px;margin:0 76px 7px 0;color:#ffe6b7}#panel .npc-role{font-size:12px;color:#d6b98e;margin-bottom:7px}#panel .npc-line{font-size:15px;line-height:1.4;margin:8px 0 10px}#panel .npc-quest{background:#282442;border:1px solid #685b75;padding:9px 10px;border-radius:9px;margin:6px 0}#panel .npc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}#panel .npc-actions button{margin:0;display:inline-block;width:auto;flex:1;text-align:center;padding:9px 10px}#panel .npc-meter{background:#19162b;height:5px;border-radius:6px;margin:7px 0;overflow:hidden}#panel .npc-meter span{display:block;height:100%;background:#d9b773}#panel .npc-status{color:#ecd29b;font-size:11px}#panel .npc-row{padding:9px 0;border-bottom:1px solid #574965}#panel .npc-row:last-child{border-bottom:0}#panel .npc-row p{margin:4px 0}#panel .npc-row button{width:auto;display:inline-block;margin:5px 0} @media(orientation:portrait){#panel.npc-panel{inset:auto 4% calc(56px + env(safe-area-inset-bottom)) 4%;max-height:68dvh}#npcQuestHUD{max-width:56vw}#npcBark{top:34%;max-width:76vw}}
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.12 · Living Conversations</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -41,7 +43,87 @@ if(expandedSave){saved=expandedSave}else{
  saved={...saved,placed:migrateIds(saved.placed),inventory:migrateIds(saved.inventory),dropped:migratedDrops};
 }
 let placed=new Set((saved.placed||[]).filter(x=>Number.isInteger(x)&&x>=0&&x<TOTAL)),inventory=(saved.inventory||[]).filter(x=>Number.isInteger(x)&&x>=0&&x<TOTAL&&!placed.has(x)).slice(0,50),skill=saved.skill||{highlight:0,sort:0,assemble:0},xp=Number(saved.xp)||0,points=Number(saved.points)||0,keys=new Set(saved.keys||[]),chests=new Set(saved.chests||[]),active=0,dropped=saved.dropped||{},xpSpent=Math.max(0,Number(saved.xpSpent)||0),xpPerks=saved.xpPerks||{},waypoint=null;
-const save=()=>{try{localStorage.setItem(storage,JSON.stringify({placed:[...placed],inventory,skill,xp,xpSpent,xpPerks,points,keys:[...keys],chests:[...chests],dropped,bookwormElapsed,bookwormTrips}))}catch{toast('Save storage full; progress may not persist')}};
+// BEGIN ARCHIVE NPC MEMORY
+// Original cast identities. Local deterministic rules; no external AI request.
+const ARCHIVE_NPCS=[
+ {id:'archivist',name:'Seraphine',role:'Head Archivist',quest:'Restore the Archive',goal:'Shelve 5 newly restored books',count:5,genres:null,distinct:false,reward:15,voice:'Calm, warm and discerning'},
+ {id:'scholar',name:'Elias',role:'Historian',quest:'Lost Histories',goal:'Shelve 3 Chronicles volumes',count:3,genres:[7],distinct:false,reward:12,voice:'Inquisitive and precise'},
+ {id:'quill',name:'Nia',role:'Literary Scholar',quest:'Letters Returned',goal:'Shelve 3 Romance volumes',count:3,genres:[0],distinct:false,reward:12,voice:'Witty and poetic'},
+ {id:'herbalist',name:'Jabari',role:'Herbal Alchemist',quest:'Roots and Remedies',goal:'Shelve 3 Botany or Alchemy volumes',count:3,genres:[5,6],distinct:false,reward:12,voice:'Practical and gentle'},
+ {id:'stargazer',name:'Imani',role:'Celestial Researcher',quest:'Order of the Stars',goal:'Shelve 3 Astronomy volumes',count:3,genres:[4],distinct:false,reward:12,voice:'Quiet and curious'},
+ {id:'fairy',name:'Lyra',role:'Archive Fairy',quest:'A Fairy’s Challenge',goal:'Restore books to 3 different shelves',count:3,genres:null,distinct:true,reward:12,voice:'Playful and mischievous'}
+];
+const NPC_BY_ID=Object.fromEntries(ARCHIVE_NPCS.map(n=>[n.id,n]));
+const NPC_READER_IDS=['scholar','quill','herbalist','stargazer'];
+function archiveNpcState(raw){
+ const state={version:1,tracked:null,people:{}};
+ for(const d of ARCHIVE_NPCS){
+  const r=raw?.people?.[d.id]||{},limit=d.distinct?SERIES:TOTAL;
+  const marks=[...new Set((Array.isArray(r.marks)?r.marks:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<limit))].slice(0,d.count);
+  const accepted=r.accepted===true||r.claimed===true;
+  state.people[d.id]={met:r.met===true||accepted,visits:Math.max(0,Math.min(9999,Number.isFinite(r.visits)?Math.floor(r.visits):0)),accepted,claimed:accepted&&r.claimed===true&&marks.length>=d.count,marks:accepted?marks:[]};
+ }
+ if(typeof raw?.tracked==='string'&&Object.hasOwn(NPC_BY_ID,raw.tracked)&&state.people[raw.tracked].accepted&&!state.people[raw.tracked].claimed)state.tracked=raw.tracked;
+ return state;
+}
+function npcQuestStatus(state,id){
+ if(!Object.hasOwn(NPC_BY_ID,id))return 'unknown';
+ const d=NPC_BY_ID[id],m=state.people[id];if(!d||!m)return 'unknown';
+ return m.claimed?'completed':!m.accepted?'available':m.marks.length>=d.count?'ready':'active';
+}
+function npcQuestAccept(state,id){
+ if(npcQuestStatus(state,id)!=='available')return false;
+ const m=state.people[id];m.accepted=true;m.met=true;m.marks=[];state.tracked=id;return true;
+}
+function npcQuestRecord(state,id,shelf,genre){
+ if(!Number.isInteger(id)||id<0||id>=TOTAL||!Number.isInteger(shelf)||shelf<0||shelf>=SERIES||Math.floor(id/VOLUMES)!==shelf||genre!==shelf%genres.length)return [];
+ const ready=[];
+ for(const d of ARCHIVE_NPCS){
+  if(npcQuestStatus(state,d.id)!=='active'||(d.genres&&!d.genres.includes(genre)))continue;
+  const m=state.people[d.id],mark=d.distinct?shelf:id;
+  if(m.marks.includes(mark))continue;
+  m.marks.push(mark);
+  if(npcQuestStatus(state,d.id)==='ready')ready.push(d.id);
+ }
+ return ready;
+}
+function npcQuestClaim(state,id){
+ if(npcQuestStatus(state,id)!=='ready')return 0;
+ state.people[id].claimed=true;
+ if(state.tracked===id)state.tracked=ARCHIVE_NPCS.find(d=>['active','ready'].includes(npcQuestStatus(state,d.id)))?.id||null;
+ return NPC_BY_ID[id].reward;
+}
+let npcSocial=archiveNpcState(saved?.npcSocial);
+let npcConversation=null,npcBarkNext=0,npcBarkId=null,npcBarkRearmAt=0;
+function npcRecordShelved(id,shelf){
+ // Called only by successful actual restoration transactions, never pickup or failed placement.
+ const book=catalog[id];if(!book)return;
+ npcQuestRecord(npcSocial,id,shelf,book.genre);
+}
+function npcIsTalking(id){return npcConversation===id&&$('panel').style.display==='block';}
+function npcTalkLine(id,ctx){
+ const d=NPC_BY_ID[id],state=ctx.state,n=state.people[id],q=npcQuestStatus(state,id);
+ if(q==='ready')return {archivist:'Beautiful work. The archive is steadier with every shelf you restore.',scholar:'You have returned pages to history. That is no small achievement.',quill:'Three books returned to their proper stories. A rather lovely ending.',herbalist:'Excellent. Knowledge is like a garden: it thrives when tended.',stargazer:'Three stars returned to their constellation. Thank you.',fairy:'You actually did it! Three different shelves. I suppose I owe you.'}[id];
+ if(q==='active')return {archivist:'Take your time. Each correctly shelved volume matters.',scholar:'Chronicles record the events that shaped this place. Please handle them with care.',quill:'The romance shelves miss their stories. Bring the right volumes home.',herbalist:'Look for Botany and Alchemy. The shelf label will tell you where each belongs.',stargazer:'Astronomy volumes belong with their own numbered series. Follow their titles.',fairy:'Three different shelves, not three books on one shelf! I’m watching.'}[id];
+ if(q==='completed')return {archivist:'Welcome back, archivist. I am grateful for your care.',scholar:'Our histories are in safer hands now. Thank you, friend.',quill:'My favorite restoration partner returns. Have you found a new story?',herbalist:'Good to see you again. May your next discovery be gentler than a nettle.',stargazer:'The stars are quiet today. Your work continues to matter.',fairy:'My favorite book sorter! No tricks this time. Probably.'}[id];
+ if(id==='archivist')return ctx.placed===0?'Welcome to the archive. The books have lost their places, but their histories are intact.':n.visits<=1?'You have already restored '+ctx.placed+' volumes. Your dedication has not gone unnoticed.':'Welcome back. I see you have restored '+ctx.placed+' volumes so far.';
+ const first={scholar:'Every misplaced chronicle is a missing piece of history. Will you help me recover a few?',quill:'Stories deserve their own shelves. Especially the ones that make you fall in love.',herbalist:'Ah, another curious mind. I study the plants and potions hidden in these volumes.',stargazer:'I study the night sky. These shelves hold constellations as well as books.',fairy:'Hello, little bookworm. Think you can outsmart my scattered shelves?'};
+ const again={scholar:'Ah, you again. The Chronicles shelf still needs our attention.',quill:'Back so soon? Perhaps the archive is writing a new story about us.',herbalist:'Good to see you. Every restored volume is a little seed of knowledge.',stargazer:'Welcome again. Shall we bring a few lost stars into order?',fairy:'Miss me? Let’s see whether you remember your shelf numbers.'};
+ return (n.visits<=1?first:again)[id]||d.role;
+}
+function npcHelpLine(id,ctx){
+ const next=ctx.firstBook;
+ const shelf=next?('Shelf '+(next.series+1)+(ctx.shelfFloor===1?' upstairs':' on the ground floor')):null;
+ if(id==='archivist')return shelf?'Your first satchel book belongs at '+shelf+'. Match its series number, not its volume number. Use the MAP or compass if unlocked.':'Aim at a book in the mound and pick it up. Its description names the correct shelf. Then aim at that shelf and place it.';
+ if(id==='fairy')return shelf?'Psst! Try '+shelf+'. No cheating by cramming different series into the same shelf.':'Each volume belongs to one series. Read the book’s shelf number before picking a shelf!';
+ if(id==='scholar')return 'Chronicles volumes record the archive’s histories. A shelf number uniquely identifies its 32-volume series.';
+ if(id==='quill')return 'Titles can recur across chronicles, so check both the series number and the shelf number rather than relying only on a cover.';
+ if(id==='herbalist')return 'Botany and Alchemy are separate categories. Their books must still be sorted to their exact matching series shelves.';
+ return 'Astronomy volumes may belong upstairs. Look at the floor marker on your map; the compass follows your first satchel book if it is unlocked.';
+}
+// END ARCHIVE NPC MEMORY
+
+const save=()=>{try{localStorage.setItem(storage,JSON.stringify({placed:[...placed],inventory,skill,xp,xpSpent,xpPerks,points,keys:[...keys],chests:[...chests],dropped,bookwormElapsed,bookwormTrips,npcSocial}))}catch{toast('Save storage full; progress may not persist')}};
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb9ca);scene.fog=new THREE.Fog(0x9bb9ca,65,135);const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.07,130),renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.3));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.20;renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);renderer.domElement.style.touchAction='none';renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';
 for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,e=>e.preventDefault(),{passive:false});
 const FIXED_FOV=72;renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();statusBox.style.display='block';statusBox.textContent='3D graphics context lost. Reload this page to restore the library.'});camera.rotation.order='YXZ';camera.position.set(0,1.78,18.0);const lanternLight=new THREE.PointLight(0xffd58a,0,12,2);scene.add(lanternLight);
@@ -1053,16 +1135,17 @@ function setAimHighlight(t){
 function target(){
  camera.updateMatrixWorld();aimRay.setFromCamera(aimCenter,camera);aimRay.far=4.5;
  const hits=aimRay.intersectObjects([...aimSurfaces,...occluders],false);
+ let chosen=null,blockDistance=4.5;
  for(const hit of hits){
    const obj=hit.object;
-   if(obj===shelfMesh){const id=hit.instanceId;if(id===undefined||shelves[id].floor!==floorNow())return null;return {type:'shelf',id,obj:shelves[id]}}
-   if(obj===looseMesh){const id=hit.instanceId;if(id===undefined||placed.has(id)||inventory.includes(id))continue;return {type:'book',id,obj:dropped[id]||allLoosePositions[id]}}
-   const key=keyObjs.find(k=>k.mesh===obj&&!keys.has(k.k));if(key)return {type:'key',id:key.k,obj:key};
-   const chest=chestObjs.find(c=>c.mesh===obj&&!chests.has(c.k));if(chest)return {type:'chest',id:chest.k,obj:chest};
-   // A wall, stair, floor or other solid object is in front of the target.
-   return null;
+   if(obj===shelfMesh){const id=hit.instanceId;blockDistance=hit.distance;if(id!==undefined&&shelves[id].floor===floorNow())chosen={type:'shelf',id,obj:shelves[id]};break;}
+   if(obj===looseMesh){const id=hit.instanceId;if(id===undefined||placed.has(id)||inventory.includes(id))continue;blockDistance=hit.distance;chosen={type:'book',id,obj:dropped[id]||allLoosePositions[id]};break;}
+   const key=keyObjs.find(k=>k.mesh===obj&&!keys.has(k.k));if(key){blockDistance=hit.distance;chosen={type:'key',id:key.k,obj:key};break;}
+   const chest=chestObjs.find(c=>c.mesh===obj&&!chests.has(c.k));if(chest){blockDistance=hit.distance;chosen={type:'chest',id:chest.k,obj:chest};break;}
+   blockDistance=hit.distance;break; // solid architecture wins
  }
- return null;
+ const npc=npcAimTarget(aimRay.ray,blockDistance);
+ return npc||chosen;
 }
 let autoShelveNext=0;let lanternOn=false,oracleSeries=null,oracleUntil=0,spectralUntil=0,spectralNext=0,spectralCooldown=0,teleportCooldown=0,magnetTick=0,magnetCycleActive=inventory.length===0;
 const abilityClock=()=>performance.now()/1000;
@@ -1085,7 +1168,7 @@ const floorDiff=sh.floor-floorNow();
 const arrival=dist<2.0&&floorDiff===0;
 const indicator=arrival?'✅':direction;
 const floorLabel=floorDiff>0?' · ↑ Upstairs':floorDiff<0?' · ↓ Downstairs':'';
-$('objective').textContent=`🧭 ${indicator} Shelf ${compassTarget+1} · ${dist.toFixed(1)}m${floorLabel}${arrival?' · Arrived!':''}`;}if(xpPerks.compass&&compassTarget===null)$('objective').textContent='🧭 Collect a book to find its shelf';let t=target();setAimHighlight(t);$('hint').textContent=t?.type==='book'?`📕 ${details(t.id)}`:t?.type==='shelf'?`📚 Shelf #${t.id+1} · ${t.id<SERIES?`${title(t.id*VOLUMES)} · ${genres[catalog[t.id*VOLUMES].genre]} · ${Array.from({length:VOLUMES},(_,v)=>placed.has(t.id*VOLUMES+v)?1:0).reduce((a,b)=>a+b,0)}/${VOLUMES} books`:'Reserve shelf · 0/0 books'}`:t?.type==='key'?'✨ Hidden key':t?.type==='chest'?`🎁 Chest ${t.id+1}: ${t.id===0?'Sprint (3 keys)':'Mega-jump (6 keys)'}`:'Aim directly at a book or shelf';$('act').textContent=t?.type==='book'?'PICK UP':t?.type==='shelf'?'PLACE BOOK':t?.type==='key'?'TAKE KEY':t?.type==='chest'?'OPEN CHEST':'INTERACT'}
+$('objective').textContent=`🧭 ${indicator} Shelf ${compassTarget+1} · ${dist.toFixed(1)}m${floorLabel}${arrival?' · Arrived!':''}`;}if(xpPerks.compass&&compassTarget===null)$('objective').textContent='🧭 Collect a book to find its shelf';let t=target();setAimHighlight(t);npcUpdateQuestHUD();npcBarkTick(t);$('hint').textContent=t?.type==='npc'?npcAimHint(t.id):t?.type==='book'?`📕 ${details(t.id)}`:t?.type==='shelf'?`📚 Shelf #${t.id+1} · ${t.id<SERIES?`${title(t.id*VOLUMES)} · ${genres[catalog[t.id*VOLUMES].genre]} · ${Array.from({length:VOLUMES},(_,v)=>placed.has(t.id*VOLUMES+v)?1:0).reduce((a,b)=>a+b,0)}/${VOLUMES} books`:'Reserve shelf · 0/0 books'}`:t?.type==='key'?'✨ Hidden key':t?.type==='chest'?`🎁 Chest ${t.id+1}: ${t.id===0?'Sprint (3 keys)':'Mega-jump (6 keys)'}`:'Aim at a book, shelf, or character';$('act').textContent=t?.type==='npc'?'TALK':t?.type==='book'?'PICK UP':t?.type==='shelf'?'PLACE BOOK':t?.type==='key'?'TAKE KEY':t?.type==='chest'?'OPEN CHEST':'INTERACT'}
 // v0.9.26: reference-inspired fairy portrait with transparent background, embedded offline.
 // Uses a camera-facing character plane rather than blocky primitive anatomy.
 const fairyRoot=new THREE.Group();camera.add(fairyRoot);scene.add(camera);fairyRoot.visible=false;
@@ -1312,9 +1395,9 @@ function animateFairy(now){
  return {yaw:0,pitch:0,roll:0};
 }
 function awardRow(){audioCue('complete');xp+=25;points+=1;toast('✨ Series complete! +25 XP · +1 skill point')}
-function placeBook(id,shelfId){if(shelfId>=SERIES||catalog[id].series!==shelfId){triggerFairy();return false}/* Any volume may be shelved in its matching series, regardless of order. */if(placed.has(id)){toast('That volume is already shelved.');return false}const sh=shelves[shelfId];flyBook(id,'shelf',{x:camera.position.x,y:camera.position.y-.32,z:camera.position.z});placed.add(id);inventory.splice(inventory.indexOf(id),1);spineMesh.setColorAt(id,shelfLeatherTint(id));spineMesh.instanceColor.needsUpdate=true;updateBindingBands(id);const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;const gainedXP=shelfCount*2+perkRank('fortune')*2;audioCue('shelf',shelfCount);xp+=gainedXP;if(shelfCount===VOLUMES){awardRow();toast(`Shelved ${name(id)} · 32/32 · +${gainedXP+25} XP · +1 SP · Series complete!`)}else toast(`Shelved ${name(id)} · ${shelfCount}/${VOLUMES} · +${gainedXP} XP`);save();return true}
-function interact(){if($('panel').style.display==='block')return;let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:.16+(t.id%3)*.06,z:t.obj.z});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done)refreshLoose()}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${keys.size}/6`)}else if(t.type==='chest'){if(keys.size<3+t.id*3){toast(`Need ${3+t.id*3} hidden keys to open this chest`);return}chests.add(t.id);t.obj.mesh.visible=false;save();toast(t.id===0?'Sprint unlocked! Movement speed increased.':'Mega-jump chest opened! Jump is now available.') }updateHUD()}
-$('act').onclick=interact;function panel(title,html){neutralizeArchiveInput();$('panelTitle').textContent=title;$('content').innerHTML=html;$('panel').style.display='block'}function close(){neutralizeArchiveInput();$('panel').style.display='none'}$('close').onclick=close;
+function placeBook(id,shelfId){if(shelfId>=SERIES||catalog[id].series!==shelfId){triggerFairy();return false}/* Any volume may be shelved in its matching series, regardless of order. */if(placed.has(id)){toast('That volume is already shelved.');return false}const sh=shelves[shelfId];flyBook(id,'shelf',{x:camera.position.x,y:camera.position.y-.32,z:camera.position.z});placed.add(id);npcRecordShelved(id,shelfId);inventory.splice(inventory.indexOf(id),1);spineMesh.setColorAt(id,shelfLeatherTint(id));spineMesh.instanceColor.needsUpdate=true;updateBindingBands(id);const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;const gainedXP=shelfCount*2+perkRank('fortune')*2;audioCue('shelf',shelfCount);xp+=gainedXP;if(shelfCount===VOLUMES){awardRow();toast(`Shelved ${name(id)} · 32/32 · +${gainedXP+25} XP · +1 SP · Series complete!`)}else toast(`Shelved ${name(id)} · ${shelfCount}/${VOLUMES} · +${gainedXP} XP`);save();return true}
+function interact(){if($('panel').style.display==='block')return;let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='npc'){npcStartConversation(t.id);return;}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:.16+(t.id%3)*.06,z:t.obj.z});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done)refreshLoose()}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${keys.size}/6`)}else if(t.type==='chest'){if(keys.size<3+t.id*3){toast(`Need ${3+t.id*3} hidden keys to open this chest`);return}chests.add(t.id);t.obj.mesh.visible=false;save();toast(t.id===0?'Sprint unlocked! Movement speed increased.':'Mega-jump chest opened! Jump is now available.') }updateHUD()}
+$('act').onclick=interact;function panel(title,html){neutralizeArchiveInput();npcConversation=null;$('panel').classList?.remove('npc-panel');$('panelTitle').textContent=title;$('content').innerHTML=html;$('panel').style.display='block'}function close(){neutralizeArchiveInput();npcConversation=null;$('panel').classList?.remove('npc-panel');$('panel').style.display='none'}$('close').onclick=close;
 function dropBook(id){if(!inventory.includes(id))return;let forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw);let x=Math.max(-25.5,Math.min(25.5,camera.position.x+forwardX*1.4)),z=Math.max(-27.5,Math.min(27.5,camera.position.z+forwardZ*1.4));const safe=findSafeDrop(x,z,id);if(!safe){toast('No clear space to drop that book here');return}dropped[id]=safe;inventory.splice(inventory.indexOf(id),1);active=0;save();refreshLoose();toast('Dropped '+name(id));openSatchel()}
 let satchelView='series';
 function satchelList(){
@@ -1352,7 +1435,7 @@ function bookwormTrip(){
   if(placed.has(id)||inventory.includes(id))continue;
   const shelfId=catalog[id].series,sh=shelves[shelfId],src=dropped[id]||allLoosePositions[id];
   if(!src)continue;
-  placed.add(id);delete dropped[id];spineMesh.setColorAt(id,shelfLeatherTint(id));spineMesh.instanceColor.needsUpdate=true;updateBindingBands(id);
+  placed.add(id);npcRecordShelved(id,shelfId);delete dropped[id];spineMesh.setColorAt(id,shelfLeatherTint(id));spineMesh.instanceColor.needsUpdate=true;updateBindingBands(id);
   flyBook(id,'shelf',{x:src.x,y:src.y??.16,z:src.z});
   const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;
   const gained=shelfCount*2+perkRank('fortune')*2;xp+=gained;totalXP+=gained;
@@ -1459,7 +1542,7 @@ function mapView(){
  };
 }
 $('map').onclick=()=>{mapFloor=floorNow();mapView()};
-$('help').onclick=()=>{panel('How to Play',`<p>A mischievous fairy scattered 12,800 books across this two-story archive. Restore all 400 thirty-two-volume series on 400 shelves.</p><p><b>Controls:</b> Left thumb joystick to move; right thumb drag to look. Both work simultaneously. Tap PICK UP or PLACE BOOK. Desktop: WASD + mouse drag + E, Space to jump. Mobile: tap JUMP to hop or vault the balcony railing.</p><p><b>Sorting:</b> Pick up to 10 books. Each book has a genre, series and volume (1–32). Find its numbered shelf and place volumes in any order. A complete series earns a skill point.</p><p><b>Keys:</b> Find 6 keys. The upstairs first chest opens with 3 keys and unlocks sprint. The second opens with all 6 and awards mega-jump access (jump physics not yet implemented).</p><p><b>Shelf Sight:</b> Spend 1 skill point in MAGIC to reveal nearby shelf numbers above bookcases. Spend 2 more to extend visibility.</p><p><b>Dropping:</b> Open SATCHEL and tap DROP BOOK. Books remain on the floor and can be recovered.</p><p><b>Progress:</b> Saved on this browser/device. v0.9.6 improves two-way staircase travel and retains precise crosshair targeting and shelf progress to the improved library layout; it remains a foundation build; decoration and navigation remain under development.</p><button id="restart">Reset all progress</button>`);const resetButton=$('content').querySelector('#restart');if(resetButton)resetButton.onclick=()=>{if(confirm('Erase all v0.7 progress?')){localStorage.removeItem(storage);localStorage.removeItem(poseStorage);location.reload()}}};
+$('help').onclick=()=>{panel('How to Play',`<p>A mischievous fairy scattered 12,800 books across this two-story archive. Restore all 400 thirty-two-volume series on 400 shelves.</p><p><b>Controls:</b> Left thumb joystick to move; right thumb drag to look. Both work simultaneously. Tap PICK UP or PLACE BOOK. Desktop: WASD + mouse drag + E, Space to jump. Mobile: tap JUMP to hop or vault the balcony railing.</p><p><b>Sorting:</b> Pick up to 10 books. Each book has a genre, series and volume (1–32). Find its numbered shelf and place volumes in any order. A complete series earns a skill point.</p><p><b>Keys:</b> Find 6 keys. The upstairs first chest opens with 3 keys and unlocks sprint. The second opens with all 6 and awards mega-jump access (jump physics not yet implemented).</p><p><b>Shelf Sight:</b> Spend 1 skill point in MAGIC to reveal nearby shelf numbers above bookcases. Spend 2 more to extend visibility.</p><p><b>Dropping:</b> Open SATCHEL and tap DROP BOOK. Books remain on the floor and can be recovered.</p><p><b>Progress:</b> Saved on this browser/device. v0.9.6 improves two-way staircase travel and retains precise crosshair targeting and shelf progress to the improved library layout; it remains a foundation build; decoration and navigation remain under development.</p><button id="npcJournalOpen">NPC Journal &amp; Quests</button><button id="restart">Reset all progress</button>`);const journalButton=$('npcJournalOpen');if(journalButton)journalButton.onclick=npcOpenJournal;const resetButton=$('content').querySelector('#restart');if(resetButton)resetButton.onclick=()=>{if(confirm('Erase all v0.7 progress?')){localStorage.removeItem(storage);localStorage.removeItem(poseStorage);location.reload()}}};
 let stairTravel=false,upperLevel=false,ladderTravel=false,jumpVelocity=0,jumpOffset=0,jumpQueued=false,fallingFromBalcony=false;
 const jumpButton=document.createElement("button");jumpButton.id="jump";jumpButton.textContent="JUMP";jumpButton.style.cssText="position:fixed;right:12px;bottom:calc(235px + env(safe-area-inset-bottom));z-index:4;background:#66448c;border:1px solid #f1bf66;border-radius:28px;padding:14px 17px;touch-action:manipulation";document.body.appendChild(jumpButton);jumpButton.addEventListener("pointerdown",e=>{e.preventDefault();if(!inputBlocked())jumpQueued=true});window.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&!inputBlocked()&&!e.target?.matches?.('input,textarea,select,[contenteditable="true"]')){e.preventDefault();jumpQueued=true}});
 const GROUND_EYE=1.78,UPPER_EYE=GALLERY_TOP+1.78;
@@ -1648,6 +1731,18 @@ const ledger=livingBox(desk,-.55,1.16,.16,.67,.055,.45,livingPurple);
 // The desk faces the open floor (+Z). The librarian belongs behind its back edge,
 // with the front of her body toward visitors, not on the public side.
 const witch=makeVisitor(0x493064,true,0);witch.position.set(0,0,-17.72);witch.rotation.y=0;
+// Scope the fallback scale to its own model, never the shared world/route root.
+// The primitive backup keeps its original parts and idle joint references.
+const witchPlaceholder=new THREE.Group();
+for(const part of [...witch.children])witchPlaceholder.add(part);
+witchPlaceholder.updateMatrixWorld(true);
+const placeholderBounds=new THREE.Box3().setFromObject(witchPlaceholder,true);
+const placeholderHeight=placeholderBounds.max.y-placeholderBounds.min.y;
+if(Number.isFinite(placeholderHeight)&&placeholderHeight>.01){
+ const k=2.24/placeholderHeight;
+ witchPlaceholder.scale.setScalar(k);witchPlaceholder.position.y=-placeholderBounds.min.y*k;
+}
+witch.add(witchPlaceholder);
 // v0.9.74: load the generated witch GLB without blocking startup.
 // The original procedural character remains available if CDN/model loading fails.
 const WITCH_GLB_URL='https://v3b.fal.media/files/b/0ab35ed9/iBagjLuB27cbzU_Q8k8M-_base_basic_pbr.glb';
@@ -1665,7 +1760,7 @@ const WITCH_MODEL_DESK_LIFT=0.0; // raised seated/standing desk anchor: keeps fa
   let bounds=new THREE.Box3().setFromObject(model);
   const dimensions=bounds.getSize(new THREE.Vector3());
   if(!Number.isFinite(dimensions.y)||dimensions.y<.01)throw new Error('Invalid character geometry');
-  model.scale.multiplyScalar(2.72/dimensions.y);
+  model.scale.multiplyScalar(2.24/dimensions.y);
   model.updateMatrixWorld(true);
   bounds.setFromObject(model);
   const center=bounds.getCenter(new THREE.Vector3());
@@ -1765,7 +1860,7 @@ function visitorRoute(from,to){
  const side=to[0]<0?-1:1;
  return [new THREE.Vector3(side*17,0,-20),new THREE.Vector3(side*17,0,to[1]),new THREE.Vector3(to[0],0,to[1])];
 }
-function beginWalk(v,mode){v.mode=mode;v.timer=0;v.routeIndex=0;
+function beginWalk(v,mode){v.mode=mode;v.timer=0;v.routeIndex=0;v.pace=0;
  v.route=mode==='leave'?[new THREE.Vector3(v.seat[0]<0?-17:17,0,v.seat[1]),new THREE.Vector3(v.seat[0]<0?-17:17,0,-21),new THREE.Vector3(0,0,-22)]:visitorRoute(v.npc.position,v.seat);
  // Depart the portal through the same clear outer aisle.
  if(mode==='enter')v.route=[new THREE.Vector3(v.seat[0]<0?-17:17,0,-21),new THREE.Vector3(v.seat[0]<0?-17:17,0,v.seat[1]),new THREE.Vector3(v.seat[0],0,v.seat[1])];
@@ -1932,21 +2027,35 @@ function initAmbientFairy(){
  ambientFairy={root,head:map.get(fairyHead),wings:fairyWings.map(({wing,side,upper})=>({wing:map.get(wing),side,upper})),arms:fairyArms.map(({shoulder,elbow,wrist,side})=>({shoulder:map.get(shoulder),elbow:map.get(elbow),wrist:map.get(wrist),side})),legs:fairyLegs.map(({leg,side})=>({leg:map.get(leg),side})),skirt:fairySkirtPanels.map(({pivot,i})=>({pivot:map.get(pivot),i}))};
 }
 initAmbientFairy();
+// Smooth perimeter flight: the actual book mound is 13 x 11.7 units.
+// Clearance includes the wing tips and book overhang, not just her root.
+function archiveFairyFlight(t){
+ const a=t*.108+.17*Math.sin(t*.34),rate=.108+.0578*Math.cos(t*.34);
+ const x=15.25*Math.cos(a),z=14.15*Math.sin(a),dx=-15.25*rate*Math.sin(a),dz=14.15*rate*Math.cos(a);
+ const speed=Math.hypot(dx,dz),y=1.89+.20*Math.sin(a*2.0)+.10*Math.sin(t*.83)+.025*Math.sin(t*5);
+ return {x,y,z,heading:Math.atan2(dx,dz),speed,bank:-.10-.065*Math.sin(a*2),pitch:-.045-.045*speed};
+}
 function animateAmbientFairy(dt,t){
  if(!ambientFairy)return;
  const {root,head,wings,arms,legs,skirt}=ambientFairy;
  root.visible=!fairyActive;if(!root.visible)return;
- const a=t*.28,dx=-2.15*.28*Math.sin(a),dz=1.48*.28*Math.cos(a);
- root.position.set(2.15*Math.cos(a),1.55+.20*Math.sin(a*2)+.035*Math.sin(t*5),-12.45+1.48*Math.sin(a));
- const heading=Math.atan2(dx,dz),delta=heading-root.rotation.y;
- root.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-4*dt));
- root.rotation.z=.10*Math.sin(a);root.rotation.x=-.065;
- head.rotation.set(.03*Math.sin(t*2),.09*Math.sin(t*.7),.04*Math.sin(t*1.8));
- for(const {wing,side,upper} of wings){wing.rotation.y=side*(.16+.48*Math.sin(t*24+(upper?0:.8)));wing.rotation.z=side*(.08+.11*Math.cos(t*24));}
- for(const {shoulder,elbow,wrist,side} of arms){shoulder.rotation.set(-.20+.10*Math.sin(t*4+side),0,side*.23);elbow.rotation.set(.15+.06*Math.sin(t*3),0,side*.12);wrist.rotation.set(.06*Math.sin(t*3),0,0);}
- for(const {leg,side} of legs){leg.rotation.x=.18+side*.10*Math.sin(t*4);leg.rotation.z=side*.07;}
- for(const {pivot,i} of skirt){pivot.rotation.z=.045*Math.sin(t*5+i*.7);pivot.rotation.x=.025*Math.cos(t*3+i);}
- if(typeof falAmbient!=='undefined'&&falAmbient)poseFalFairy(falAmbient,dt,t,0,.13,.30);
+ const talking=npcIsTalking('fairy');
+ if(!Number.isFinite(ambientFairy.flightClock))ambientFairy.flightClock=t;
+ if(!talking)ambientFairy.flightClock+=dt;
+ const p=archiveFairyFlight(ambientFairy.flightClock);
+ root.position.set(p.x,p.y+(talking?.025*Math.sin(t*5):0),p.z);
+ const face=talking?Math.atan2(camera.position.x-p.x,camera.position.z-p.z):p.heading;
+ const delta=face-root.rotation.y;
+ if(!ambientFairy.started){root.rotation.y=face;ambientFairy.started=true;}
+ else root.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-6*dt));
+ root.rotation.z=castDamp(root.rotation.z,talking?0:p.bank,dt,5);root.rotation.x=castDamp(root.rotation.x,talking?-.02:p.pitch,dt,5);
+ const glide=talking?0:castClamp((p.speed-.65)/2,0,1);
+ head.rotation.set(.035*Math.sin(t*2),.12*Math.sin(t*.72),.06*Math.sin(t*1.8));
+ for(const {wing,side,upper} of wings){wing.rotation.y=side*(.18+.60*Math.sin(t*27+(upper?0:.65)));wing.rotation.z=side*(.08+.15*Math.cos(t*27+(upper?0:.65)));}
+ for(const {shoulder,elbow,wrist,side} of arms){shoulder.rotation.set(-.20+.16*Math.sin(t*2.6+side)-.12*glide,0,side*.25);elbow.rotation.set(.21+.12*Math.sin(t*2.6+side+.3),0,0);wrist.rotation.set(.10*Math.sin(t*3+side),0,0);}
+ for(const {leg,side} of legs){leg.rotation.x=.22+.17*glide+side*.13*Math.sin(t*3.2);leg.rotation.z=side*.075;}
+ for(const {pivot,i} of skirt){pivot.rotation.z=.065*Math.sin(t*4.6+i*.7);pivot.rotation.x=.05*Math.cos(t*3.4+i);}
+ if(typeof falAmbient!=='undefined'&&falAmbient)poseFalFairy(falAmbient,dt,t,0,glide,.30);
 }
 // END ORIGINAL LIBRARIAN MOTION
 
@@ -2026,6 +2135,11 @@ function falNormalize(model,height,centerY=0,requireRig=true){
  const head=falFind(bones,['head','neck']),hips=falFind(bones,['hips','pelvis','hip']),spine=falFind(bones,['spine2','upperchest','chest','spine1','spine']);
  const hipY=hips?at(hips).y:limbs[0]?.leg?.start.y??height*.51;
  const armature={root,model,turn,bones,rest,limbs,head,hips,spine,at,height,centerY,valid,wingTargets:[],activeWalk:false,walk:null,walkWeight:0,sitDrop:falClamp(hipY-.61,.24,.57)};
+ if(valid&&centerY===0){
+  armature.ground={baseY:turn.position.y,offset:0,edits:[],feet:limbs.map(l=>({
+   limb:l,ankleY:at(l.side.foot).y,toeY:l.side.toe?at(l.side.toe).y:null,lock:null
+  }))};
+ }
  falCapTextures(model);return armature;
 }
 function falAim(avatar,joint,rest,childAxis,target,dt,snap=false){
@@ -2053,6 +2167,63 @@ function falJointPitch(avatar,joint,pitch,yaw,dt,snap=false){
  const want=b.multiply(a).multiply(avatar.rest.get(joint));
  joint.quaternion.slerp(want,snap?1:1-Math.exp(-9*Math.min(.06,dt)));
  joint.updateWorldMatrix(false,true);
+}
+// Ground support is applied to the visual model only. Never translate the
+// waypoint root, camera, props, chair, or world geometry.
+function falSupportOffset(current,rawOffsets,height,dt,standing){
+ const limit=height*.060,min=rawOffsets.length?Math.min(...rawOffsets):0;
+ const target=standing?falClamp(-min,-limit,limit):0;
+ return current+(target-current)*(1-Math.exp(-20*falClamp(dt,0,.075)));
+}
+function falClearGroundEdits(a){
+ if(!a.ground?.edits.length)return;
+ for(const [bone,q] of a.ground.edits)bone.quaternion.copy(q);
+ a.ground.edits.length=0;a.root.updateMatrixWorld(true);
+}
+function falGroundPose(a,dt,standing,walking=false){
+ const g=a.ground;if(!g||g.disabled)return;
+ try{falGroundPoseImpl(a,dt,standing,walking);}catch(e){
+  // Optional contact correction must not freeze the camera or render loop.
+  falClearGroundEdits(a);g.disabled=true;g.offset=0;
+  for(const f of g.feet)f.lock=null;
+  a.turn.position.y=g.baseY;a.root.updateMatrixWorld(true);
+  console.warn('Optional foot support disabled for an incompatible rig',e);
+ }
+}
+function falGroundPoseImpl(a,dt,standing,walking=false){
+ const g=a.ground;
+ a.root.updateMatrixWorld(true);
+ const height=a.height;
+ const measure=f=>{
+  const foot=a.at(f.limb.side.foot),toe=f.limb.side.toe?a.at(f.limb.side.toe):null;
+  return Math.min(foot.y-f.ankleY,toe&&f.toeY!==null?toe.y-f.toeY:Infinity)-g.offset;
+ };
+ g.offset=falSupportOffset(g.offset,g.feet.map(measure),height,dt,standing);
+ a.turn.position.y=g.baseY+g.offset;a.root.updateMatrixWorld(true);
+ // Only latch low support feet during locomotion; release on lift/turn or
+ // excessive drift. Small two-link corrections prevent large IK overrides.
+ if(!standing||!walking){for(const f of g.feet)f.lock=null;return;}
+ const values=g.feet.map(f=>measure(f)+g.offset),low=Math.min(...values);
+ const actorYaw=a.root.getWorldQuaternion(new THREE.Quaternion());
+ for(let i=0;i<g.feet.length;i++){
+  const f=g.feet[i],l=f.limb,ankle=l.side.foot.getWorldPosition(falV());
+  const contact=values[i]<=low+height*.017&&values[i]<height*.033;
+  if(!contact){f.lock=null;continue;}
+  if(!f.lock){f.lock={x:ankle.x,z:ankle.z,yaw:actorYaw.clone()};continue;}
+  const ex=f.lock.x-ankle.x,ez=f.lock.z-ankle.z,dist=Math.hypot(ex,ez);
+  if(dist>height*.09||Math.abs(f.lock.yaw.dot(actorYaw))<.994){f.lock=null;continue;}
+  if(dist<.004)continue;
+  const k=Math.min(1,height*.035/dist)*.75,goal=ankle.clone();
+  goal.x+=ex*k;goal.z+=ez*k;
+  // Preserve provider leg rotations between frames. The IK layer is temporary.
+  const chain=l.leg;
+  g.edits.push([chain.a,chain.a.quaternion.clone()],[chain.b,chain.b.quaternion.clone()]);
+  const target=a.root.worldToLocal(goal);
+  const start=a.at(chain.a),knee=a.at(chain.b),end=a.at(chain.c);
+  const axis=end.clone().sub(start).normalize(),bend=knee.clone().sub(start);
+  bend.addScaledVector(axis,-bend.dot(axis));if(bend.lengthSq()<1e-6)bend.set(0,0,1);else bend.normalize();
+  falChain(a,chain,target,bend.toArray(),dt,false);
+ }
 }
 function falStopWalk(avatar){
  if(!avatar.activeWalk||!avatar.walk)return;
@@ -2083,7 +2254,7 @@ async function falInstallWalk(avatar,loader,def){
 function falWalk(avatar,v,dt){
  if(!avatar.walk)return false;
  if(!avatar.activeWalk){
-  avatar.walk.action.reset().play();avatar.walk.action.fadeIn(.24);avatar.activeWalk=true;
+  avatar.walk.action.reset().play();avatar.walk.action.fadeIn(.30);avatar.activeWalk=true;
  }
  avatar.walk.action.setEffectiveTimeScale((.88+.28*(v.walkWeight||0))*(avatar.walkTempo||1));avatar.walk.mixer.update(dt);return true;
 }
@@ -2095,6 +2266,7 @@ function poseFalReader(v,dt,t,seated,snap=false){
   a.poseDebt=(a.poseDebt||0)+dt;const interval=Math.hypot(dx,dz)>14?1/24:1/45;
   if(a.poseDebt<interval)return;dt=Math.min(.075,a.poseDebt);a.poseDebt=0;
  }
+ falClearGroundEdits(a);
  const walk=(v.mode==='enter'||v.mode==='leave')&&(v.walkWeight||0)>.10;
  const book=a.book;
  if(book){const phase=(v.timer+v.index*2.1)%12;
@@ -2102,7 +2274,7 @@ function poseFalReader(v,dt,t,seated,snap=false){
   book.flip.visible=seated>.95&&phase>8.5&&phase<10;
   book.flip.rotation.z=book.flip.visible?Math.PI*castSmooth((phase-8.5)/1.5):0;
  }
- if(walk&&seated<.02&&falWalk(a,v,dt))return;
+ if(walk&&seated<.02&&falWalk(a,v,dt)){falGroundPose(a,dt,true,true);return;}
  falStopWalk(a);a.root.updateMatrixWorld(true);
  const phase=(v.timer+v.index*2.1)%12,flip=seated*between(8.5,9.1,phase)*(1-between(9.1,10,phase));
  for(const l of a.limbs){
@@ -2116,7 +2288,9 @@ function poseFalReader(v,dt,t,seated,snap=false){
   target.z=falLerp(target.z,leg.start.z+a.height*.28,seated)+.16*step*(1-seated);
   falChain(a,leg,target,[0,0,1],dt,snap);
  }
- falJointPitch(a,a.head,seated*(.19+.025*Math.sin(t*.9+v.index)),seated*.06*Math.sin(t*.65+v.index),dt,snap);
+ const talking=npcIsTalking(NPC_READER_IDS[v.index]);
+ falJointPitch(a,a.head,talking?.025:seated*(.19+.025*Math.sin(t*.9+v.index)),talking?npcLookYaw(v.npc,.63):seated*.06*Math.sin(t*.65+v.index),dt,snap);
+ falGroundPose(a,dt,seated<.02,walk);
 }
 // A feather-light chair-side book, centered on the existing table edge.
 function falReadingBook(parent){
@@ -2131,12 +2305,15 @@ function falReadingBook(parent){
 }
 // Mask only the high, outer silhouette of the actual Rodin wings. The center,
 // legs, forearms and face retain their original vertices and textures.
-function falWingWeight(x,y,h,base){
- return between(.175,.31,Math.abs(x)/h)*between(.54,.66,(y-base)/h);
+function falWingWeight(x,y,h,base,z=null,hingeZ=null){
+ const lateral=Math.abs(x)/h,vertical=(y-base)/h;
+ const upper=between(.175,.31,lateral)*between(.54,.66,vertical);
+ const lower=Number.isFinite(z)&&Number.isFinite(hingeZ)?between(.26,.39,lateral)*between(.17,.29,vertical)*(1-between(.5,.64,vertical))*between(.015,.085,(hingeZ-z)/h):0;
+ return Math.max(upper,.82*lower);
 }
 function falWingPoint(x,y,z,h,base,hingeZ,direction){
- const k=falWingWeight(x,y,h,base),sign=x>=0?1:-1,hingeX=sign*h*.105;
- const angle=direction*sign*.33*k,dx=x-hingeX,dz=z-hingeZ;
+ const k=falWingWeight(x,y,h,base,z,hingeZ),sign=x>=0?1:-1,hingeX=sign*h*.105;
+ const angle=direction*sign*.62*k,dx=x-hingeX,dz=z-hingeZ;
  return [hingeX+Math.cos(angle)*dx+Math.sin(angle)*dz,y,hingeZ-Math.sin(angle)*dx+Math.cos(angle)*dz];
 }
 function falSetupWings(a){
@@ -2151,10 +2328,10 @@ function falSetupWings(a){
    const dp=new Float32Array(p.count*3),dn=n?new Float32Array(n.count*3):null;
    for(let i=0;i<p.count;i++){
     v.fromBufferAttribute(p,i).applyMatrix4(to);
-    const weight=falWingWeight(v.x,v.y,a.height,a.centerY);if(weight<.001)continue;count++;
+    const weight=falWingWeight(v.x,v.y,a.height,a.centerY,v.z,hingeZ);if(weight<.001)continue;count++;
     q.fromArray(falWingPoint(v.x,v.y,v.z,a.height,a.centerY,hingeZ,direction)).applyMatrix4(from);
     dp[i*3]=q.x-p.getX(i);dp[i*3+1]=q.y-p.getY(i);dp[i*3+2]=q.z-p.getZ(i);
-    if(n){nn.fromBufferAttribute(n,i).applyMatrix3(normalTo).normalize();const ang=direction*(v.x>=0?1:-1)*.33*weight;
+    if(n){nn.fromBufferAttribute(n,i).applyMatrix3(normalTo).normalize();const ang=direction*(v.x>=0?1:-1)*.62*weight;
      const x=nn.x,z=nn.z;nn.x=Math.cos(ang)*x+Math.sin(ang)*z;nn.z=-Math.sin(ang)*x+Math.cos(ang)*z;nn.applyMatrix3(normalFrom).normalize();
      dn[i*3]=nn.x-n.getX(i);dn[i*3+1]=nn.y-n.getY(i);dn[i*3+2]=nn.z-n.getZ(i);
     }
@@ -2169,18 +2346,20 @@ function falSetupWings(a){
  });
 }
 function poseFalFairy(a,dt,t,gesture=0,depart=0,curiosity=0,snap=false){
- if(!a)return;const beat=Math.sin(t*(36+10*depart)),back=Math.max(0,beat),forward=Math.max(0,-beat);
+ if(!a)return;const beat=Math.sin(t*31+2.5*Math.sin(t*.9)),amplitude=.72+.28*falClamp(depart,0,1),back=Math.max(0,beat)*amplitude,forward=Math.max(0,-beat)*amplitude;
  for(const m of a.wingTargets){const indices=m.morphTargetDictionary;if(indices?.archiveWingBack!==undefined)m.morphTargetInfluences[indices.archiveWingBack]=back;if(indices?.archiveWingForward!==undefined)m.morphTargetInfluences[indices.archiveWingForward]=forward;}
  if(!a.valid)return;
  a.root.updateMatrixWorld(true);
  for(const l of a.limbs){
   const reach=l.sign===1?gesture:0,arm=l.arm,leg=l.leg;
-  const hand=falV(arm.start.x+l.sign*a.height*(.075+.12*reach),arm.start.y-a.height*(.22-.10*reach),arm.start.z+a.height*(.11+.18*reach-.07*depart));
+  const balance=.026*Math.sin(t*2.7+l.sign*1.1);
+  const hand=falV(arm.start.x+l.sign*a.height*(.115+.10*reach+balance),arm.start.y-a.height*(.19-.10*reach-balance),arm.start.z+a.height*(.13+.18*reach-.08*depart+balance));
   falChain(a,arm,hand,[l.sign*.7,-.4,-.3],dt,snap);
-  const foot=leg.restEnd.clone();foot.y+=a.height*(.075+.04*depart+.012*Math.sin(t*4+l.sign));foot.z-=a.height*(.075+.10*depart);
+  const foot=leg.restEnd.clone();foot.y+=a.height*(.07+.065*depart+.026*Math.sin(t*3.4+l.sign*1.3));foot.z-=a.height*(.09+.12*depart+.035*Math.sin(t*3.4+l.sign*1.3));
   falChain(a,leg,foot,[0,0,1],dt,snap);
  }
- falJointPitch(a,a.head,.06*curiosity-.08*gesture,.09*Math.sin(t*2.2),dt,snap);
+ falJointPitch(a,a.head,.06*curiosity-.08*gesture,.12*Math.sin(t*1.75),dt,snap);
+ falJointPitch(a,a.spine,.035+.065*depart,.045*Math.sin(t*1.6),dt,snap);
 }
 // Prefer a compatible local copy if installed by the owner; use the original
 // Fal CDN URL on the normal ZIP. Abort stalled downloads and retain per-NPC
@@ -2224,6 +2403,7 @@ async function loadFalCast(){
    }else{
     const v=visitors[def.index-1];if(!v)throw new Error('Unknown reader');
     const a=falNormalize(gltf.scene,def.height,0,true);
+    a.walkTempo=[1.01,.95,1.05,.98][v.index]||1;
     const priorY=v.npc.position.y,priorChildren=v.npc.children.map(child=>[child,child.visible]);
     const seated=v.mode==='read'?1:v.mode==='sit'?castSmooth(v.timer/1.25):v.mode==='stand'?1-castSmooth(v.timer/1.15):0;
     try{
@@ -2251,8 +2431,11 @@ loadFalCast();
 // BEGIN LIVING LIBRARIAN
 // Her improved Fal model is separate from the approved original. If its
 // downloads or skeleton fail, the previous librarian stays at the same desk.
-const LIBRARIAN_ASSET={"role":"Librarian","height":2.72,"local":"assets/librarian-mature.glb","localWalk":"assets/librarian-mature-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78e3a/QQvpsSkDa1dGw1D6Jp4gU_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78e34/KWaTiohb0B6XOF1-mcP8k_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78e39/ssF7Nv3jbdsuL8_9w_irW_walking_armature.glb"};
-const LIBRARIAN_PRIOR_ASSET={"role":"Librarian","height":2.72,"local":"assets/librarian.glb","localWalk":"assets/librarian-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78dd9/HVRA0BwYh_34wZLWHgkny_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78dce/_xzUC8nEL_0p6K8uwswns_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78dd8/4Lz6I3wtuLhmgwFaVHVGi_walking_armature.glb"};
+const LIBRARIAN_ASSET={"role":"Librarian","height":2.24,"local":"assets/librarian-mature.glb","localWalk":"assets/librarian-mature-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78e3a/QQvpsSkDa1dGw1D6Jp4gU_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78e34/KWaTiohb0B6XOF1-mcP8k_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78e39/ssF7Nv3jbdsuL8_9w_irW_walking_armature.glb"};
+const LIBRARIAN_PRIOR_ASSET={"role":"Librarian","height":2.24,"local":"assets/librarian.glb","localWalk":"assets/librarian-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78dd9/HVRA0BwYh_34wZLWHgkny_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78dce/_xzUC8nEL_0p6K8uwswns_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78dd8/4Lz6I3wtuLhmgwFaVHVGi_walking_armature.glb"};
+// The total height includes the pointed hat. Unhatted crown target ~2.0 units.
+const LIBRARIAN_SCALE=LIBRARIAN_ASSET.height/2.72;
+const LIBRARIAN_SPEED=1.18*LIBRARIAN_SCALE;
 const LIBRARIAN_HOME={x:0,z:-17.72,yaw:0};
 let librarianAssetState='loading';
 const libAngle=(n)=>Math.atan2(Math.sin(n),Math.cos(n));
@@ -2286,18 +2469,18 @@ function librarianSegmentClear(ax,az,bx,bz){
  return true;
 }
 function librarianMakeState(x=LIBRARIAN_HOME.x,z=LIBRARIAN_HOME.z,yaw=LIBRARIAN_HOME.yaw){
- return {x,z,yaw,mode:'desk',timer:0,duration:10,trip:0,route:[],routeIndex:0,face:0,walkWeight:0,walkPhase:0,yielding:false,near:false,greetClock:10,travel:0};
+ return {x,z,yaw,mode:'desk',timer:0,duration:10,trip:0,route:[],routeIndex:0,face:0,walkWeight:0,walkPhase:0,yielding:false,near:false,greetClock:10,travel:0,pace:0};
 }
 function librarianTurn(s,face,dt){
  const diff=libAngle(face-s.yaw);s.yaw=libAngle(s.yaw+diff*(1-Math.exp(-6.5*dt)));return diff;
 }
 function librarianEnterDesk(s){
- s.mode='desk';s.timer=0;s.duration=12+(s.trip%3)*3;s.face=0;s.route=[];s.routeIndex=0;s.walkWeight=0;s.yielding=false;
+ s.mode='desk';s.timer=0;s.duration=12+(s.trip%3)*3;s.face=0;s.route=[];s.routeIndex=0;s.walkWeight=0;s.yielding=false;s.pace=0;
 }
 function librarianBeginPatrol(s){
  const route=librarianRoute(s.trip);let x=s.x,z=s.z;
  for(const p of route){if(!librarianSegmentClear(x,z,p.x,p.z))return false;x=p.x;z=p.z;}
- s.route=route;s.routeIndex=0;s.timer=0;s.mode='walk';s.walkWeight=0;return true;
+ s.route=route;s.routeIndex=0;s.timer=0;s.mode='walk';s.walkWeight=0;s.pace=0;return true;
 }
 function librarianAdvance(s,elapsed,player=null,observers=[]){
  const dt=libClamp(Number.isFinite(elapsed)?elapsed:0,0,.05);s.timer+=dt;s.travel=0;
@@ -2325,7 +2508,7 @@ function librarianAdvance(s,elapsed,player=null,observers=[]){
  const tx=p.x-s.x,tz=p.z-s.z,dist=Math.hypot(tx,tz);
  if(dist<.025){
   // Snap only the final 2.5 cm of a segment, never teleport between stations.
-  s.x=p.x;s.z=p.z;s.routeIndex++;s.timer=0;s.walkWeight=0;
+  s.x=p.x;s.z=p.z;s.routeIndex++;s.timer=0;s.walkWeight=0;s.pace=0;
   if(p.action==='desk'){s.trip++;librarianEnterDesk(s);}
   else if(p.action!=='walk'){s.mode=p.action;s.face=p.face;s.duration=p.duration;}
   return s;
@@ -2335,10 +2518,13 @@ function librarianAdvance(s,elapsed,player=null,observers=[]){
  // NPCs are cosmetic, not physical colliders. Give a person directly ahead
  // room to pass instead of forcing camera changes or walking through them.
  s.yielding=Boolean((floor&&forward(dx,dz,1.05))||observers.some(o=>o.visible&&forward(o.x-s.x,o.z-s.z,.66)));
- const speed=1.18,turnWeight=Math.abs(diff)>.95?0:Math.max(0,Math.cos(diff));
- const step=s.yielding?0:Math.min(dist,dt*speed*turnWeight);
+ const speed=LIBRARIAN_SPEED,turnWeight=Math.abs(diff)>.95?0:Math.max(0,Math.cos(diff));
+ const approach=libClamp(dist/.50,.16,1);
+ const want=s.yielding?0:turnWeight*approach;
+ s.pace=s.yielding?0:want+((s.pace||0)-want)*Math.exp(-8*dt);
+ const step=s.yielding||turnWeight===0?0:Math.min(dist,dt*speed*Math.min(s.pace,turnWeight));
  const nx=s.x+tx/dist*step,nz=s.z+tz/dist*step;
- if(step>0&&librarianPointClear(nx,nz)){s.x=nx;s.z=nz;s.travel=step;s.walkPhase+=step*5.65;}
+ if(step>0&&librarianPointClear(nx,nz)){s.x=nx;s.z=nz;s.travel=step;s.walkPhase+=step*5.65/LIBRARIAN_SCALE;}
  s.walkWeight=dt>0?libClamp(s.travel/(dt*speed),0,1):0;
  return s;
 }
@@ -2389,41 +2575,117 @@ function librarianApplyGait(a,s,dt,fromClip){
  librarianOffsetJoint(a,a.head,g.head);
  for(const l of a.limbs)librarianOffsetJoint(a,l.side.upperArm,l.sign===1?g.leftArm:g.rightArm);
 }
+// Optional, texture-guided secondary motion on the actual lower robe. Do not
+// guess at vertices if material/UV data are absent; preserve approved mesh.
+function librarianClothWeight(x,y,z,h,r,g,b){
+ if(![x,y,z,h,r,g,b].every(Number.isFinite)||h<=0)return 0;
+ const yN=y/h,contrast=Math.max(r,g,b)-Math.min(r,g,b);
+ const purple=r>g*1.10&&b>g*1.07&&b>r*.53;
+ const teal=g>r*1.20&&b>r*1.20&&b>g*.65;
+ if((!purple&&!teal)||contrast<18)return 0;
+ return between(.09,.17,yN)*(1-between(.34,.50,yN))*between(.035,.085,Math.hypot(x,z)/h);
+}
+function librarianSetupRobe(a){
+ a.robeTargets=[];a.root.updateMatrixWorld(true);
+ const inv=a.root.matrixWorld.clone().invert();
+ const images=new Map();
+ a.model.traverse(mesh=>{
+  if(!mesh.isSkinnedMesh||Array.isArray(mesh.material)||!mesh.material?.map||mesh.geometry.morphAttributes.position?.length)return;
+  const tex=mesh.material.map,img=tex.image,src=mesh.geometry,uv=src.attributes.uv,p=src.attributes.position;
+  if(!img?.width||!img.height||!uv||!p)return;
+  try{
+   if(!images.has(tex)){
+    const canvas=document.createElement('canvas'),k=Math.min(1,512/Math.max(img.width,img.height));
+    canvas.width=Math.max(1,Math.round(img.width*k));canvas.height=Math.max(1,Math.round(img.height*k));
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    images.set(tex,{data:ctx.getImageData(0,0,canvas.width,canvas.height).data,w:canvas.width,h:canvas.height});
+   }
+   const im=images.get(tex),to=inv.clone().multiply(mesh.matrixWorld),from=to.clone().invert(),pt=falV(),q=falV(),st=new THREE.Vector2();
+   const weights=new Float32Array(p.count);let count=0;const deltas=new Float32Array(p.count*3);
+   tex.updateMatrix();
+   for(let i=0;i<p.count;i++){
+    pt.fromBufferAttribute(p,i).applyMatrix4(to);
+    st.fromBufferAttribute(uv,i);tex.transformUv(st);
+    const ux=Math.max(0,Math.min(im.w-1,Math.round(st.x*(im.w-1)))),uy=Math.max(0,Math.min(im.h-1,Math.round(st.y*(im.h-1))));
+    let r=0,g=0,b=0,n=0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+     const xx=Math.max(0,Math.min(im.w-1,ux+dx)),yy=Math.max(0,Math.min(im.h-1,uy+dy)),j=(yy*im.w+xx)*4;
+     r+=im.data[j];g+=im.data[j+1];b+=im.data[j+2];n++;
+    }
+    const w=librarianClothWeight(pt.x,pt.y,pt.z,a.height,r/n,g/n,b/n);weights[i]=w;if(w>.02)count++;
+   }
+   if(count<20||count>p.count*.5)return;
+   // Ease boundary weights over triangle neighbors twice, while keeping
+   // unselected skin/trouser/boot vertices unchanged.
+   const index=src.index,idx=i=>index?index.getX(i):i,total=index?index.count:p.count;
+   for(let iter=0;iter<2;iter++){
+    const accum=new Float32Array(p.count),degree=new Uint16Array(p.count);
+    for(let i=0;i+2<total;i+=3){
+     const A=idx(i),B=idx(i+1),C=idx(i+2);
+     accum[A]+=weights[B]+weights[C];accum[B]+=weights[A]+weights[C];accum[C]+=weights[A]+weights[B];degree[A]+=2;degree[B]+=2;degree[C]+=2;
+    }
+    for(let i=0;i<weights.length;i++)if(weights[i]>0&&degree[i])weights[i]=.55*weights[i]+.45*accum[i]/degree[i];
+   }
+   for(let i=0;i<p.count;i++){
+    const w=weights[i];if(w<.001)continue;
+    pt.fromBufferAttribute(p,i).applyMatrix4(to);
+    // Maximum offset is only ~2 cm on the corrected model, concentrated
+    // toward the hem. The provider skeleton continues to drive the coat.
+    q.copy(pt);q.x+=a.height*.010*w;q.z+=a.height*.009*w*Math.sign(pt.x||1);q.applyMatrix4(from);
+    deltas[i*3]=q.x-p.getX(i);deltas[i*3+1]=q.y-p.getY(i);deltas[i*3+2]=q.z-p.getZ(i);
+   }
+   const geom=src.clone(),morph=new THREE.BufferAttribute(deltas,3);morph.name='archiveRobeSway';
+   geom.morphAttributes.position=[morph];geom.morphTargetsRelative=true;geom.computeBoundingSphere();
+   mesh.geometry=geom;mesh.updateMorphTargets();a.robeTargets.push(mesh);
+  }catch(e){console.warn('Optional robe motion skipped for incompatible mesh',e);}
+ });
+}
+function librarianPoseRobe(a,s,dt,t,moving){
+ if(!a.robeTargets?.length)return;
+ const act=a.walk?.action,cycle=act?.getClip()?.duration;
+ const phase=a.activeWalk&&cycle>0?2*Math.PI*act.time/cycle:s.walkPhase;
+ const target=moving?.82*Math.sin(phase-.82)*s.walkWeight:.06*Math.sin(t*1.6);
+ a.robeWeight=target+((a.robeWeight||0)-target)*Math.exp(-7*libClamp(dt,0,.075));
+ for(const m of a.robeTargets){const idx=m.morphTargetDictionary?.archiveRobeSway;if(idx!==undefined)m.morphTargetInfluences[idx]=libClamp(a.robeWeight,-1,1);}
+}
+
 function poseLivingLibrarian(a,s,dt,t,snap=false){
- librarianClearGait(a);
+ falClearGroundEdits(a);librarianClearGait(a);
  const moving=s.mode==='walk'&&s.walkWeight>.065&&!s.yielding;
  const b=a.heldBook;
  const read=s.mode==='read',deskMode=s.mode==='desk',inspect=s.mode==='inspect';
  const readyBook=read||deskMode;
+ const bodyScale=a.height/2.72;
  if(b){
   b.root.visible=readyBook;
   // The desk remains at its original location; the book rests just inside
   // the back edge. Away from the desk, she carries an open reading volume.
-  b.root.position.set(0,deskMode?1.16:a.height*.49,deskMode?.52:.46);
+  b.root.scale.setScalar(deskMode?1:bodyScale);
+  b.root.position.set(0,deskMode?1.16:a.height*.53,deskMode?.52:.37*bodyScale);
   b.root.rotation.x=deskMode?0:-.25;b.root.rotation.y=0;
   const phase=s.timer%11;b.flip.visible=readyBook&&phase>6.6&&phase<7.9;
   b.flip.rotation.z=b.flip.visible?Math.PI*libSmooth((phase-6.6)/1.3):0;
  }
- if(moving&&falWalk(a,s,dt)){librarianApplyGait(a,s,dt,true);return;}
+ if(moving&&falWalk(a,s,dt)){librarianApplyGait(a,s,dt,true);falGroundPose(a,dt,true,true);librarianPoseRobe(a,s,dt,t,true);return;}
  falStopWalk(a);a.root.updateMatrixWorld(true);
  const greet=s.near?libSmooth(s.greetClock/.42)*(1-libSmooth((s.greetClock-1.45)/.85)):0;
  const idleBreath=.018*Math.sin(t*1.85);
  for(const l of a.limbs){
   const arm=l.arm,leg=l.leg,p=s.walkPhase+(l.sign===1?0:Math.PI),stride=Math.sin(p)*s.walkWeight;
-  let target=falV(arm.start.x+l.sign*.07,arm.start.y-(arm.A+arm.B)*.90,arm.start.z+.07+.088*stride);
+  let target=falV(arm.start.x+l.sign*.07*bodyScale,arm.start.y-(arm.A+arm.B)*.90,arm.start.z+(.07+.088*stride)*bodyScale);
   if(readyBook){
-   target.set(l.sign*.165,deskMode?1.24:a.height*.52,.47+(l.sign===1?.025:0));
+   target.set(l.sign*.165*(deskMode?1:bodyScale),deskMode?1.24:a.height*.54,((deskMode?.47:.38)+(l.sign===1?.025:0))*(deskMode?1:bodyScale));
    const turn=s.timer%11;
-   if(l.sign===1&&turn>6.6&&turn<7.9)target.y+=.13*Math.sin(Math.PI*libClamp((turn-6.6)/1.3,0,1));
-   if(deskMode&&greet>.01&&l.sign===1)target.lerp(falV(arm.start.x+.11,a.height*.64,.38),greet*.85);
+   if(l.sign===1&&turn>6.6&&turn<7.9)target.y+=.13*bodyScale*Math.sin(Math.PI*libClamp((turn-6.6)/1.3,0,1));
+   if(deskMode&&greet>.01&&l.sign===1)target.lerp(falV(arm.start.x+.11*bodyScale,a.height*.64,.38*bodyScale),greet*.85);
   }else if(inspect&&l.sign===1){
    const lift=libSmooth(s.timer/.7)*(1-libSmooth((s.timer-3.6)/.7));
-   target.lerp(falV(arm.start.x+.05,a.height*.55,.40),lift*.65);
+   target.lerp(falV(arm.start.x+.05*bodyScale,a.height*.55,.40*bodyScale),lift*.65);
   }else if(s.yielding&&greet>.01&&l.sign===1){
-   target.lerp(falV(arm.start.x+.06,a.height*.60,.32),greet*.7);
+   target.lerp(falV(arm.start.x+.06*bodyScale,a.height*.60,.32*bodyScale),greet*.7);
   }
   falChain(a,arm,target,[l.sign*.50,-.75,-.26],dt,snap);
-  const ft=leg.restEnd.clone();ft.z+=.125*stride;ft.y+=.065*Math.max(0,Math.cos(p))*s.walkWeight;
+  const ft=leg.restEnd.clone();ft.z+=.125*stride*bodyScale;ft.y+=.065*Math.max(0,Math.cos(p))*s.walkWeight*bodyScale;
   falChain(a,leg,ft,[0,0,1],dt,snap);
  }
  const dx=camera.position.x-s.x,dz=camera.position.z-s.z;
@@ -2433,13 +2695,15 @@ function poseLivingLibrarian(a,s,dt,t,snap=false){
  falJointPitch(a,a.head,pitch,gaze,dt,snap);
  falJointPitch(a,a.spine,idleBreath,0,dt,snap);
  if(moving)librarianApplyGait(a,s,dt,false);else a.gaitWeight=0;
+ falGroundPose(a,dt,true,moving);librarianPoseRobe(a,s,dt,t,moving);
 }
 function tickFalLibrarian(dt,t){
  if(!witchEnhancedRig||!librarianRoutine){poseLibrarian(dt,t);return;}
  const s=librarianRoutine;
  try{
   const people=visitors.map(v=>({x:v.npc.position.x,z:v.npc.position.z,visible:v.npc.visible}));
-  librarianAdvance(s,dt,{x:camera.position.x,y:camera.position.y,z:camera.position.z},people);
+  if(npcIsTalking('archivist')){s.walkWeight=0;s.pace=0;s.near=true;s.yielding=false;s.greetClock+=dt;librarianTurn(s,s.mode==='desk'?0:Math.atan2(camera.position.x-s.x,camera.position.z-s.z),dt);}
+  else librarianAdvance(s,dt,{x:camera.position.x,y:camera.position.y,z:camera.position.z},people);
   witch.position.set(s.x,0,s.z);witch.rotation.y=s.yaw;
   // Root navigation is updated every frame; distant skeletal updates are
   // throttled to reduce CPU work on the user's mobile device.
@@ -2468,12 +2732,13 @@ async function librarianChooseAsset(loader,attempt){
 }
 async function librarianPrepareAsset(loader,def){
  const gltf=await falAsset(loader,def.local,def.rig);
- const candidate=falNormalize(gltf.scene,2.72,0,true);
+ const candidate=falNormalize(gltf.scene,def.height,0,true);
  candidate.walkTempo=.93; // preserve measured, confident gait
  const prior=witch.children.map(child=>[child,child.visible]);
  const state=librarianMakeState(witch.position.x,witch.position.z,witch.rotation.y);
  try{
   witch.add(candidate.root);candidate.heldBook=librarianBook(candidate);
+  try{librarianSetupRobe(candidate);}catch(e){console.warn('Optional cloth sway unavailable',e);}
   poseLivingLibrarian(candidate,state,.05,performance.now()/1000,true);
   witchEnhancedRig=candidate;librarianRoutine=state;
   for(const [child] of prior)child.visible=false;
@@ -2499,13 +2764,150 @@ loadLivingLibrarian();
 
 
 
+// BEGIN ARCHIVE NPC INTERACTION
+// Small body volumes instead of raycasting thousands of skinned triangles.
+// Ordinary book/shelf/architecture hits always occlude a character behind them.
+function npcRaySphere(origin,dir,center,r){
+ const x=center.x-origin.x,y=center.y-origin.y,z=center.z-origin.z,along=x*dir.x+y*dir.y+z*dir.z;
+ const d2=x*x+y*y+z*z-along*along,delta=r*r-d2;
+ if(delta<0)return Infinity;
+ const root=Math.sqrt(Math.max(0,delta)),near=along-root,far=along+root;
+ return far<0?Infinity:Math.max(0,near);
+}
+function npcRayBox(origin,dir,lo,hi){
+ let min=0,max=Infinity;
+ for(const k of ['x','y','z']){
+  if(Math.abs(dir[k])<1e-8){if(origin[k]<lo[k]||origin[k]>hi[k])return Infinity;continue;}
+  let a=(lo[k]-origin[k])/dir[k],b=(hi[k]-origin[k])/dir[k];
+  if(a>b)[a,b]=[b,a];min=Math.max(min,a);max=Math.min(max,b);if(max<min)return Infinity;
+ }return max>=0?min:Infinity;
+}
+function npcAimCandidates(){
+ if(floorNow()!==0)return [];
+ const items=[];
+ const human=(id,n,h)=>{
+  if(!n||n.visible===false)return;
+  const p=n.position,r=Math.min(.40,h*.18);
+  items.push({id,root:n,balls:[{x:p.x,y:p.y+h*.55,z:p.z,r},{x:p.x,y:p.y+h*.79,z:p.z,r:r*.80}]});
+ };
+ human('archivist',witch,2.24);
+ for(const v of visitors)if(v.mode!=='wait')human(NPC_READER_IDS[v.index],v.npc,v.falRig?.height||2.1);
+ if(ambientFairy?.started&&ambientFairy.root.visible&&!fairyActive){
+  const p=ambientFairy.root.position;
+  items.push({id:'fairy',root:ambientFairy.root,balls:[{x:p.x,y:p.y,z:p.z,r:.32},{x:p.x,y:p.y+.19,z:p.z,r:.23}]});
+ }
+ return items;
+}
+function npcAimTarget(ray,objectDistance){
+ const candidates=npcAimCandidates();if(!candidates.length)return null;
+ const origin=ray.origin,direction=ray.direction;
+ let nearest=Math.min(3.3,objectDistance),hit=null;
+ // Treat the desk/counter and reading table tops as additional blockers for NPC-only rays.
+ // A direct view of an NPC above the counter remains interactable.
+ const surfaces=[{lo:{x:-1.66,y:0,z:-17.39},hi:{x:1.66,y:1.13,z:-16.01}},
+  ...readingLocations.map(([x,z])=>({lo:{x:x-1.35,y:.84,z:z-.72},hi:{x:x+1.35,y:.96,z:z+.72}}))];
+ for(const b of surfaces)nearest=Math.min(nearest,npcRayBox(origin,direction,b.lo,b.hi));
+ for(const c of candidates)for(const b of c.balls){
+  const d=npcRaySphere(origin,direction,b,b.r);
+  if(d<nearest-.025){nearest=d;hit={type:'npc',id:c.id,obj:c.root,distance:d};}
+ }
+ return hit;
+}
+function npcEscape(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function npcContext(){
+ const first=satchelList()[0],b=first===undefined?null:catalog[first];
+ return {state:npcSocial,placed:placed.size,firstBook:b,shelfFloor:b?shelves[b.series].floor:null};
+}
+function npcAimHint(id){
+ const d=NPC_BY_ID[id];if(!d)return 'Talk';
+ const q=npcQuestStatus(npcSocial,id);
+ return d.name+' · '+d.role+(q==='ready'?' · Quest ready to turn in':npcSocial.people[id].met?' · Talk':' · Introduce yourself');
+}
+function npcUpdateQuestHUD(){
+ const e=$('npcQuestHUD'),id=npcSocial.tracked;
+ if(!e)return;
+ if(!id||!NPC_BY_ID[id]||!['active','ready'].includes(npcQuestStatus(npcSocial,id))){e.hidden=true;return;}
+ const d=NPC_BY_ID[id],m=npcSocial.people[id];
+ e.textContent=npcQuestStatus(npcSocial,id)==='ready'?'Quest ready · Return to '+d.name:d.name+': '+d.quest+' '+m.marks.length+'/'+d.count;
+ e.hidden=false;
+}
+let npcBarkUntil=0;
+function npcBarkTick(target){
+ const e=$('npcBark');if(!e)return;
+ const now=performance.now()/1000;
+ if($('panel').style.display==='block'){e.hidden=true;return;}
+ if(now>=npcBarkUntil)e.hidden=true;
+ if(target?.type!=='npc'){
+  if(now>npcBarkRearmAt)npcBarkId=null;return;
+ }
+ npcBarkRearmAt=now+4;
+ if(target.distance>2.4||now<npcBarkNext||npcBarkId===target.id)return;
+ const id=target.id,d=NPC_BY_ID[id],m=npcSocial.people[id],q=npcQuestStatus(npcSocial,id);
+ const lines={archivist:'Come, let us put this archive in order.',scholar:'So much history, so many lost volumes.',quill:'Every book has a story to tell.',herbalist:'Knowledge grows where you tend it.',stargazer:'The stars are waiting for their stories.',fairy:'Careful with those shelves, bookworm!'};
+ e.textContent=d.name+': '+(q==='ready'?'I have been waiting to hear from you.':m.met?'Good to see you again.':lines[id]);
+ e.hidden=false;npcBarkId=id;npcBarkNext=now+16;npcBarkUntil=now+2.8;
+}
+function npcQuestCard(d){
+ const m=npcSocial.people[d.id],q=npcQuestStatus(npcSocial,d.id);
+ const label={available:'Available',active:'In progress',ready:'Ready to turn in',completed:'Completed'}[q];
+ const ratio=Math.round(m.marks.length/d.count*100);
+ return '<div class="npc-quest"><b>'+npcEscape(d.quest)+'</b><p style="margin:5px 0">'+npcEscape(d.goal)+'</p><div class="npc-meter"><span style="width:'+ratio+'%"></span></div><span class="npc-status">'+label+' · '+m.marks.length+'/'+d.count+' · '+d.reward+' XP</span></div>';
+}
+function npcStartConversation(id){
+ const d=NPC_BY_ID[id];if(!d)return;
+ const m=npcSocial.people[id];m.met=true;m.visits=Math.min(9999,m.visits+1);if(id==='archivist'&&librarianRoutine)librarianRoutine.greetClock=0;save();
+ npcShowDialogue(id);
+}
+function npcShowDialogue(id,kind='dialogue',message=''){
+ const d=NPC_BY_ID[id];if(!d)return;
+ const q=npcQuestStatus(npcSocial,id),ctx=npcContext();
+ const line=message||(kind==='help'?npcHelpLine(id,ctx):npcTalkLine(id,ctx));
+ const action=q==='available'?'<button id="npcAccept">Accept quest</button>':q==='ready'?'<button id="npcClaim">Turn in quest</button>':q==='active'?'<button id="npcTrack">Track quest</button>':'';
+ panel(d.name+' · '+d.role,'<p class="npc-line">'+npcEscape(line)+'</p>'+npcQuestCard(d)+'<div class="npc-actions">'+action+'<button id="npcAsk">Ask for advice</button><button id="npcJournal">Journal</button><button id="npcFarewell">Goodbye</button></div>');
+ npcConversation=id;$('panel').classList?.add('npc-panel');const bark=$('npcBark');if(bark)bark.hidden=true;
+ const bind=(key,fn)=>{const b=$(key);if(b)b.onclick=fn;};
+ bind('npcAccept',()=>{if(npcQuestAccept(npcSocial,id)){save();npcUpdateQuestHUD();npcShowDialogue(id,'dialogue','Thank you. '+d.goal+'. Come back when you are finished.');}});
+ bind('npcClaim',()=>{const award=npcQuestClaim(npcSocial,id);if(award>0){xp+=award;save();audioCue('complete');npcUpdateQuestHUD();npcShowDialogue(id,'dialogue','Well done. Your help has earned '+award+' XP.');}});
+ bind('npcTrack',()=>{npcSocial.tracked=id;save();npcUpdateQuestHUD();npcShowDialogue(id,'dialogue','I will be here when your task is complete.');});
+ bind('npcAsk',()=>npcShowDialogue(id,'help'));bind('npcJournal',npcOpenJournal);bind('npcFarewell',close);
+}
+function npcOpenJournal(){
+ let html='<p>Meet the archive’s six residents. Accept quests by talking to them; return to the same character to claim rewards.</p>';
+ for(const d of ARCHIVE_NPCS){
+  const q=npcQuestStatus(npcSocial,d.id),m=npcSocial.people[d.id],status={available:m.met?'Quest available':'Not yet met',active:'In progress',ready:'Return to '+d.name,completed:'Completed · Reward claimed'}[q];
+  html+='<div class="npc-row"><b>'+npcEscape(d.name)+' · '+npcEscape(d.role)+'</b><p>'+npcEscape(d.quest)+' · '+m.marks.length+'/'+d.count+'</p><span class="npc-status">'+npcEscape(status)+'</span>'+(['active','ready'].includes(q)?'<div><button data-npctrack="'+d.id+'">'+(npcSocial.tracked===d.id?'Tracking':'Track quest')+'</button></div>':'')+'</div>';
+ }
+ panel('Archive Journal',html+'<button id="npcJournalDone">Return to archive</button>');
+ $('content').querySelectorAll('[data-npctrack]').forEach(b=>b.onclick=()=>{const id=b.dataset.npctrack;if(['active','ready'].includes(npcQuestStatus(npcSocial,id))){npcSocial.tracked=id;save();npcUpdateQuestHUD();npcOpenJournal();}});
+ $('npcJournalDone').onclick=close;
+}
+function npcReaderYield(v,dx,dz){
+ const n=v.npc.position;
+ const dot=(ox,oz)=>ox*dx+oz*dz;
+ if(floorNow()===0){const ox=camera.position.x-n.x,oz=camera.position.z-n.z;if(Math.hypot(ox,oz)<.94&&dot(ox,oz)>0)return true;}
+ // Id-order priority prevents symmetric reader-reader deadlocks.
+ return visitors.some(o=>o!==v&&o.index<v.index&&o.npc.visible&&['enter','leave'].includes(o.mode)&&Math.hypot(o.npc.position.x-n.x,o.npc.position.z-n.z)<.77&&dot(o.npc.position.x-n.x,o.npc.position.z-n.z)>0);
+}
+function npcLookYaw(root,limit=.60){
+ const a=Math.atan2(camera.position.x-root.position.x,camera.position.z-root.position.z)-root.rotation.y;
+ return Math.max(-limit,Math.min(limit,Math.atan2(Math.sin(a),Math.cos(a))));
+}
+// END ARCHIVE NPC INTERACTION
+
 function animateLivingArchive(dt,now){
  const t=now/1000;
  portalDisk.material.opacity=.43+.12*Math.sin(t*2.2);
  portalRings.forEach((ring,i)=>{ring.rotation.z=t*(i%2?-.38:.27)+i*1.4});
  if(typeof witchEnhancedRig!=='undefined'&&witchEnhancedRig)tickFalLibrarian(dt,t);else poseLibrarian(dt,t);animateAmbientFairy(dt,t);
  for(const v of visitors){
-  v.timer+=dt;const n=v.npc;
+  const n=v.npc;
+  if(npcIsTalking(NPC_READER_IDS[v.index])&&v.mode!=='wait'){
+   const seated=v.mode==='read'?1:v.mode==='sit'?castSmooth(v.timer/1.25):v.mode==='stand'?1-castSmooth(v.timer/1.15):0;
+   v.walkWeight=0;v.pace=0;
+   if(seated<.02){const face=npcLookYaw(n,Math.PI);n.rotation.y+=face*(1-Math.exp(-7*dt));}
+   poseReader(v,dt,t,seated,0);continue;
+  }
+  v.timer+=dt;
   if(v.mode==='read'||v.mode==='sit'||v.mode==='stand'){
    const seated=v.mode==='read'?1:v.mode==='sit'?castSmooth(v.timer/1.25):1-castSmooth(v.timer/1.15);
    const face=v.seat[0]<0?Math.PI/2:-Math.PI/2;
@@ -2524,16 +2926,19 @@ function animateLivingArchive(dt,now){
     continue;
    }
    const dx=dest.x-n.position.x,dz=dest.z-n.position.z,dist=Math.hypot(dx,dz);
-   const speed=1.45,step=Math.min(dist,speed*Math.min(dt,.05));
+   const speed=1.35+.055*v.index;
+   const targetYaw=dist>.001?Math.atan2(dx,dz):n.rotation.y,delta=Math.atan2(Math.sin(targetYaw-n.rotation.y),Math.cos(targetYaw-n.rotation.y));
+   const yielding=npcReaderYield(v,dx,dz);
+   const wanted=yielding||Math.abs(delta)>1.1?0:Math.max(0,Math.cos(delta))*castClamp(dist/.46,.2,1);
+   v.pace=yielding?0:castDamp(v.pace||0,wanted,dt,8);const step=yielding?0:Math.min(dist,speed*Math.min(dt,.05)*Math.min(v.pace,wanted+.15));
    if(dist>.001){
     n.position.x+=dx/dist*step;n.position.z+=dz/dist*step;
-    const targetYaw=Math.atan2(dx,dz),delta=targetYaw-n.rotation.y;
-    n.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-12*dt));
+    n.rotation.y+=delta*(1-Math.exp(-9*dt));
    }
-   if(dist<.12)v.routeIndex++;
+   if(dist<.07){v.routeIndex++;v.pace=0;}
    const travel=dist>.001?step:0;v.walkPhase+=travel*5.5;
    const weight=Math.min(1,travel/Math.max(.001,dt)/speed),swing=Math.sin(v.walkPhase)*weight;v.walkWeight=weight;
-   n.position.y=castDamp(n.position.y,.018*Math.abs(swing),dt,14);poseReader(v,dt,t,0,swing);
+   n.position.y=castDamp(n.position.y,v.falRig?0:.018*Math.abs(swing),dt,14);poseReader(v,dt,t,0,swing);
   }
  }
 }
