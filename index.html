@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.7</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.9</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -9,7 +9,7 @@
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.7 · Fae &amp; Scholars</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.9 · The Head Archivist</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -1651,7 +1651,7 @@ const witch=makeVisitor(0x493064,true,0);witch.position.set(0,0,-17.72);witch.ro
 // v0.9.74: load the generated witch GLB without blocking startup.
 // The original procedural character remains available if CDN/model loading fails.
 const WITCH_GLB_URL='https://v3b.fal.media/files/b/0ab35ed9/iBagjLuB27cbzU_Q8k8M-_base_basic_pbr.glb';
-let witchModel=null,witchMixer=null,witchModelReady=false;
+let witchModel=null,witchMixer=null,witchModelReady=false,witchEnhancedRig=null;
 let witchRestY=0; // preserve the GLB floor-alignment offset during idle animation
 const WITCH_MODEL_DESK_LIFT=0.0; // raised seated/standing desk anchor: keeps face and torso above counter
 (async()=>{
@@ -1703,6 +1703,7 @@ const WITCH_MODEL_DESK_LIFT=0.0; // raised seated/standing desk anchor: keeps fa
    obj.material=Array.isArray(obj.material)?adjusted:adjusted[0];
   }});
   witch.add(model);witchModel=model;witchModelReady=true;
+  if(witchEnhancedRig){model.visible=false;return;}
   // Hide the primitive mesh, but keep the original rig group for existing idle motion.
   for(const child of witch.children){if(child!==model)child.visible=false}
   try{witchMotion=prepareWitchMotion(model,gltf)}catch(error){witchMotion={kind:'root',weights:{}};console.warn('Original model retained; optional motion setup unavailable:',error)}
@@ -2084,7 +2085,7 @@ function falWalk(avatar,v,dt){
  if(!avatar.activeWalk){
   avatar.walk.action.reset().play();avatar.walk.action.fadeIn(.24);avatar.activeWalk=true;
  }
- avatar.walk.action.setEffectiveTimeScale(.88+.28*(v.walkWeight||0));avatar.walk.mixer.update(dt);return true;
+ avatar.walk.action.setEffectiveTimeScale((.88+.28*(v.walkWeight||0))*(avatar.walkTempo||1));avatar.walk.mixer.update(dt);return true;
 }
 function poseFalReader(v,dt,t,seated,snap=false){
  const a=v.falRig;if(!a)return;
@@ -2247,13 +2248,262 @@ window.arcaneCharacterStatus=()=>({...falLoadStatus});
 loadFalCast();
 // END FAL CHARACTER CAST
 
+// BEGIN LIVING LIBRARIAN
+// Her improved Fal model is separate from the approved original. If its
+// downloads or skeleton fail, the previous librarian stays at the same desk.
+const LIBRARIAN_ASSET={"role":"Librarian","height":2.72,"local":"assets/librarian-mature.glb","localWalk":"assets/librarian-mature-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78e3a/QQvpsSkDa1dGw1D6Jp4gU_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78e34/KWaTiohb0B6XOF1-mcP8k_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78e39/ssF7Nv3jbdsuL8_9w_irW_walking_armature.glb"};
+const LIBRARIAN_PRIOR_ASSET={"role":"Librarian","height":2.72,"local":"assets/librarian.glb","localWalk":"assets/librarian-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78dd9/HVRA0BwYh_34wZLWHgkny_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78dce/_xzUC8nEL_0p6K8uwswns_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78dd8/4Lz6I3wtuLhmgwFaVHVGi_walking_armature.glb"};
+const LIBRARIAN_HOME={x:0,z:-17.72,yaw:0};
+let librarianAssetState='loading';
+const libAngle=(n)=>Math.atan2(Math.sin(n),Math.cos(n));
+const libClamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const libSmooth=(q)=>{q=libClamp(q,0,1);return q*q*(3-2*q);};
+// Waypoints clear the desk, the central elliptical book pile, the back portal,
+// the front/rear ladders and four tables/chairs. Patrols are ground-floor only.
+// Short rounds alternate wings; every third route visits a side-wall aisle.
+function librarianRoute(trip){
+ const s=trip%2===0?1:-1;
+ const n=(x,z,action='walk',face=0,duration=0)=>({x,z,action,face,duration});
+ const exit=[n(0,-19),n(s*8,-19)];
+ const back=[n(s*8,-25.0,'inspect',Math.PI,4.5),n(s*11,-25,'read',0,5.5),n(s*11,-19)];
+ const side=[n(s*24.6,-19,'inspect',s*Math.PI/2,5),n(s*24.6,-12,'read',-s*Math.PI/2,6),n(s*24.6,-19)];
+ return [...exit,...(trip%3===2?side:back),n(s*8,-19),n(0,-19),n(0,-17.72,'desk',0)];
+}
+function librarianPointClear(x,z){
+ if(!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>25.3||Math.abs(z)>25.8)return false;
+ if(Math.hypot(x/14,z/12.8)<1)return false; // book mountain clearance
+ if(Math.abs(x)<2.04&&z> -17.68&&z< -15.65)return false; // desk, including brim/body margin
+ if(Math.abs(x)<1.65&&Math.abs(z+22)<.70)return false; // portal
+ if(Math.abs(x-4.5)<1.35&&Math.abs(Math.abs(z)-22.7)<1.20)return false; // ladders
+ for(const tx of [-12,12])for(const tz of [-13,13])
+  if(Math.abs(x-tx)<2.75&&Math.abs(z-tz)<1.22)return false;
+ if(Math.abs(Math.abs(x)-16.8)<2.15&&z>5.4&&z<19.6)return false;
+ return true;
+}
+function librarianSegmentClear(ax,az,bx,bz){
+ const d=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(d/.12));
+ for(let i=0;i<=n;i++){const f=i/n;if(!librarianPointClear(ax+(bx-ax)*f,az+(bz-az)*f))return false;}
+ return true;
+}
+function librarianMakeState(x=LIBRARIAN_HOME.x,z=LIBRARIAN_HOME.z,yaw=LIBRARIAN_HOME.yaw){
+ return {x,z,yaw,mode:'desk',timer:0,duration:10,trip:0,route:[],routeIndex:0,face:0,walkWeight:0,walkPhase:0,yielding:false,near:false,greetClock:10,travel:0};
+}
+function librarianTurn(s,face,dt){
+ const diff=libAngle(face-s.yaw);s.yaw=libAngle(s.yaw+diff*(1-Math.exp(-6.5*dt)));return diff;
+}
+function librarianEnterDesk(s){
+ s.mode='desk';s.timer=0;s.duration=12+(s.trip%3)*3;s.face=0;s.route=[];s.routeIndex=0;s.walkWeight=0;s.yielding=false;
+}
+function librarianBeginPatrol(s){
+ const route=librarianRoute(s.trip);let x=s.x,z=s.z;
+ for(const p of route){if(!librarianSegmentClear(x,z,p.x,p.z))return false;x=p.x;z=p.z;}
+ s.route=route;s.routeIndex=0;s.timer=0;s.mode='walk';s.walkWeight=0;return true;
+}
+function librarianAdvance(s,elapsed,player=null,observers=[]){
+ const dt=libClamp(Number.isFinite(elapsed)?elapsed:0,0,.05);s.timer+=dt;s.travel=0;
+ const dx=player?player.x-s.x:999,dz=player?player.z-s.z:999;
+ const floor=player&&player.y<3.1&&player.y>-.1;
+ const near=Boolean(floor&&Math.hypot(dx,dz)<4.3&&Math.abs(libAngle(Math.atan2(dx,dz)-s.yaw))<1.30);
+ if(near&&!s.near)s.greetClock=0;
+ s.near=near;s.greetClock+=dt;
+ s.yielding=false;
+ if(s.mode==='desk'){
+  s.walkWeight=0;librarianTurn(s,0,dt);
+  // Brief welcome, not an infinite timer reset when the player watches her.
+  if(s.timer>=s.duration+(near?Math.min(4,Math.max(0,4-s.greetClock)):0)){
+   if(!librarianBeginPatrol(s)){s.timer=0;s.trip++;s.duration=8;}
+  }
+  return s;
+ }
+ if(s.mode==='inspect'||s.mode==='read'){
+  s.walkWeight=0;librarianTurn(s,s.face,dt);
+  if(s.timer>=s.duration){s.mode='walk';s.timer=0;}
+  return s;
+ }
+ const p=s.route[s.routeIndex];
+ if(!p){librarianEnterDesk(s);return s;}
+ const tx=p.x-s.x,tz=p.z-s.z,dist=Math.hypot(tx,tz);
+ if(dist<.025){
+  // Snap only the final 2.5 cm of a segment, never teleport between stations.
+  s.x=p.x;s.z=p.z;s.routeIndex++;s.timer=0;s.walkWeight=0;
+  if(p.action==='desk'){s.trip++;librarianEnterDesk(s);}
+  else if(p.action!=='walk'){s.mode=p.action;s.face=p.face;s.duration=p.duration;}
+  return s;
+ }
+ const heading=Math.atan2(tx,tz),diff=librarianTurn(s,heading,dt);
+ const forward=(ox,oz,r)=>Math.hypot(ox,oz)<r&&ox*tx+oz*tz>0;
+ // NPCs are cosmetic, not physical colliders. Give a person directly ahead
+ // room to pass instead of forcing camera changes or walking through them.
+ s.yielding=Boolean((floor&&forward(dx,dz,1.05))||observers.some(o=>o.visible&&forward(o.x-s.x,o.z-s.z,.66)));
+ const speed=1.18,turnWeight=Math.abs(diff)>.95?0:Math.max(0,Math.cos(diff));
+ const step=s.yielding?0:Math.min(dist,dt*speed*turnWeight);
+ const nx=s.x+tx/dist*step,nz=s.z+tz/dist*step;
+ if(step>0&&librarianPointClear(nx,nz)){s.x=nx;s.z=nz;s.travel=step;s.walkPhase+=step*5.65;}
+ s.walkWeight=dt>0?libClamp(s.travel/(dt*speed),0,1):0;
+ return s;
+}
+let librarianRoutine=null;
+function librarianBook(a){
+ const b=falReadingBook(a.root);b.root.visible=false;return b;
+}
+// Librarian-only polish of the original Meshy skeletal walking clip.
+// Bounded, paired angles in character space; no locomotion/root translation.
+function librarianGait(phase,weight){
+ const w=libClamp(Number.isFinite(weight)?weight:0,0,1);
+ const p=Number.isFinite(phase)?phase:0,side=Math.sin(p),lead=Math.cos(p);
+ return {hip:[0,.032*lead*w,.055*side*w],spine:[-.022*w,-.024*lead*w,-.034*side*w],
+  head:[.012*w,.012*lead*w,-.017*side*w],
+  leftArm:[-.025*side*w,0,.016*lead*w],rightArm:[.025*side*w,0,.016*lead*w]};
+}
+function librarianClearGait(a){
+ if(!a.gaitBase?.length)return;
+ for(const [bone,rotation] of a.gaitBase)bone.quaternion.copy(rotation);
+ a.gaitBase.length=0;a.root.updateMatrixWorld(true);
+}
+function librarianOffsetJoint(a,joint,angles){
+ if(!joint?.parent||!angles.some(x=>Math.abs(x)>1e-7))return;
+ if(!a.gaitBase)a.gaitBase=[];
+ a.gaitBase.push([joint,joint.quaternion.clone()]);
+ const inv=joint.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+ const actor=a.root.getWorldQuaternion(new THREE.Quaternion());
+ const rx=falV(1,0,0).applyQuaternion(actor).applyQuaternion(inv);
+ const ry=falV(0,1,0).applyQuaternion(actor).applyQuaternion(inv);
+ const rz=falV(0,0,1).applyQuaternion(actor).applyQuaternion(inv);
+ const q=new THREE.Quaternion().setFromAxisAngle(rz,angles[2])
+  .multiply(new THREE.Quaternion().setFromAxisAngle(ry,angles[1]))
+  .multiply(new THREE.Quaternion().setFromAxisAngle(rx,angles[0]));
+ joint.quaternion.premultiply(q).normalize();joint.updateWorldMatrix(false,true);
+}
+function librarianApplyGait(a,s,dt,fromClip){
+ const target=s.mode==='walk'&&!s.yielding?libClamp(s.walkWeight,0,1):0;
+ a.gaitWeight=target+( (a.gaitWeight||0)-target )*Math.exp(-8*libClamp(dt,0,.075));
+ if(target<=.065){a.gaitWeight=0;return;}
+ const action=fromClip?a.walk?.action:null,cycle=action?.getClip()?.duration;
+ const phase=cycle>0?Math.PI*2*action.time/cycle:s.walkPhase;
+ const g=librarianGait(phase,a.gaitWeight);
+ a.root.updateMatrixWorld(true);
+ // Soft pelvis swing with torso/head counterbalance: keep the provider's
+ // leg/foot keys and the character's naturally relaxed walking arm rhythm.
+ librarianOffsetJoint(a,a.hips,g.hip);
+ librarianOffsetJoint(a,a.spine,g.spine);
+ librarianOffsetJoint(a,a.head,g.head);
+ for(const l of a.limbs)librarianOffsetJoint(a,l.side.upperArm,l.sign===1?g.leftArm:g.rightArm);
+}
+function poseLivingLibrarian(a,s,dt,t,snap=false){
+ librarianClearGait(a);
+ const moving=s.mode==='walk'&&s.walkWeight>.065&&!s.yielding;
+ const b=a.heldBook;
+ const read=s.mode==='read',deskMode=s.mode==='desk',inspect=s.mode==='inspect';
+ const readyBook=read||deskMode;
+ if(b){
+  b.root.visible=readyBook;
+  // The desk remains at its original location; the book rests just inside
+  // the back edge. Away from the desk, she carries an open reading volume.
+  b.root.position.set(0,deskMode?1.16:a.height*.49,deskMode?.52:.46);
+  b.root.rotation.x=deskMode?0:-.25;b.root.rotation.y=0;
+  const phase=s.timer%11;b.flip.visible=readyBook&&phase>6.6&&phase<7.9;
+  b.flip.rotation.z=b.flip.visible?Math.PI*libSmooth((phase-6.6)/1.3):0;
+ }
+ if(moving&&falWalk(a,s,dt)){librarianApplyGait(a,s,dt,true);return;}
+ falStopWalk(a);a.root.updateMatrixWorld(true);
+ const greet=s.near?libSmooth(s.greetClock/.42)*(1-libSmooth((s.greetClock-1.45)/.85)):0;
+ const idleBreath=.018*Math.sin(t*1.85);
+ for(const l of a.limbs){
+  const arm=l.arm,leg=l.leg,p=s.walkPhase+(l.sign===1?0:Math.PI),stride=Math.sin(p)*s.walkWeight;
+  let target=falV(arm.start.x+l.sign*.07,arm.start.y-(arm.A+arm.B)*.90,arm.start.z+.07+.088*stride);
+  if(readyBook){
+   target.set(l.sign*.165,deskMode?1.24:a.height*.52,.47+(l.sign===1?.025:0));
+   const turn=s.timer%11;
+   if(l.sign===1&&turn>6.6&&turn<7.9)target.y+=.13*Math.sin(Math.PI*libClamp((turn-6.6)/1.3,0,1));
+   if(deskMode&&greet>.01&&l.sign===1)target.lerp(falV(arm.start.x+.11,a.height*.64,.38),greet*.85);
+  }else if(inspect&&l.sign===1){
+   const lift=libSmooth(s.timer/.7)*(1-libSmooth((s.timer-3.6)/.7));
+   target.lerp(falV(arm.start.x+.05,a.height*.55,.40),lift*.65);
+  }else if(s.yielding&&greet>.01&&l.sign===1){
+   target.lerp(falV(arm.start.x+.06,a.height*.60,.32),greet*.7);
+  }
+  falChain(a,arm,target,[l.sign*.50,-.75,-.26],dt,snap);
+  const ft=leg.restEnd.clone();ft.z+=.125*stride;ft.y+=.065*Math.max(0,Math.cos(p))*s.walkWeight;
+  falChain(a,leg,ft,[0,0,1],dt,snap);
+ }
+ const dx=camera.position.x-s.x,dz=camera.position.z-s.z;
+ const gaze=s.near?libClamp(libAngle(Math.atan2(dx,dz)-s.yaw),-.50,.50):.045*Math.sin(t*.68);
+ let pitch=deskMode?.14:read?.22:inspect?-.055+.07*Math.sin(t*.9):.012;
+ if(s.near)pitch=.03*greet+.09*Math.sin(Math.PI*libClamp(s.greetClock/1.5,0,1))*greet;
+ falJointPitch(a,a.head,pitch,gaze,dt,snap);
+ falJointPitch(a,a.spine,idleBreath,0,dt,snap);
+ if(moving)librarianApplyGait(a,s,dt,false);else a.gaitWeight=0;
+}
+function tickFalLibrarian(dt,t){
+ if(!witchEnhancedRig||!librarianRoutine){poseLibrarian(dt,t);return;}
+ const s=librarianRoutine;
+ try{
+  const people=visitors.map(v=>({x:v.npc.position.x,z:v.npc.position.z,visible:v.npc.visible}));
+  librarianAdvance(s,dt,{x:camera.position.x,y:camera.position.y,z:camera.position.z},people);
+  witch.position.set(s.x,0,s.z);witch.rotation.y=s.yaw;
+  // Root navigation is updated every frame; distant skeletal updates are
+  // throttled to reduce CPU work on the user's mobile device.
+  const a=witchEnhancedRig;a.poseDebt=(a.poseDebt||0)+dt;
+  const interval=Math.hypot(camera.position.x-s.x,camera.position.z-s.z)>14?1/24:1/45;
+  if(a.poseDebt>=interval){const elapsed=Math.min(.075,a.poseDebt);a.poseDebt=0;poseLivingLibrarian(a,s,elapsed,t);}
+ }catch(e){
+  // An animation failure must never stop the camera or the main game loop.
+  console.warn('Librarian motion fallback:',e);
+  const failed=witchEnhancedRig;if(failed)witch.remove(failed.root);
+  witchEnhancedRig=null;librarianRoutine=null;librarianAssetState='original-fallback';
+  witch.position.set(0,0,-17.72);witch.rotation.y=0;
+  for(const child of witch.children)child.visible=witchModelReady?child===witchModel:true;
+  if(witchModelReady&&!witchMotion)witchMotion={kind:'root',weights:{}};
+ }
+}
+// Try the cast-matched mesh first, then the prior rig. Never discard the
+// original desk model until the replacement has passed a complete initial pose.
+async function librarianChooseAsset(loader,attempt){
+ let last;
+ for(const def of [LIBRARIAN_ASSET,LIBRARIAN_PRIOR_ASSET]){
+  try{return {candidate:await attempt(loader,def),def};}
+  catch(e){last=e;console.warn('Librarian asset unavailable:',def.local,e);}
+ }
+ throw last||new Error('No compatible librarian model');
+}
+async function librarianPrepareAsset(loader,def){
+ const gltf=await falAsset(loader,def.local,def.rig);
+ const candidate=falNormalize(gltf.scene,2.72,0,true);
+ candidate.walkTempo=.93; // preserve measured, confident gait
+ const prior=witch.children.map(child=>[child,child.visible]);
+ const state=librarianMakeState(witch.position.x,witch.position.z,witch.rotation.y);
+ try{
+  witch.add(candidate.root);candidate.heldBook=librarianBook(candidate);
+  poseLivingLibrarian(candidate,state,.05,performance.now()/1000,true);
+  witchEnhancedRig=candidate;librarianRoutine=state;
+  for(const [child] of prior)child.visible=false;
+  return candidate;
+ }catch(error){
+  witch.remove(candidate.root);for(const [child,visible] of prior)child.visible=visible;
+  witchEnhancedRig=null;librarianRoutine=null;throw error;
+ }
+}
+async function loadLivingLibrarian(){
+ try{
+  const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js');
+  const loader=new GLTFLoader();
+  const {candidate,def}=await librarianChooseAsset(loader,librarianPrepareAsset);
+  librarianAssetState=def===LIBRARIAN_ASSET?'rigged':'refined-fallback';
+  falInstallWalk(candidate,loader,def);
+ }catch(e){librarianAssetState='original-fallback';console.warn('Both enhanced librarian assets unavailable; retaining original librarian at desk',e);}
+}
+window.arcaneLibrarianStatus=()=>({asset:librarianAssetState,mode:librarianRoutine?.mode||'original-desk',trip:librarianRoutine?.trip||0});
+loadLivingLibrarian();
+// END LIVING LIBRARIAN
+
+
 
 
 function animateLivingArchive(dt,now){
  const t=now/1000;
  portalDisk.material.opacity=.43+.12*Math.sin(t*2.2);
  portalRings.forEach((ring,i)=>{ring.rotation.z=t*(i%2?-.38:.27)+i*1.4});
- poseLibrarian(dt,t);animateAmbientFairy(dt,t);
+ if(typeof witchEnhancedRig!=='undefined'&&witchEnhancedRig)tickFalLibrarian(dt,t);else poseLibrarian(dt,t);animateAmbientFairy(dt,t);
  for(const v of visitors){
   v.timer+=dt;const n=v.npc;
   if(v.mode==='read'||v.mode==='sit'||v.mode==='stand'){
