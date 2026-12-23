@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.5</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.7</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -9,7 +9,7 @@
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.5 · Enchanted Cast</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.7 · Fae &amp; Scholars</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -1269,8 +1269,7 @@ function animateFairy(now){
  const hover=Math.sin(t*5.5)*.024;
  fairyRoot.position.set(.94-.77*arrival+1.22*retreat,.08+.12*arrival+hover+.78*retreat,-2.25+.88*arrival-.9*retreat);
  fairyRoot.rotation.set(-.07*arrival+.18*retreat,.16*Math.sin(t*2)+retreat*1.5,-.14*(1-arrival)+.20*retreat+.035*Math.sin(t*4));
- const poseDt=Math.max(0,Math.min(.05,now-lastFairyPose));lastFairyPose=now;
- if(fairyHeroRig)fairyFlightPose(fairyHeroRig,poseDt,t,strike,retreat,windup);
+ const falDt=Math.max(0,Math.min(.05,now-lastFairyPose));lastFairyPose=now;
  fairyBody.rotation.set(.04*Math.sin(t*3)+.12*windup-.12*strike,.05*Math.sin(t*3),.045*Math.sin(t*4)-.08*strike);
  fairyHead.rotation.set(-.08*windup+.10*strike-.06*laugh,.13*Math.sin(t*2.4),-.06*windup+.12*strike);
  for(const {shoulder,elbow,wrist,side} of fairyArms){
@@ -1308,6 +1307,7 @@ function animateFairy(now){
  }
  if(t>=1.22&&!animateFairy.slapped){animateFairy.slapped=true;fairySound('chime')}
  if(t>=1.83&&!animateFairy.giggled){animateFairy.giggled=true;fairySound('giggle')}
+ if(typeof falHero!=='undefined'&&falHero)poseFalFairy(falHero,falDt,t,strike,retreat,windup);
  // Visual-only response; never override touch-driven camera orientation.
  return {yaw:0,pitch:0,roll:0};
 }
@@ -1648,6 +1648,67 @@ const ledger=livingBox(desk,-.55,1.16,.16,.67,.055,.45,livingPurple);
 // The desk faces the open floor (+Z). The librarian belongs behind its back edge,
 // with the front of her body toward visitors, not on the public side.
 const witch=makeVisitor(0x493064,true,0);witch.position.set(0,0,-17.72);witch.rotation.y=0;
+// v0.9.74: load the generated witch GLB without blocking startup.
+// The original procedural character remains available if CDN/model loading fails.
+const WITCH_GLB_URL='https://v3b.fal.media/files/b/0ab35ed9/iBagjLuB27cbzU_Q8k8M-_base_basic_pbr.glb';
+let witchModel=null,witchMixer=null,witchModelReady=false;
+let witchRestY=0; // preserve the GLB floor-alignment offset during idle animation
+const WITCH_MODEL_DESK_LIFT=0.0; // raised seated/standing desk anchor: keeps face and torso above counter
+(async()=>{
+ try{
+  // ESM CDN rewrites the Three.js dependency into a self-contained module URL.
+  const addon=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js');
+  // The loader above expects a bare `three` specifier; import map in the head resolves it.
+  const loader=new addon.GLTFLoader();
+  const gltf=await loader.loadAsync(WITCH_GLB_URL);
+  const model=gltf.scene;
+  let bounds=new THREE.Box3().setFromObject(model);
+  const dimensions=bounds.getSize(new THREE.Vector3());
+  if(!Number.isFinite(dimensions.y)||dimensions.y<.01)throw new Error('Invalid character geometry');
+  model.scale.multiplyScalar(2.72/dimensions.y);
+  model.updateMatrixWorld(true);
+  bounds.setFromObject(model);
+  const center=bounds.getCenter(new THREE.Vector3());
+  // Center model in its own pivot; keep the feet on the ground.
+  model.position.x-=center.x;model.position.z-=center.z;model.position.y-=bounds.min.y;
+  // This model has a low visual origin; elevate its rig behind the counter, not below it.
+  model.position.y+=WITCH_MODEL_DESK_LIFT;
+  witchRestY=model.position.y;
+  // Recolor the existing model's skin-tone texture regions to warm deep brown.
+  // This is a provisional texture adaptation; a purpose-built Black model remains preferable.
+  const tintedMaps=new Map();
+  function toneSkin(map){
+   if(!map?.image || !map.image.width || !map.image.height)return map;
+   if(tintedMaps.has(map))return tintedMaps.get(map);
+   try{
+    const c=document.createElement('canvas');c.width=map.image.width;c.height=map.image.height;
+    const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(map.image,0,0);
+    const im=ctx.getImageData(0,0,c.width,c.height),a=im.data;
+    for(let i=0;i<a.length;i+=4){
+     const r=a[i],g=a[i+1],b=a[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+     // Select peach/beige skin shades while leaving purple fabric, teal trim and dark details alone.
+     if(r>104 && g>67 && b>48 && r>g*1.12 && g>b*1.07 && (hi-lo)>22 && (hi-lo)<155){
+      const light=(r+g+b)/765,sh=.72+light*.35;
+      a[i]=Math.round(112*sh);a[i+1]=Math.round(62*sh);a[i+2]=Math.round(43*sh);
+     }
+    }
+    ctx.putImageData(im,0,0);const tx=map.clone();tx.image=c;tx.needsUpdate=true;
+    tintedMaps.set(map,tx);return tx;
+   }catch(e){console.warn('Skin texture adaptation unavailable',e);return map}
+  }
+  model.traverse(obj=>{if(obj.isMesh){
+   obj.castShadow=false;obj.frustumCulled=true;
+   const mats=Array.isArray(obj.material)?obj.material:[obj.material];
+   const adjusted=mats.map(m=>{if(!m)return m;const clone=m.clone();if(clone.map)clone.map=toneSkin(clone.map);return clone});
+   obj.material=Array.isArray(obj.material)?adjusted:adjusted[0];
+  }});
+  witch.add(model);witchModel=model;witchModelReady=true;
+  // Hide the primitive mesh, but keep the original rig group for existing idle motion.
+  for(const child of witch.children){if(child!==model)child.visible=false}
+  try{witchMotion=prepareWitchMotion(model,gltf)}catch(error){witchMotion={kind:'root',weights:{}};console.warn('Original model retained; optional motion setup unavailable:',error)}
+ }catch(error){console.warn('Witch 3D model unavailable; using existing librarian:',error)}
+})();
+
 const npcColors=[0x386d75,0x87506d,0x6a7041,0x4e558e];
 // Seat anchors are on the OUTSIDE of each table, at the chair centers.
 // Readers face the table rather than intersecting its surface.
@@ -1708,189 +1769,485 @@ function beginWalk(v,mode){v.mode=mode;v.timer=0;v.routeIndex=0;
  // Depart the portal through the same clear outer aisle.
  if(mode==='enter')v.route=[new THREE.Vector3(v.seat[0]<0?-17:17,0,-21),new THREE.Vector3(v.seat[0]<0?-17:17,0,v.seat[1]),new THREE.Vector3(v.seat[0],0,v.seat[1])];
 }
-// BEGIN ARCHIVE CAST v0.9.75.5
-// Six locally authored articulated models; no paid assets, external character URL or live API.
-const CAST_URL='assets/archive-cast.glb';
-const CAST_ROLES=['Archivist','Fairy','Reader0','Reader1','Reader2','Reader3'];
-let archivistRig=null, fairyHeroRig=null, fairyAmbientRig=null, castState='loading';
+// BEGIN ORIGINAL LIBRARIAN MOTION
+// Motion is separated from the approved Fal model. Nothing here changes a base
+// position, normal, texture, material, model scale or desk placement.
 const castClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const castSmooth=v=>{const x=castClamp(v,0,1);return x*x*(3-2*x)};
-const castDamp=(v,target,dt,speed=12)=>v+(target-v)*(1-Math.exp(-speed*Math.max(0,Math.min(.05,dt))));
-function castNode(root,name,suffix,required=true){
- const node=root.getObjectByName(name+'_'+suffix);
- if(!node&&required)throw new Error('Missing cast pivot '+name+'_'+suffix);
- if(node)node.rotation.order='YXZ';return node;
-}
-function buildCastRig(root,name){
- const lookup=s=>castNode(root,name,s),side=s=>({arm:lookup('Arm'+s),elbow:lookup('Elbow'+s),hand:lookup('Hand'+s),thigh:lookup('Thigh'+s),knee:lookup('Knee'+s),foot:lookup('Foot'+s),eye:lookup('Eye'+s),sign:s==='L'?-1:1});
- const rig={root,name,torso:lookup('Torso'),head:lookup('Head'),limbs:[side('L'),side('R')],wings:[],petals:[]};
- if(name==='Fairy'){
-  for(const s of ['L','R'])for(const lower of [false,true])rig.wings.push({joint:lookup('Wing'+s+(lower?'Lower':'Upper')),sign:s==='L'?-1:1,lower});
-  for(const [label,n] of [['Petal',9],['Veil',6]])for(let i=0;i<n;i++)rig.petals.push({joint:lookup(label+i),angle:(i/n)*Math.PI*2+(label==='Veil'?Math.PI/6:0)});
+const castDamp=(v,target,dt,speed=10)=>v+(target-v)*(1-Math.exp(-speed*Math.max(0,Math.min(.05,dt))));
+const between=(a,b,v)=>castSmooth((v-a)/(b-a));
+const witchPoseNames=['lookLeft','lookRight','nod','breathe','greet'];
+// The original A-pose includes hat and hair. Move the upper head as one unit,
+// gradually blending through shoulders; keep all skirt/feet vertices fixed.
+// Conservative rotations avoid deforming the original silhouette aggressively.
+function witchPoseSpec(name,x,y,z,b){
+ const h=(y-b.minY)/b.height, w=Math.abs(x-b.cx)/b.height;
+ const head=between(.60,.74,h);
+ if(name==='lookLeft'||name==='lookRight')
+  return [0,(name==='lookLeft'?-1:1)*.15*head,b.cx,b.minY+.64*b.height,b.cz];
+ if(name==='nod')
+  return [1,.10*head,b.cx,b.minY+.65*b.height,b.cz];
+ if(name==='breathe')
+  return [1,.025*between(.42,.70,h),b.cx,b.minY+.46*b.height,b.cz];
+ // Small welcoming lift at the right arm/sleeve; does not attempt unverified IK.
+ if(name==='greet'){
+  const sleeve=between(.115,.225,w)*between(.43,.51,h)*(1-between(.63,.72,h))*(x>b.cx?1:0);
+  return [1,-.16*sleeve,b.cx+.105*b.height,b.minY+.62*b.height,b.cz];
  }
- root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;o.frustumCulled=true;}});
- return rig;
+ return [0,0,b.cx,b.minY,b.cz];
 }
-// These hand targets are in the authored rig's local torso coordinates. Two-link
-// solve is bounded to the actual .288/.244 m arm lengths, without stretch.
-function castArmAngles(dx,dy,dz){
- const A=.288,B=.244;const h=Math.hypot(dx,dz),raw=Math.hypot(h,dy);
- const d=castClamp(raw,.075,A+B-.009);
- const target=Math.atan2(h,-dy),offset=Math.acos(castClamp((A*A+d*d-B*B)/(2*A*d),-1,1));
- const bend=Math.PI-Math.acos(castClamp((A*A+B*B-d*d)/(2*A*B),-1,1));
- return {pitch:-(target-offset),yaw:castClamp(Math.atan2(dx,Math.max(.001,dz)),-1.05,1.05),bend:-bend};
+function rotateWitchPoint(x,y,z,spec,normal=false){
+ const [axis,a,px,py,pz]=spec;
+ const ox=normal?0:px,oy=normal?0:py,oz=normal?0:pz;
+ const dx=x-ox,dy=y-oy,dz=z-oz,c=Math.cos(a),s=Math.sin(a);
+ return axis===0?[ox+c*dx+s*dz,y,oz-s*dx+c*dz]:[x,oy+c*dy-s*dz,oz+s*dy+c*dz];
 }
-function castPoseJoint(node,x,y,z,dt,speed=12){
- node.rotation.x=castDamp(node.rotation.x,x,dt,speed);node.rotation.y=castDamp(node.rotation.y,y,dt,speed);node.rotation.z=castDamp(node.rotation.z,z,dt,speed);
+let witchMotion=null;
+// If the approved GLB includes usable baked animation, prefer its original
+// idle clip. If it is static, construct small additive GPU morphs on a clone of
+// its geometry, preserving every original vertex and material at zero weight.
+function prepareWitchMotion(model,gltf){
+ const clip=(gltf.animations||[]).find(c=>/idle|breath|stand/i.test(c.name));
+ if(clip){witchMixer=new THREE.AnimationMixer(model);witchMixer.clipAction(clip).play();return {kind:'clip',weights:{}};}
+ const jointList=[];model.traverse(o=>{if(o.isBone)jointList.push(o);});
+ if(jointList.length){
+  const clean=o=>o.name.toLowerCase().replace(/[^a-z]/g,'');
+  const find=rx=>jointList.find(o=>rx.test(clean(o)));
+  // Only recognized head/upper-spine bones; do not guess a skeleton layout.
+  const head=find(/(?:head|neck)$/),spine=find(/(?:spine2|upperchest|chest)$/);
+  const bones=[{joint:head,role:'head'},{joint:spine,role:'spine'}].filter(b=>b.joint).map(b=>({...b,base:b.joint.quaternion.clone()}));
+  if(bones.length)return {kind:'bones',bones,weights:{}};
+  if(gltf.animations?.length===1&&/idle|breath|stand/i.test(gltf.animations[0].name)){witchMixer=new THREE.AnimationMixer(model);witchMixer.clipAction(gltf.animations[0]).play();return {kind:'clip',weights:{}};}
+  return {kind:'root',weights:{}};
+ }
+ witch.updateMatrixWorld(true);
+ const inv=witch.matrixWorld.clone().invert();
+ const meshes=[];const bounds=new THREE.Box3();const v=new THREE.Vector3();
+ model.traverse(o=>{
+  if(!o.isMesh||o.isSkinnedMesh||!o.geometry?.attributes.position)return;
+  if(o.geometry.morphAttributes.position?.length)return; // honor authored morphs
+  const mat=inv.clone().multiply(o.matrixWorld);
+  const p=o.geometry.attributes.position;
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(mat);bounds.expandByPoint(v);}
+  meshes.push({mesh:o,mat});
+ });
+ if(!meshes.length||bounds.isEmpty())return {kind:'root',weights:{}};
+ const c=bounds.getCenter(new THREE.Vector3()),height=bounds.max.y-bounds.min.y;
+ if(!Number.isFinite(height)||height<.1)return {kind:'root',weights:{}};
+ const b={cx:c.x,cz:c.z,minY:bounds.min.y,height};
+ const targets=[];
+ // All buffers are generated once, never rebuilt in the mobile frame loop.
+ for(const {mesh,mat} of meshes){
+  const geometry=mesh.geometry.clone(), p=geometry.attributes.position, n=geometry.attributes.normal;
+  const from=mat.clone().invert();
+  const normalTo=new THREE.Matrix3().getNormalMatrix(mat),normalFrom=new THREE.Matrix3().getNormalMatrix(from);
+  const mPos=[],mNorm=[],n0=new THREE.Vector3(),n1=new THREE.Vector3(),q=new THREE.Vector3();
+  for(const name of witchPoseNames){
+   const dp=new Float32Array(p.count*3),dn=n?new Float32Array(n.count*3):null;
+   for(let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i).applyMatrix4(mat);
+    const spec=witchPoseSpec(name,v.x,v.y,v.z,b);
+    if(Math.abs(spec[1])<1e-6)continue;
+    q.fromArray(rotateWitchPoint(v.x,v.y,v.z,spec)).applyMatrix4(from);
+    dp[i*3]=q.x-p.getX(i);dp[i*3+1]=q.y-p.getY(i);dp[i*3+2]=q.z-p.getZ(i);
+    if(n&&i<n.count){
+     n0.fromBufferAttribute(n,i).applyMatrix3(normalTo).normalize();
+     n1.fromArray(rotateWitchPoint(n0.x,n0.y,n0.z,spec,true)).applyMatrix3(normalFrom).normalize();
+     dn[i*3]=n1.x-n.getX(i);dn[i*3+1]=n1.y-n.getY(i);dn[i*3+2]=n1.z-n.getZ(i);
+    }
+   }
+   const a=new THREE.BufferAttribute(dp,3);a.name=name;mPos.push(a);
+   if(dn){const na=new THREE.BufferAttribute(dn,3);na.name=name;mNorm.push(na);}
+  }
+  geometry.morphAttributes.position=mPos;
+  if(mNorm.length)geometry.morphAttributes.normal=mNorm;
+  geometry.morphTargetsRelative=true;
+  geometry.computeBoundingSphere();
+  if(geometry.boundingSphere)geometry.boundingSphere.radius+=height*.10;
+  mesh.geometry=geometry;mesh.updateMorphTargets();
+  targets.push(mesh);
+ }
+ return {kind:'morph',targets,weights:{}};
 }
-function castReach(limb,x,y,z,dt,twist=0){
- const sol=castArmAngles(x-limb.sign*.194,y-1.44,z);
- castPoseJoint(limb.arm,sol.pitch,sol.yaw,0,dt,16);
- castPoseJoint(limb.elbow,sol.bend,0,0,dt,16);
- // Keep wrist softly flexed rather than stretching through the book.
- castPoseJoint(limb.hand,.10,twist,limb.sign*.06,dt,14);
+let librarianNear=false,librarianGreeting=0,librarianReadClock=0;
+function librarianTargets(dt,t,dx,dz){
+ const near=Math.hypot(dx,dz)<5&&dz>.3;
+ if(near&&!librarianNear)librarianGreeting=0;
+ librarianNear=near;
+ if(near)librarianGreeting+=dt;
+ else librarianReadClock=(librarianReadClock+dt)%18;
+ const greet=near?between(0,.55,librarianGreeting)*(1-between(1.7,2.7,librarianGreeting)):0;
+ const angle=near?castClamp(Math.atan2(dx,dz)/.45,-1,1):.12*Math.sin(t*.46);
+ return {lookLeft:Math.max(0,-angle),lookRight:Math.max(0,angle),nod:near?.62*greet:.62+.22*Math.sin(librarianReadClock*.5),breathe:.45+.30*Math.sin(t*1.4),greet};
 }
-function castBlink(rig,t,offset=0){
- const a=((t+offset)%4.2+4.2)%4.2;
- const blink=1-castSmooth(Math.abs(a-.18)/.12);
- for(const limb of rig.limbs)limb.eye.scale.y=1-.94*blink;
-}
-function castBook(parent,x,y,z,scale=1){
- const root=new THREE.Group();root.position.set(x,y,z);root.scale.setScalar(scale);parent.add(root);
- const cover=new THREE.MeshStandardMaterial({color:0x493252,roughness:.83});
- const paper=new THREE.MeshStandardMaterial({color:0xf4dfb0,roughness:.95});
- livingBox(root,0,0,0,.55,.028,.36,cover);livingBox(root,-.134,.018,0,.254,.025,.329,paper);livingBox(root,.134,.018,0,.254,.025,.329,paper);
- const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#ead2a0';ctx.fillRect(0,0,128,128);ctx.strokeStyle='#bb965b';ctx.lineWidth=1;ctx.strokeRect(7,7,114,114);
- ctx.fillStyle='#9d4e43';ctx.font='italic 15px Georgia';ctx.fillText('✧',13,25);ctx.fillStyle='#776047';
- for(let j=0;j<9;j++){const y=34+j*9;for(let k=0;k<5;k++){const x=13+k*19;ctx.fillRect(x,y,6+(j*7+k*3)%11,1.2);}}
- const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
- const ink=new THREE.MeshStandardMaterial({map:tex,roughness:1,side:THREE.DoubleSide});
- const page=xx=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.251,.324),ink);m.rotation.x=-Math.PI/2;m.position.set(xx,.032,0);return m;};
- root.add(page(-.134),page(.134));
- const flip=new THREE.Group();flip.position.set(0,.002,0);root.add(flip);flip.add(page(.132));flip.visible=false;
- return {root,flip};
-}
-function castQuill(parent){
- const q=new THREE.Group();q.position.set(.014,-.050,.021);q.rotation.z=-.45;parent.add(q);
- const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.003,.002,.22,6),new THREE.MeshStandardMaterial({color:0xc7a36b,metalness:.25,roughness:.55}));shaft.position.y=.037;q.add(shaft);
- const shape=new THREE.Shape();shape.moveTo(0,.035);shape.bezierCurveTo(-.045,.08,-.035,.17,.01,.195);shape.bezierCurveTo(.045,.125,.036,.078,0,.035);
- const feather=new THREE.Mesh(new THREE.ShapeGeometry(shape,8),new THREE.MeshStandardMaterial({color:0xb5c6ca,roughness:.8,side:THREE.DoubleSide}));q.add(feather);return q;
-}
-const archiveBook=castBook(desk,-.16,1.135,-.43,1.10);archiveBook.root.rotation.y=-.05;
-let archivistBookClock=0,archivistNear=false,archivistGreeting=0;
 function poseLibrarian(dt,t){
- if(!archivistRig){
-  witch.rotation.y=.025*Math.sin(t*.5);witch.userData.arms[0].rotation.x=-.35+.15*Math.sin(t*2.1);witch.userData.arms[1].rotation.x=-.55+.18*Math.sin(t*1.6);return;
- }
- const rig=archivistRig;
  const dx=camera.position.x-witch.position.x,dz=camera.position.z-witch.position.z;
- const visitorNear=Math.hypot(dx,dz)<5&&dz>.3;
- if(visitorNear&&!archivistNear)archivistGreeting=0;
- archivistNear=visitorNear;
- if(visitorNear)archivistGreeting+=Math.max(0,dt);
- const greeting=visitorNear&&archivistGreeting<2.8;
- if(!greeting)archivistBookClock=(archivistBookClock+Math.max(0,dt))%18;
- const phase=archivistBookClock,writing=phase<8.1&&!greeting;
- const flip=phase>=8.1&&phase<10.2&&!greeting;
- const pagePhase=castSmooth((phase-8.1)/2.1);
- // The hand reaches the ledger's near edge, which is within the authored arm reach.
- const leftX=flip?-.22+.37*pagePhase:-.24;
- const leftY=flip?1.21+.13*Math.sin(pagePhase*Math.PI):1.21;
- castReach(rig.limbs[0],leftX,leftY,.30,dt,2.45);
- if(greeting){
-  // One calm acknowledgment on approach, then return to the ledger.
-  const greet=castSmooth(archivistGreeting/.55)*(1-castSmooth((archivistGreeting-1.65)/1.05));
-  castReach(rig.limbs[1],.12+.19*greet,1.23+.20*greet,.33,dt);
- }else{
-  const stroke=writing?.025*Math.sin(t*3.8):0;
-  castReach(rig.limbs[1],.12+stroke,writing?1.20:1.24,writing?.36+.018*Math.sin(t*2.3):.30,dt,2.45);
- }
- castPoseJoint(rig.head,visitorNear?.015:writing?.24:.12,visitorNear?castClamp(Math.atan2(dx,dz),-.55,.55):-.09,.018*Math.sin(t*.5),dt,6);
- castBlink(rig,t,.7);
- if(rig.quill)rig.quill.visible=writing;
- archiveBook.flip.visible=flip;archiveBook.flip.rotation.z=flip?Math.PI*pagePhase:0;
- // feet and desk anchor never bob vertically or slide around.
-}
-function poseReader(v,dt,t,seated,walk){
- const n=v.npc,rig=v.cast;
- if(!rig){
-  const u=n.userData;for(let i=0;i<2;i++){const s=i===0?1:-1;u.arms[i].rotation.x=castDamp(u.arms[i].rotation.x,seated*-.65+(1-seated)*s*.32*walk,dt);u.legs[i].rotation.x=castDamp(u.legs[i].rotation.x,seated*-1.18-(1-seated)*s*.30*walk,dt);}
+ const targets=librarianTargets(dt,t,dx,dz);
+ if(!witchModelReady){ // existing fallback while the original remote asset loads
+  witch.userData.arms[0].rotation.x=castDamp(witch.userData.arms[0].rotation.x,-.35+.10*Math.sin(t*2.1),dt);
+  witch.userData.arms[1].rotation.x=castDamp(witch.userData.arms[1].rotation.x,-.45-.25*targets.greet,dt);
   return;
  }
- const readPhase=(v.timer+v.index*2.1)%12,flip=seated>.95&&readPhase>8.5&&readPhase<10;
- const turn=castSmooth((readPhase-8.5)/1.5);
- for(const l of rig.limbs){
-  if(seated>.62){
-   const reachX=l.sign*.15+(flip&&l.sign===1?-.22*turn:0),reachY=1.34+(flip&&l.sign===1?.07*Math.sin(turn*Math.PI):0);
-   castReach(l,reachX,reachY,.43,dt,2.45);
-  }else{
-   castPoseJoint(l.arm,-l.sign*.28*walk*(1-seated)-seated*.45,0,l.sign*.045,dt);
-   castPoseJoint(l.elbow,-.13-seated*.66-(1-seated)*.16*Math.max(0,-l.sign*walk),0,0,dt);
-   castPoseJoint(l.hand,0,0,0,dt);
+ const motion=witchMotion;
+ if(!motion)return;
+ for(const name of witchPoseNames)motion.weights[name]=castDamp(motion.weights[name]||0,targets[name],dt,6);
+ const w=motion.weights;
+ if(motion.kind==='clip'){witchMixer?.update(dt);return;}
+ if(motion.kind==='morph'){
+  for(const mesh of motion.targets)for(const name of witchPoseNames){
+   const idx=mesh.morphTargetDictionary?.[name];if(idx!==undefined)mesh.morphTargetInfluences[idx]=w[name];
   }
-  castPoseJoint(l.thigh,seated*-1.38+(1-seated)*l.sign*.40*walk,0,l.sign*.035*seated,dt);
-  castPoseJoint(l.knee,seated*1.52+(1-seated)*Math.max(0,-l.sign*walk)*.56,0,0,dt);
-  castPoseJoint(l.foot,seated*-.10,0,0,dt);
+ }else if(motion.kind==='bones'){
+  for(const {joint,role,base} of motion.bones){
+   const e=new THREE.Euler(role==='head'?w.nod*.085:w.breathe*.018,role==='head'?(w.lookRight-w.lookLeft)*.15:0,0,'YXZ');
+   joint.quaternion.copy(base).multiply(new THREE.Quaternion().setFromEuler(e));
+  }
+ }else{
+  // Do not move the feet or change the original floor alignment.
+  witch.rotation.y=castDamp(witch.rotation.y,(w.lookRight-w.lookLeft)*.055,dt,5);
  }
- castPoseJoint(rig.head,seated*(.24+.03*Math.sin(t*.9+v.index)),seated*.10*Math.sin(t*.62+v.index),.018*walk,dt,7);
- castBlink(rig,t,v.index*.9);
- if(rig.book){rig.book.root.visible=seated>.88;rig.book.flip.visible=flip;rig.book.flip.rotation.z=flip?Math.PI*turn:0;}
 }
-function fairyFlightPose(rig,dt,t,gesture=0,departure=0,curiosity=0){
- if(!rig)return;
- const rate=34+departure*12,beat=Math.sin(t*rate),down=Math.cos(t*rate);
- for(const w of rig.wings){w.joint.rotation.y=w.sign*(.28+.52*Math.sin(t*rate+(w.lower?.8:0)));w.joint.rotation.z=w.sign*(.04+(w.lower?.09:.065)*down);}
- for(const l of rig.limbs){
-  const reach=l.sign===1?gesture:0;
-  castPoseJoint(l.arm,-.32-.75*reach+.40*departure, l.sign*(.2+.32*reach),l.sign*(.35+.12*Math.sin(t*5)),dt,18);
-  castPoseJoint(l.elbow,-.58+.43*reach-.26*curiosity,0,l.sign*.04,dt,18);
-  castPoseJoint(l.hand,-.09+.32*reach,0,l.sign*.07,dt,18);
-  castPoseJoint(l.thigh,.08+departure*.32+l.sign*.13*Math.sin(t*4),0,l.sign*.07,dt,14);
-  castPoseJoint(l.knee,.28+.35*departure+l.sign*.08*Math.sin(t*4),0,0,dt,14);
-  castPoseJoint(l.foot,-.12,0,0,dt);
+function poseReader(v,dt,t,seated,walk){
+ if(v.falRig){poseFalReader(v,dt,t,seated);return;}
+ const u=v.npc.userData;
+ const phase=(v.timer+v.index*2.1)%12;
+ const page=seated*between(8.5,9.1,phase)*(1-between(9.1,10,phase));
+ for(let i=0;i<2;i++){
+  const s=i===0?1:-1;
+  const read=-.65+.045*Math.sin(t*.9+v.index+i)-page*(i===1?.23:.05);
+  u.arms[i].rotation.x=castDamp(u.arms[i].rotation.x,seated*read+(1-seated)*s*.32*walk,dt);
+  u.arms[i].rotation.z=castDamp(u.arms[i].rotation.z,page*(i===1?-.10:.06),dt);
+  u.legs[i].rotation.x=castDamp(u.legs[i].rotation.x,seated*-1.18-(1-seated)*s*.30*walk,dt);
  }
- castPoseJoint(rig.head,.05-.09*gesture+.12*curiosity,.11*Math.sin(t*2.5),.08*curiosity,dt,10);castBlink(rig,t,1.8);
- for(const p of rig.petals){p.joint.rotation.x=.05*Math.cos(p.angle)*beat+.10*departure*Math.cos(p.angle);p.joint.rotation.z=.05*Math.sin(p.angle)*beat+.10*departure*Math.sin(p.angle);}
 }
 let lastFairyPose=0;
+// Clone the original fairy only for ambient movement, not a replacement design.
+// Build a node mapping by traversal, preserving the original articulated pivots.
+let ambientFairy=null;
+function initAmbientFairy(){
+ const root=fairyBody.clone(true),map=new Map();
+ const pair=(a,b)=>{map.set(a,b);a.children.forEach((child,i)=>pair(child,b.children[i]));};pair(fairyBody,root);
+ living.add(root);root.visible=false;root.scale.setScalar(.9);
+ ambientFairy={root,head:map.get(fairyHead),wings:fairyWings.map(({wing,side,upper})=>({wing:map.get(wing),side,upper})),arms:fairyArms.map(({shoulder,elbow,wrist,side})=>({shoulder:map.get(shoulder),elbow:map.get(elbow),wrist:map.get(wrist),side})),legs:fairyLegs.map(({leg,side})=>({leg:map.get(leg),side})),skirt:fairySkirtPanels.map(({pivot,i})=>({pivot:map.get(pivot),i}))};
+}
+initAmbientFairy();
 function animateAmbientFairy(dt,t){
- if(!fairyAmbientRig)return;
- const root=fairyAmbientRig.root;root.visible=!fairyActive;if(!root.visible)return;
- // A continuous, bounded oval in the open aisle in front of the desk.
+ if(!ambientFairy)return;
+ const {root,head,wings,arms,legs,skirt}=ambientFairy;
+ root.visible=!fairyActive;if(!root.visible)return;
  const a=t*.28,dx=-2.15*.28*Math.sin(a),dz=1.48*.28*Math.cos(a);
- root.position.set(2.15*Math.cos(a),1.36+.20*Math.sin(a*2)+.035*Math.sin(t*5),-12.45+1.48*Math.sin(a));
- const heading=Math.atan2(dx,dz);const delta=heading-root.rotation.y;
+ root.position.set(2.15*Math.cos(a),1.55+.20*Math.sin(a*2)+.035*Math.sin(t*5),-12.45+1.48*Math.sin(a));
+ const heading=Math.atan2(dx,dz),delta=heading-root.rotation.y;
  root.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-4*dt));
  root.rotation.z=.10*Math.sin(a);root.rotation.x=-.065;
- fairyFlightPose(fairyAmbientRig,dt,t,0,.15,.3);
+ head.rotation.set(.03*Math.sin(t*2),.09*Math.sin(t*.7),.04*Math.sin(t*1.8));
+ for(const {wing,side,upper} of wings){wing.rotation.y=side*(.16+.48*Math.sin(t*24+(upper?0:.8)));wing.rotation.z=side*(.08+.11*Math.cos(t*24));}
+ for(const {shoulder,elbow,wrist,side} of arms){shoulder.rotation.set(-.20+.10*Math.sin(t*4+side),0,side*.23);elbow.rotation.set(.15+.06*Math.sin(t*3),0,side*.12);wrist.rotation.set(.06*Math.sin(t*3),0,0);}
+ for(const {leg,side} of legs){leg.rotation.x=.18+side*.10*Math.sin(t*4);leg.rotation.z=side*.07;}
+ for(const {pivot,i} of skirt){pivot.rotation.z=.045*Math.sin(t*5+i*.7);pivot.rotation.x=.025*Math.cos(t*3+i);}
+ if(typeof falAmbient!=='undefined'&&falAmbient)poseFalFairy(falAmbient,dt,t,0,.13,.30);
 }
-function installArchiveCast(gltf){
- // Validate the entire pack before hiding any existing fallback character.
- const models=new Map();
- for(const name of CAST_ROLES){const source=gltf.scene.getObjectByName(name);if(!source)throw new Error('Missing cast model '+name);models.set(name,buildCastRig(source,name));}
- const lib=models.get('Archivist'),hero=models.get('Fairy');
- const ambient=buildCastRig(hero.root.clone(true),'Fairy');
- const libQuill=castQuill(lib.limbs[1].hand);const books=[];
- for(let i=0;i<visitors.length;i++){const rig=models.get('Reader'+i);books.push(castBook(rig.root,0,1.294,.64,.84));}
- // Local rigs share the established NPC anchors. No player physics or save changes.
- for(const child of witch.children)child.visible=false;
- witch.add(lib.root);witch.position.set(0,0,-17.58);lib.quill=libQuill;archivistRig=lib;
- hero.root.scale.setScalar(.44);hero.root.position.y=-.40;fairyRoot.add(hero.root);fairyBody.visible=false;fairyHeroRig=hero;
- ambient.root.scale.setScalar(.37);living.add(ambient.root);fairyAmbientRig=ambient;
- for(let i=0;i<visitors.length;i++){
-  const v=visitors[i],rig=models.get('Reader'+i);
-  for(const child of v.npc.children)child.visible=false;
-  v.npc.add(rig.root);rig.book=books[i];rig.book.root.visible=false;v.cast=rig;
+// END ORIGINAL LIBRARIAN MOTION
+
+// BEGIN FAL CHARACTER CAST
+// Visuals produced from the approved librarian reference; keep her original
+// loader and animation entirely separate. Five Meshy rigs of Rodin meshes.
+const FAL_CAST=[{"role":"Fairy","index":0,"height":0.84,"local":"assets/fairy.glb","localRaw":"assets/fairy-raw.glb","localWalk":null,"rig":"https://v3b.fal.media/files/b/0ab78d2a/GZJYPRsDSv5jyKrb_ZjwY_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1e/UJsCIvoZdlq35NN2q17Mt_base_basic_pbr.glb","walk":null},{"role":"Reader0","index":1,"height":2.1,"local":"assets/reader0.glb","localRaw":"assets/reader0-raw.glb","localWalk":"assets/reader0-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/iTH_gxwg291vZEJe3FOI3_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1e/96QNg30odT75RnYYszME6_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/Z8lwHPTM6kLH3By6eQIPw_walking_armature.glb"},{"role":"Reader1","index":2,"height":1.98,"local":"assets/reader1.glb","localRaw":"assets/reader1-raw.glb","localWalk":"assets/reader1-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/5CgNNy87x4liulnV7sNxT_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d24/xKsbUwFVZj_qA9ccUuxK9_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/__3Sn_zz8uJWvaHv1CKnh_walking_armature.glb"},{"role":"Reader2","index":3,"height":2.08,"local":"assets/reader2.glb","localRaw":"assets/reader2-raw.glb","localWalk":"assets/reader2-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2c/qg96Dbsaa-sqfDD89FUlN_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1d/FDgCVCJrk07bpI85AlCCo_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/jJNzk-54SzH_tXUirQZKj_walking_armature.glb"},{"role":"Reader3","index":4,"height":2.02,"local":"assets/reader3.glb","localRaw":"assets/reader3-raw.glb","localWalk":"assets/reader3-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/hG4XRbWyl9xrpLWlHFKYd_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1d/qEm8IReQn_iwrqYEquxwn_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/Ff5rjAG67e61ZAPYb8YAP_walking_armature.glb"}];
+const falClamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const falV=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+const falLerp=(a,b,t)=>a+(b-a)*t;
+const falKey=name=>String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^mixamorig[0-9]*/,'').replace(/^mixamo[0-9]*/,'').replace(/^bip001/,'');
+let falHero=null,falAmbient=null;
+const falLoadStatus=Object.fromEntries(FAL_CAST.map(d=>[d.role,'waiting']));
+// Pure, deterministic two-link solve in normalized actor space. Clamp unreachable
+// targets so hand/foot placement never stretches the skin or bone lengths.
+function falSolveTwoBone(start,target,pole,A,B){
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k);
+ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mag=a=>Math.hypot(...a);
+ const d0=sub(target,start),len=mag(d0),dir=len>1e-8?mul(d0,1/len):[0,-1,0];
+ const d=falClamp(len,Math.abs(A-B)+.0001,A+B-.0001);
+ let perp=sub(pole,mul(dir,dot(pole,dir)));
+ if(mag(perp)<1e-6){const alt=Math.abs(dir[1])<.8?[0,1,0]:[0,0,1];perp=sub(alt,mul(dir,dot(alt,dir)));}
+ perp=mul(perp,1/Math.max(1e-8,mag(perp)));
+ const along=(A*A-B*B+d*d)/(2*d),rise=Math.sqrt(Math.max(0,A*A-along*along));
+ return {joint:add(start,add(mul(dir,along),mul(perp,rise))),end:add(start,mul(dir,d)),clamped:Math.abs(len-d)>1e-6};
+}
+function falBoneMap(model){
+ const map=new Map();model.traverse(o=>{if(o.isBone){const k=falKey(o.name);if(!map.has(k))map.set(k,o);}});
+ return map;
+}
+function falFind(map,aliases){for(const a of aliases){const b=map.get(a);if(b)return b;}return null;}
+function falSide(map,s){
+ const short=s==='left'?'l':'r';
+ const get=(...keys)=>falFind(map,keys.flatMap(k=>[s+k,short+k,k+s,k+short]));
+ return {upperArm:get('arm','upperarm'),foreArm:get('forearm','lowerarm','elbow'),hand:get('hand','wrist'),thigh:get('upleg','upperleg','thigh'),shin:get('leg','lowerleg','calf','knee'),foot:get('foot','ankle'),toe:get('toebase','toe')};
+}
+function falCapTextures(model){
+ const checked=new Set();
+ model.traverse(o=>{if(!o.isMesh)return;
+  o.castShadow=false;o.receiveShadow=false;if(o.isSkinnedMesh)o.frustumCulled=false;
+  for(const mat of (Array.isArray(o.material)?o.material:[o.material]))if(mat)for(const slot of ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap']){
+   const tx=mat[slot],im=tx?.image;if(!tx||!im||checked.has(tx))continue;checked.add(tx);
+   const cap=slot==='map'||slot==='emissiveMap'?1024:512;
+   const w=im.width,h=im.height;if(!w||!h||Math.max(w,h)<=cap||tx.isCompressedTexture)continue;
+   try{const canvas=document.createElement('canvas');const k=cap/Math.max(w,h);canvas.width=Math.max(1,Math.round(w*k));canvas.height=Math.max(1,Math.round(h*k));const ctx=canvas.getContext('2d');if(!ctx)continue;ctx.drawImage(im,0,0,canvas.width,canvas.height);tx.image=canvas;tx.needsUpdate=true;}catch(e){/* keep source texture rather than fail the model */}
+  }
+ });
+}
+function falNormalize(model,height,centerY=0,requireRig=true){
+ const root=new THREE.Group(),turn=new THREE.Group();root.add(turn);turn.add(model);root.updateMatrixWorld(true);
+ const bones=falBoneMap(model),L=falSide(bones,'left'),R=falSide(bones,'right');
+ let skins=0;model.traverse(o=>{if(o.isSkinnedMesh)skins++;});
+ const valid=[L.upperArm,L.foreArm,L.hand,L.thigh,L.shin,L.foot,R.upperArm,R.foreArm,R.hand,R.thigh,R.shin,R.foot].every(Boolean)&&skins>0;
+ if(requireRig&&!valid)throw new Error('No compatible humanoid skeleton');
+ // Character-left to character-right shoulder line determines forward, not an
+ // arbitrary magic yaw; this keeps world travel and the face in agreement.
+ if(valid){
+  const side=L.upperArm.getWorldPosition(falV()).sub(R.upperArm.getWorldPosition(falV()));side.y=0;
+  if(side.lengthSq()>.00001){const front=side.normalize().cross(falV(0,1,0));turn.rotation.y=-Math.atan2(front.x,front.z);}
  }
- castState='ready';
+ root.updateMatrixWorld(true);let box=new THREE.Box3().setFromObject(turn,true);
+ let d=box.getSize(falV());if(!Number.isFinite(d.y)||d.y<.001||d.y>1e5)throw new Error('Invalid Fal model bounds');
+ turn.scale.multiplyScalar(height/d.y);root.updateMatrixWorld(true);box.setFromObject(turn,true);
+ const mid=box.getCenter(falV());turn.position.set(-mid.x,centerY-box.min.y,-mid.z);
+ root.updateMatrixWorld(true);
+ const at=bone=>root.worldToLocal(bone.getWorldPosition(falV()));
+ const rest=new Map();for(const b of bones.values())rest.set(b,b.quaternion.clone());
+ const makeChain=(a,b,c)=>{
+  if(!a||!b||!c)return null;
+  const ar=at(a),br=at(b),cr=at(c),A=ar.distanceTo(br),B=br.distanceTo(cr);
+  if(A<height*.035||B<height*.035||A>height*.45||B>height*.45)return null;
+  return {a,b,c,A,B,start:ar,restEnd:cr,restA:rest.get(a),restB:rest.get(b),
+   dirA:a.worldToLocal(b.getWorldPosition(falV())).normalize(),dirB:b.worldToLocal(c.getWorldPosition(falV())).normalize()};
+ };
+ const limbs=[L,R].map((side,i)=>({side,sign:i===0?1:-1,arm:makeChain(side.upperArm,side.foreArm,side.hand),leg:makeChain(side.thigh,side.shin,side.foot)}));
+ if(requireRig&&limbs.some(l=>!l.arm||!l.leg))throw new Error('Incompatible skeletal proportions');
+ const head=falFind(bones,['head','neck']),hips=falFind(bones,['hips','pelvis','hip']),spine=falFind(bones,['spine2','upperchest','chest','spine1','spine']);
+ const hipY=hips?at(hips).y:limbs[0]?.leg?.start.y??height*.51;
+ const armature={root,model,turn,bones,rest,limbs,head,hips,spine,at,height,centerY,valid,wingTargets:[],activeWalk:false,walk:null,walkWeight:0,sitDrop:falClamp(hipY-.61,.24,.57)};
+ falCapTextures(model);return armature;
 }
-(async()=>{
+function falAim(avatar,joint,rest,childAxis,target,dt,snap=false){
+ const goal=avatar.root.localToWorld(target.clone());
+ const dir=goal.sub(joint.getWorldPosition(falV()));if(dir.lengthSq()<1e-10)return;
+ const parentQ=joint.parent.getWorldQuaternion(new THREE.Quaternion());
+ dir.normalize().applyQuaternion(parentQ.invert());
+ const from=childAxis.clone().applyQuaternion(rest).normalize();
+ const want=new THREE.Quaternion().setFromUnitVectors(from,dir).multiply(rest);
+ joint.quaternion.slerp(want,snap?1:1-Math.exp(-17*Math.min(.06,dt)));
+ joint.updateWorldMatrix(false,true);
+}
+function falChain(avatar,chain,target,pole,dt,snap=false){
+ if(!chain)return;
+ const start=avatar.at(chain.a);
+ const solution=falSolveTwoBone(start.toArray(),target.toArray(),pole,chain.A,chain.B);
+ falAim(avatar,chain.a,chain.restA,chain.dirA,falV().fromArray(solution.joint),dt,snap);
+ falAim(avatar,chain.b,chain.restB,chain.dirB,falV().fromArray(solution.end),dt,snap);
+}
+function falJointPitch(avatar,joint,pitch,yaw,dt,snap=false){
+ if(!joint||!avatar.rest.has(joint))return;
+ const q=avatar.root.getWorldQuaternion(new THREE.Quaternion()),inv=joint.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+ const x=falV(1,0,0).applyQuaternion(q).applyQuaternion(inv),y=falV(0,1,0).applyQuaternion(q).applyQuaternion(inv);
+ const a=new THREE.Quaternion().setFromAxisAngle(x,pitch),b=new THREE.Quaternion().setFromAxisAngle(y,yaw);
+ const want=b.multiply(a).multiply(avatar.rest.get(joint));
+ joint.quaternion.slerp(want,snap?1:1-Math.exp(-9*Math.min(.06,dt)));
+ joint.updateWorldMatrix(false,true);
+}
+function falStopWalk(avatar){
+ if(!avatar.activeWalk||!avatar.walk)return;
+ const saved=[...avatar.bones.values()].map(b=>[b,b.quaternion.clone(),b.position.clone()]);
+ avatar.walk.action.stop();for(const [b,q,p] of saved){b.quaternion.copy(q);b.position.copy(p);}
+ avatar.activeWalk=false;avatar.root.updateMatrixWorld(true);
+}
+// Meshy provides small per-character armature-only walking GLBs. Retarget by
+// the recognized bone names; rotation tracks only so the existing collision-safe
+// waypoint routes retain complete control of where the NPC walks.
+async function falInstallWalk(avatar,loader,def){
+ if(!def.walk)return;
  try{
-  const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js');
-  installArchiveCast(await new GLTFLoader().loadAsync(CAST_URL));
- }catch(error){castState='fallback';console.warn('Archive cast asset unavailable; keeping original NPCs.',error);}
-})();
-// END ARCHIVE CAST
+  const gltf=await falAsset(loader,def.localWalk,def.walk);const source=gltf.animations?.[0];if(!source)return;
+  const tracks=[];
+  for(const track of source.tracks){const match=track.name.match(/^(.*)\.quaternion$/);if(!match)continue;
+   const original=match[1].replace(/^.*\//,'').replace(/^.*\[/,'').replace(/\]$/,'');
+   const bone=avatar.bones.get(falKey(original));if(!bone)continue;
+   const copy=track.clone();copy.name=bone.name+'.quaternion';tracks.push(copy);
+  }
+  if(tracks.length<10)return;
+  // Prevent wrong-skeleton clips from being attached if required leg motion is missing.
+  for(const l of avatar.limbs)if(!tracks.some(t=>t.name===l.side.thigh.name+'.quaternion')||!tracks.some(t=>t.name===l.side.shin.name+'.quaternion'))return;
+  const clip=new THREE.AnimationClip('FalWalk',source.duration,tracks),mixer=new THREE.AnimationMixer(avatar.model);
+  avatar.walk={mixer,action:mixer.clipAction(clip).setLoop(THREE.LoopRepeat,Infinity)};
+ }catch(e){console.warn('Fal walk clip unavailable; keeping joint-based motion',def.role,e);}
+}
+function falWalk(avatar,v,dt){
+ if(!avatar.walk)return false;
+ if(!avatar.activeWalk){
+  avatar.walk.action.reset().play();avatar.walk.action.fadeIn(.24);avatar.activeWalk=true;
+ }
+ avatar.walk.action.setEffectiveTimeScale(.88+.28*(v.walkWeight||0));avatar.walk.mixer.update(dt);return true;
+}
+function poseFalReader(v,dt,t,seated,snap=false){
+ const a=v.falRig;if(!a)return;
+ // Distant visitors pose at a reduced update rate without affecting their routes.
+ if(!snap){
+  const dx=camera.position.x-v.npc.position.x,dz=camera.position.z-v.npc.position.z;
+  a.poseDebt=(a.poseDebt||0)+dt;const interval=Math.hypot(dx,dz)>14?1/24:1/45;
+  if(a.poseDebt<interval)return;dt=Math.min(.075,a.poseDebt);a.poseDebt=0;
+ }
+ const walk=(v.mode==='enter'||v.mode==='leave')&&(v.walkWeight||0)>.10;
+ const book=a.book;
+ if(book){const phase=(v.timer+v.index*2.1)%12;
+  book.root.visible=seated>.70;book.root.position.y=.935-v.npc.position.y;
+  book.flip.visible=seated>.95&&phase>8.5&&phase<10;
+  book.flip.rotation.z=book.flip.visible?Math.PI*castSmooth((phase-8.5)/1.5):0;
+ }
+ if(walk&&seated<.02&&falWalk(a,v,dt))return;
+ falStopWalk(a);a.root.updateMatrixWorld(true);
+ const phase=(v.timer+v.index*2.1)%12,flip=seated*between(8.5,9.1,phase)*(1-between(9.1,10,phase));
+ for(const l of a.limbs){
+  const p=v.walkPhase+(l.sign===1?0:Math.PI),weight=walk?(v.walkWeight||0):0,step=Math.sin(p)*weight;
+  const arm=l.arm,leg=l.leg;
+  const relaxed=falV(arm.start.x+l.sign*a.height*.047,arm.start.y-(arm.A+arm.B)*.89,arm.start.z+.06+.13*step);
+  const reach=falV(l.sign*(.14-(l.sign===1?.065*flip:0)),.995-v.npc.position.y+.08*flip,.56+.03*Math.cos(phase));
+  falChain(a,arm,relaxed.lerp(reach,seated),[l.sign*.35,-.8,-.24],dt,snap);
+  const target=leg.restEnd.clone();target.x=falLerp(target.x,leg.start.x,seated);
+  target.y+=a.sitDrop*seated+.10*Math.max(0,Math.cos(p))*weight;
+  target.z=falLerp(target.z,leg.start.z+a.height*.28,seated)+.16*step*(1-seated);
+  falChain(a,leg,target,[0,0,1],dt,snap);
+ }
+ falJointPitch(a,a.head,seated*(.19+.025*Math.sin(t*.9+v.index)),seated*.06*Math.sin(t*.65+v.index),dt,snap);
+}
+// A feather-light chair-side book, centered on the existing table edge.
+function falReadingBook(parent){
+ const root=new THREE.Group();root.position.set(0,.935,.66);parent.add(root);root.rotation.y=.02;root.visible=false;
+ const cover=new THREE.MeshStandardMaterial({color:0x533952,roughness:.85}),paper=new THREE.MeshStandardMaterial({color:0xf1d8a8,roughness:.95});
+ livingBox(root,0,0,0,.47,.028,.32,cover);livingBox(root,-.112,.018,0,.215,.025,.29,paper);livingBox(root,.112,.018,0,.215,.025,.29,paper);
+ const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const c=canvas.getContext('2d');c.fillStyle='#ead3a7';c.fillRect(0,0,128,128);c.strokeStyle='#bd9a62';c.strokeRect(7,7,114,114);c.fillStyle='#6e5038';
+ for(let row=0;row<10;row++)for(let i=0;i<5;i++)c.fillRect(14+i*20,21+row*9,8+(row*3+i*7)%10,1.5);
+ const tx=new THREE.CanvasTexture(canvas);tx.colorSpace=THREE.SRGBColorSpace;const mat=new THREE.MeshStandardMaterial({map:tx,roughness:.94,side:THREE.DoubleSide});
+ const page=(x)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.214,.29),mat);m.rotation.x=-Math.PI/2;m.position.set(x,.033,0);return m};
+ root.add(page(-.112),page(.112));const flip=new THREE.Group();root.add(flip);flip.add(page(.112));flip.visible=false;return {root,flip};
+}
+// Mask only the high, outer silhouette of the actual Rodin wings. The center,
+// legs, forearms and face retain their original vertices and textures.
+function falWingWeight(x,y,h,base){
+ return between(.175,.31,Math.abs(x)/h)*between(.54,.66,(y-base)/h);
+}
+function falWingPoint(x,y,z,h,base,hingeZ,direction){
+ const k=falWingWeight(x,y,h,base),sign=x>=0?1:-1,hingeX=sign*h*.105;
+ const angle=direction*sign*.33*k,dx=x-hingeX,dz=z-hingeZ;
+ return [hingeX+Math.cos(angle)*dx+Math.sin(angle)*dz,y,hingeZ-Math.sin(angle)*dx+Math.cos(angle)*dz];
+}
+function falSetupWings(a){
+ a.root.updateMatrixWorld(true);
+ const inv=a.root.matrixWorld.clone().invert(),hingeZ=(a.spine?a.at(a.spine).z:0)-a.height*.05;
+ a.model.traverse(mesh=>{
+  if(!mesh.isMesh||!mesh.geometry?.attributes.position||mesh.geometry.morphAttributes.position?.length)return;
+  const g=mesh.geometry.clone(),p=g.attributes.position,n=g.attributes.normal;
+  const to=inv.clone().multiply(mesh.matrixWorld),from=to.clone().invert(),normalTo=new THREE.Matrix3().getNormalMatrix(to),normalFrom=new THREE.Matrix3().getNormalMatrix(from);
+  const positions=[],normals=[];let count=0;const v=falV(),q=falV(),nn=falV();
+  for(const direction of [-1,1]){
+   const dp=new Float32Array(p.count*3),dn=n?new Float32Array(n.count*3):null;
+   for(let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i).applyMatrix4(to);
+    const weight=falWingWeight(v.x,v.y,a.height,a.centerY);if(weight<.001)continue;count++;
+    q.fromArray(falWingPoint(v.x,v.y,v.z,a.height,a.centerY,hingeZ,direction)).applyMatrix4(from);
+    dp[i*3]=q.x-p.getX(i);dp[i*3+1]=q.y-p.getY(i);dp[i*3+2]=q.z-p.getZ(i);
+    if(n){nn.fromBufferAttribute(n,i).applyMatrix3(normalTo).normalize();const ang=direction*(v.x>=0?1:-1)*.33*weight;
+     const x=nn.x,z=nn.z;nn.x=Math.cos(ang)*x+Math.sin(ang)*z;nn.z=-Math.sin(ang)*x+Math.cos(ang)*z;nn.applyMatrix3(normalFrom).normalize();
+     dn[i*3]=nn.x-n.getX(i);dn[i*3+1]=nn.y-n.getY(i);dn[i*3+2]=nn.z-n.getZ(i);
+    }
+   }
+   const name=direction===-1?'archiveWingBack':'archiveWingForward';const attr=new THREE.BufferAttribute(dp,3);attr.name=name;positions.push(attr);
+   if(dn){const na=new THREE.BufferAttribute(dn,3);na.name=name;normals.push(na);}
+  }
+  if(!count)return;
+  g.morphAttributes.position=positions;if(normals.length)g.morphAttributes.normal=normals;
+  g.morphTargetsRelative=true;g.computeBoundingSphere();if(g.boundingSphere)g.boundingSphere.radius+=a.height*.16;
+  mesh.geometry=g;mesh.updateMorphTargets();a.wingTargets.push(mesh);
+ });
+}
+function poseFalFairy(a,dt,t,gesture=0,depart=0,curiosity=0,snap=false){
+ if(!a)return;const beat=Math.sin(t*(36+10*depart)),back=Math.max(0,beat),forward=Math.max(0,-beat);
+ for(const m of a.wingTargets){const indices=m.morphTargetDictionary;if(indices?.archiveWingBack!==undefined)m.morphTargetInfluences[indices.archiveWingBack]=back;if(indices?.archiveWingForward!==undefined)m.morphTargetInfluences[indices.archiveWingForward]=forward;}
+ if(!a.valid)return;
+ a.root.updateMatrixWorld(true);
+ for(const l of a.limbs){
+  const reach=l.sign===1?gesture:0,arm=l.arm,leg=l.leg;
+  const hand=falV(arm.start.x+l.sign*a.height*(.075+.12*reach),arm.start.y-a.height*(.22-.10*reach),arm.start.z+a.height*(.11+.18*reach-.07*depart));
+  falChain(a,arm,hand,[l.sign*.7,-.4,-.3],dt,snap);
+  const foot=leg.restEnd.clone();foot.y+=a.height*(.075+.04*depart+.012*Math.sin(t*4+l.sign));foot.z-=a.height*(.075+.10*depart);
+  falChain(a,leg,foot,[0,0,1],dt,snap);
+ }
+ falJointPitch(a,a.head,.06*curiosity-.08*gesture,.09*Math.sin(t*2.2),dt,snap);
+}
+// Prefer a compatible local copy if installed by the owner; use the original
+// Fal CDN URL on the normal ZIP. Abort stalled downloads and retain per-NPC
+// fallback so failure never blocks game startup.
+async function falAsset(loader,local,remote){
+ const get=async url=>{
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),28000);
+  try{const res=await fetch(url,{signal:controller.signal,cache:'force-cache'});if(!res.ok)throw Error('HTTP '+res.status);
+   const bytes=await res.arrayBuffer();if(bytes.byteLength<20||new DataView(bytes).getUint32(0,true)!==0x46546c67)throw Error('Not a GLB');
+   const path=new URL('.',new URL(url,location.href)).href;return await loader.parseAsync(bytes,path);
+  }finally{clearTimeout(timeout)}
+ };
+ if(local){try{return await get(local)}catch(e){/* Normal ZIP uses verified remote assets. */}}
+ return await get(remote);
+}
+function falHideFallback(group,keep){for(const node of group.children)if(node!==keep)node.visible=false;}
+async function loadFalCast(){
+ let loader,clone;
+ try{const [{GLTFLoader},utils]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js'),import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/utils/SkeletonUtils.js')]);loader=new GLTFLoader();clone=utils.clone;}
+ catch(e){console.warn('Fal cast loader unavailable',e);return;}
+ // One model at a time to avoid mobile memory spikes. Fairy first.
+ for(const def of FAL_CAST){
+  falLoadStatus[def.role]='loading';
+  try{
+   let gltf,rigged=true;
+   try{gltf=await falAsset(loader,def.local,def.rig);}catch(e){
+    if(def.role!=='Fairy')throw e;
+    gltf=await falAsset(loader,def.localRaw,def.raw);rigged=false;
+   }
+   if(def.role==='Fairy'){
+    let hero,ambient;
+    const prepare=(source,requireRig)=>{
+     const copy=clone(source.scene);return [falNormalize(source.scene,.84,-.42,requireRig),falNormalize(copy,.84,-.42,requireRig)];
+    };
+    try{[hero,ambient]=prepare(gltf,rigged);}
+    catch(error){if(!rigged)throw error;gltf=await falAsset(loader,def.localRaw,def.raw);rigged=false;[hero,ambient]=prepare(gltf,false);}
+    falSetupWings(hero);falSetupWings(ambient);
+    poseFalFairy(hero,.05,0,0,0,.2,true);poseFalFairy(ambient,.05,0,0,0,.2,true);
+    fairyRoot.add(hero.root);fairyBody.visible=false;falHero=hero;
+    ambientFairy.root.add(ambient.root);falHideFallback(ambientFairy.root,ambient.root);falAmbient=ambient;
+   }else{
+    const v=visitors[def.index-1];if(!v)throw new Error('Unknown reader');
+    const a=falNormalize(gltf.scene,def.height,0,true);
+    const priorY=v.npc.position.y,priorChildren=v.npc.children.map(child=>[child,child.visible]);
+    const seated=v.mode==='read'?1:v.mode==='sit'?castSmooth(v.timer/1.25):v.mode==='stand'?1-castSmooth(v.timer/1.15):0;
+    try{
+     v.npc.add(a.root);v.falRig=a;v.npc.position.y=-a.sitDrop*seated;
+     a.book=falReadingBook(v.npc);poseFalReader(v,.05,performance.now()/1000,seated,true);
+     // Commit only after first pose and props are created.
+     for(const [child] of priorChildren)child.visible=false;
+    }catch(error){
+     v.npc.remove(a.root);if(a.book)v.npc.remove(a.book.root);
+     delete v.falRig;v.npc.position.y=priorY;for(const [child,visible] of priorChildren)child.visible=visible;
+     throw error;
+    }
+    // Fetch the small armature clip without delaying the next visual model.
+    falInstallWalk(a,loader,def);
+   }
+   falLoadStatus[def.role]=rigged?'rigged':'raw-wing-motion';
+  }catch(e){falLoadStatus[def.role]='fallback';console.warn('Fal character not installed; retaining previous character:',def.role,e);}
+  await new Promise(resolve=>setTimeout(resolve,80));
+ }
+}
+window.arcaneCharacterStatus=()=>({...falLoadStatus});
+loadFalCast();
+// END FAL CHARACTER CAST
+
+
 
 function animateLivingArchive(dt,now){
  const t=now/1000;
@@ -1903,7 +2260,7 @@ function animateLivingArchive(dt,now){
    const seated=v.mode==='read'?1:v.mode==='sit'?castSmooth(v.timer/1.25):1-castSmooth(v.timer/1.15);
    const face=v.seat[0]<0?Math.PI/2:-Math.PI/2;
    const delta=face-n.rotation.y;n.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-10*dt));
-   n.position.y=-.37*seated;poseReader(v,dt,t,seated,0);
+   v.walkWeight=0;n.position.y=-(v.falRig?v.falRig.sitDrop:.37)*seated;poseReader(v,dt,t,seated,0);
    if(v.mode==='sit'&&v.timer>=1.25){v.mode='read';v.timer=0;}
    else if(v.mode==='read'&&v.timer>38+v.index*9){v.mode='stand';v.timer=0;}
    else if(v.mode==='stand'&&v.timer>=1.15){n.position.y=0;beginWalk(v,'leave');}
@@ -1925,7 +2282,7 @@ function animateLivingArchive(dt,now){
    }
    if(dist<.12)v.routeIndex++;
    const travel=dist>.001?step:0;v.walkPhase+=travel*5.5;
-   const weight=Math.min(1,travel/Math.max(.001,dt)/speed),swing=Math.sin(v.walkPhase)*weight;
+   const weight=Math.min(1,travel/Math.max(.001,dt)/speed),swing=Math.sin(v.walkPhase)*weight;v.walkWeight=weight;
    n.position.y=castDamp(n.position.y,.018*Math.abs(swing),dt,14);poseReader(v,dt,t,0,swing);
   }
  }
