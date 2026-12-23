@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.74</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.3</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:none}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -8,7 +8,7 @@
 #jump{position:fixed!important;right:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:110px;min-height:52px;z-index:6}
 @media(orientation:portrait){#buttons{left:9px;bottom:calc(203px + env(safe-area-inset-bottom));width:155px;max-width:47vw}#buttons button{font-size:10px;padding:8px 2px}#act{right:9px;bottom:calc(84px + env(safe-area-inset-bottom));width:138px;max-width:43vw}#jump{bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 @media(max-height:450px){#buttons{bottom:calc(132px + env(safe-area-inset-bottom))}#act{bottom:calc(72px + env(safe-area-inset-bottom))}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.2 ladder clearance</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.3 · Living Archive</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -1397,7 +1397,16 @@ try{
 // Old saves can place the player behind a shelf. Recover without touching progression.
 if(!playerSpotClear(camera.position.x,camera.position.z,upperLevel?1:0))recoverPlayer(false);
 let lastPoseWrite=0;
-function suspendArchive(){storePlayerPose();resetJoy();lookId=null;prev=performance.now();}
+function neutralizeArchiveInput(){
+ const owners=[joyId,lookId];
+ resetJoy();lookId=null;lookX=lookY=0;
+ for(const key of Object.keys(keysDown))delete keysDown[key];
+ jumpQueued=false;
+ for(const el of [joy,renderer.domElement])for(const owner of owners){
+  if(owner!==null&&el.hasPointerCapture(owner))try{el.releasePointerCapture(owner)}catch(e){}
+ }
+}
+function suspendArchive(){storePlayerPose();neutralizeArchiveInput();prev=performance.now();}
 addEventListener('pagehide',suspendArchive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendArchive();else prev=performance.now()});
 addEventListener('blur',suspendArchive);
@@ -1671,7 +1680,6 @@ function animateLivingArchive(dt,now){
   }else if(v.mode==='wait'){
    if(v.timer>6+v.index*2){n.position.set(0,0,-22);n.visible=true;beginWalk(v,'enter')}
   }else{
-   setSeated(n,false);
    const dest=v.route[v.routeIndex];if(!dest){
     if(v.mode==='leave'){v.mode='wait';v.timer=0;n.visible=false}
     else{v.mode='read';v.timer=0;n.position.set(v.seat[0],0,v.seat[1])}
@@ -1679,14 +1687,23 @@ function animateLivingArchive(dt,now){
    }
    const dx=dest.x-n.position.x,dz=dest.z-n.position.z,dist=Math.hypot(dx,dz);
    const step=Math.min(dist,1.45*Math.min(dt,.05));
-   if(dist>.001){n.position.x+=dx/dist*step;n.position.z+=dz/dist*step;n.rotation.y=Math.atan2(dx,dz)}
+   if(dist>.001){
+    n.position.x+=dx/dist*step;n.position.z+=dz/dist*step;
+    const targetYaw=Math.atan2(dx,dz),delta=targetYaw-n.rotation.y;
+    n.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-12*dt));
+   }
    if(dist<.12)v.routeIndex++;
-   v.walkPhase+=dt*8;
-   n.position.y=.035*Math.abs(Math.sin(v.walkPhase));
-   u.arms[0].rotation.x=.4*Math.sin(v.walkPhase);
-   u.arms[1].rotation.x=-.4*Math.sin(v.walkPhase);
-   u.legs[0].rotation.x=-.35*Math.sin(v.walkPhase);
-   u.legs[1].rotation.x=.35*Math.sin(v.walkPhase);
+   // Distance-driven gait, with damped joint poses rather than frame-driven resets.
+   const travel=dist>.001?step:0;
+   v.walkPhase+=travel*5.5;
+   const blend=1-Math.exp(-14*dt),weight=Math.min(1,travel/Math.max(.001,dt)/1.45);
+   const swing=Math.sin(v.walkPhase)*weight;
+   n.position.y+=(.025*Math.abs(swing)-n.position.y)*blend;
+   for(let i=0;i<2;i++){
+    const sign=i===0?1:-1;
+    u.arms[i].rotation.x+=(sign*.32*swing-u.arms[i].rotation.x)*blend;
+    u.legs[i].rotation.x+=(-sign*.30*swing-u.legs[i].rotation.x)*blend;
+   }
   }
  }
 }
