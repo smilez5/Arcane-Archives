@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.16</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.17</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -11,7 +11,7 @@
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
 
 #npcQuestHUD{margin-top:4px;color:#f2d895;font-size:11px;line-height:1.25;max-width:46vw}#npcBark{position:fixed;left:50%;top:29%;transform:translateX(-50%);max-width:min(62vw,420px);padding:8px 12px;background:#17152bea;border:1px solid #9a7a54;border-radius:11px;text-align:center;color:#fff1d0;pointer-events:none;z-index:5}#npcBark[hidden],#npcQuestHUD[hidden]{display:none}#panel.npc-panel{inset:auto 10% calc(10px + env(safe-area-inset-bottom)) 10%;max-height:72dvh;padding:12px 14px;box-shadow:0 0 0 100vmax #0004;border-color:#c0a16c;background:#17162df5}#panel.npc-panel h2{font-size:17px;margin:0 76px 7px 0;color:#ffe6b7}#panel .npc-role{font-size:12px;color:#d6b98e;margin-bottom:7px}#panel .npc-line{font-size:15px;line-height:1.4;margin:8px 0 10px}#panel .npc-quest{background:#282442;border:1px solid #685b75;padding:9px 10px;border-radius:9px;margin:6px 0}#panel .npc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}#panel .npc-actions button{margin:0;display:inline-block;width:auto;flex:1;text-align:center;padding:9px 10px}#panel .npc-meter{background:#19162b;height:5px;border-radius:6px;margin:7px 0;overflow:hidden}#panel .npc-meter span{display:block;height:100%;background:#d9b773}#panel .npc-status{color:#ecd29b;font-size:11px}#panel .npc-row{padding:9px 0;border-bottom:1px solid #574965}#panel .npc-row:last-child{border-bottom:0}#panel .npc-row p{margin:4px 0}#panel .npc-row button{width:auto;display:inline-block;margin:5px 0} @media(orientation:portrait){#panel.npc-panel{inset:auto 4% calc(56px + env(safe-area-inset-bottom)) 4%;max-height:68dvh}#npcQuestHUD{max-width:56vw}#npcBark{top:34%;max-width:76vw}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.16 · Celestial Gateway</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.17 · Verdant Elegance</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -1439,7 +1439,7 @@ function fairyLimb(a,b,r1,r2,mat,parent=fairyRoot){
 }
 // v0.9.62: actual articulated 3D fairy; no billboard, sprite, or portrait plane.
 // Separate joint hierarchies are animated independently in world 3D.
-const fairyBody=new THREE.Group();fairyRoot.add(fairyBody);fairyBody.visible=true;
+const fairyBody=new THREE.Group();fairyRoot.add(fairyBody);fairyBody.visible=true;fairyBody.scale.setScalar(.89/.84);
 const fairyHead=new THREE.Group();fairyBody.add(fairyHead);
 const fairyLegs=[];
 const fairyArms=[];
@@ -2098,7 +2098,7 @@ livingBox(desk,.4,1.16,0,.64,.08,.42,furnitureBrass);
 const ledger=livingBox(desk,-.55,1.16,.16,.67,.055,.45,livingPurple);
 // The desk faces the open floor (+Z). The librarian belongs behind its back edge,
 // with the front of her body toward visitors, not on the public side.
-const witch=makeVisitor(0x493064,true,0);witch.position.set(0,0,-17.72);witch.rotation.y=0;
+const witch=makeVisitor(0x254a3a,true,0);witch.position.set(0,0,-17.72);witch.rotation.y=0;
 // Scope the fallback scale to its own model, never the shared world/route root.
 // The primitive backup keeps its original parts and idle joint references.
 const witchPlaceholder=new THREE.Group();
@@ -2165,7 +2165,7 @@ const WITCH_MODEL_DESK_LIFT=0.0; // raised seated/standing desk anchor: keeps fa
    const adjusted=mats.map(m=>{if(!m)return m;const clone=m.clone();if(clone.map)clone.map=toneSkin(clone.map);return clone});
    obj.material=Array.isArray(obj.material)?adjusted:adjusted[0];
   }});
-  witch.add(model);witchModel=model;witchModelReady=true;
+  witch.add(model);archiveVerdantBackup(model);witchModel=model;witchModelReady=true;
   if(witchEnhancedRig){model.visible=false;return;}
   // Hide the primitive mesh, but keep the original rig group for existing idle motion.
   for(const child of witch.children){if(child!==model)child.visible=false}
@@ -2222,7 +2222,14 @@ function enrichVisitor(n,index){
  const collar=livingCylinder(n,0,1.64,0,.20,.22,.07,accent);
  collar.scale.z=.9;
 }
-visitors.forEach(v=>{enrichVisitor(v.npc,v.index);if(v.mode==='enter')beginWalk(v,'enter');});
+// Scale only visual fallback children; never scale the route/interaction root.
+const ARCHIVE_READER_HEIGHTS=[2.24,2.12,2.22,2.17];
+const ARCHIVE_READER_RATIOS=ARCHIVE_READER_HEIGHTS.map((h,i)=>h/[2.10,1.98,2.08,2.02][i]);
+visitors.forEach(v=>{enrichVisitor(v.npc,v.index);
+ const body=new THREE.Group();for(const child of [...v.npc.children])body.add(child);
+ v.npc.add(body);body.scale.setScalar(ARCHIVE_READER_RATIOS[v.index]);
+ if(v.mode==='enter')beginWalk(v,'enter');
+});
 // Aisle-first waypoints keep visitors away from the central book mountain.
 function visitorRoute(from,to){
  const side=to[0]<0?-1:1;
@@ -2391,7 +2398,7 @@ let ambientFairy=null;
 function initAmbientFairy(){
  const root=fairyBody.clone(true),map=new Map();
  const pair=(a,b)=>{map.set(a,b);a.children.forEach((child,i)=>pair(child,b.children[i]));};pair(fairyBody,root);
- living.add(root);root.visible=false;root.scale.setScalar(.9);
+ living.add(root);root.visible=false;root.scale.setScalar(.95);
  ambientFairy={root,head:map.get(fairyHead),wings:fairyWings.map(({wing,side,upper})=>({wing:map.get(wing),side,upper})),arms:fairyArms.map(({shoulder,elbow,wrist,side})=>({shoulder:map.get(shoulder),elbow:map.get(elbow),wrist:map.get(wrist),side})),legs:fairyLegs.map(({leg,side})=>({leg:map.get(leg),side})),skirt:fairySkirtPanels.map(({pivot,i})=>({pivot:map.get(pivot),i}))};
 }
 initAmbientFairy();
@@ -2430,7 +2437,7 @@ function animateAmbientFairy(dt,t){
 // BEGIN FAL CHARACTER CAST
 // Visuals produced from the approved librarian reference; keep her original
 // loader and animation entirely separate. Five Meshy rigs of Rodin meshes.
-const FAL_CAST=[{"role":"Fairy","index":0,"height":0.84,"local":"assets/fairy.glb","localRaw":"assets/fairy-raw.glb","localWalk":null,"rig":"https://v3b.fal.media/files/b/0ab78d2a/GZJYPRsDSv5jyKrb_ZjwY_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1e/UJsCIvoZdlq35NN2q17Mt_base_basic_pbr.glb","walk":null},{"role":"Reader0","index":1,"height":2.1,"local":"assets/reader0.glb","localRaw":"assets/reader0-raw.glb","localWalk":"assets/reader0-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/iTH_gxwg291vZEJe3FOI3_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1e/96QNg30odT75RnYYszME6_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/Z8lwHPTM6kLH3By6eQIPw_walking_armature.glb"},{"role":"Reader1","index":2,"height":1.98,"local":"assets/reader1.glb","localRaw":"assets/reader1-raw.glb","localWalk":"assets/reader1-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/5CgNNy87x4liulnV7sNxT_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d24/xKsbUwFVZj_qA9ccUuxK9_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/__3Sn_zz8uJWvaHv1CKnh_walking_armature.glb"},{"role":"Reader2","index":3,"height":2.08,"local":"assets/reader2.glb","localRaw":"assets/reader2-raw.glb","localWalk":"assets/reader2-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2c/qg96Dbsaa-sqfDD89FUlN_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1d/FDgCVCJrk07bpI85AlCCo_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/jJNzk-54SzH_tXUirQZKj_walking_armature.glb"},{"role":"Reader3","index":4,"height":2.02,"local":"assets/reader3.glb","localRaw":"assets/reader3-raw.glb","localWalk":"assets/reader3-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/hG4XRbWyl9xrpLWlHFKYd_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1d/qEm8IReQn_iwrqYEquxwn_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/Ff5rjAG67e61ZAPYb8YAP_walking_armature.glb"}];
+const FAL_CAST=[{"role":"Fairy","index":0,"height":0.89,"local":"assets/fairy.glb","localRaw":"assets/fairy-raw.glb","localWalk":null,"rig":"https://v3b.fal.media/files/b/0ab78d2a/GZJYPRsDSv5jyKrb_ZjwY_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1e/UJsCIvoZdlq35NN2q17Mt_base_basic_pbr.glb","walk":null},{"role":"Reader0","index":1,"height":2.24,"local":"assets/reader0.glb","localRaw":"assets/reader0-raw.glb","localWalk":"assets/reader0-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/iTH_gxwg291vZEJe3FOI3_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1e/96QNg30odT75RnYYszME6_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/Z8lwHPTM6kLH3By6eQIPw_walking_armature.glb"},{"role":"Reader1","index":2,"height":2.12,"local":"assets/reader1.glb","localRaw":"assets/reader1-raw.glb","localWalk":"assets/reader1-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/5CgNNy87x4liulnV7sNxT_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d24/xKsbUwFVZj_qA9ccUuxK9_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/__3Sn_zz8uJWvaHv1CKnh_walking_armature.glb"},{"role":"Reader2","index":3,"height":2.22,"local":"assets/reader2.glb","localRaw":"assets/reader2-raw.glb","localWalk":"assets/reader2-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2c/qg96Dbsaa-sqfDD89FUlN_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1d/FDgCVCJrk07bpI85AlCCo_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/jJNzk-54SzH_tXUirQZKj_walking_armature.glb"},{"role":"Reader3","index":4,"height":2.17,"local":"assets/reader3.glb","localRaw":"assets/reader3-raw.glb","localWalk":"assets/reader3-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78d2b/hG4XRbWyl9xrpLWlHFKYd_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78d1d/qEm8IReQn_iwrqYEquxwn_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78d2a/Ff5rjAG67e61ZAPYb8YAP_walking_armature.glb"}];
 const falClamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const falV=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const falLerp=(a,b,t)=>a+(b-a)*t;
@@ -2827,7 +2834,7 @@ async function loadFalCast(){
    if(def.role==='Fairy'){
     let hero,ambient;
     const prepare=(source,requireRig)=>{
-     const copy=clone(source.scene);return [falNormalize(source.scene,.84,-.42,requireRig),falNormalize(copy,.84,-.42,requireRig)];
+     const copy=clone(source.scene);return [falNormalize(source.scene,def.height,-def.height*.5,requireRig),falNormalize(copy,def.height,-def.height*.5,requireRig)];
     };
     try{[hero,ambient]=prepare(gltf,rigged);}
     catch(error){if(!rigged)throw error;gltf=await falAsset(loader,def.localRaw,def.raw);rigged=false;[hero,ambient]=prepare(gltf,false);}
@@ -2838,7 +2845,7 @@ async function loadFalCast(){
    }else{
     const v=visitors[def.index-1];if(!v)throw new Error('Unknown reader');
     const a=falNormalize(gltf.scene,def.height,0,true);
-    a.walkTempo=[1.01,.95,1.05,.98][v.index]||1;
+    a.walkTempo=([1.01,.95,1.05,.98][v.index]||1)/ARCHIVE_READER_RATIOS[v.index];
     const priorY=v.npc.position.y,priorChildren=v.npc.children.map(child=>[child,child.visible]);
     const seated=v.mode==='read'?1:v.mode==='sit'?castSmooth(v.timer/1.25):v.mode==='stand'?1-castSmooth(v.timer/1.15):0;
     try{
@@ -2866,11 +2873,13 @@ loadFalCast();
 // BEGIN LIVING LIBRARIAN
 // Her improved Fal model is separate from the approved original. If its
 // downloads or skeleton fail, the previous librarian stays at the same desk.
+const LIBRARIAN_VERDANT_ASSET={"role":"Librarian","height":2.24,"local":"assets/seraphine-verdant.glb","localWalk":null,"rig":"https://v3b.fal.media/files/b/0ab79b05/lp7DOj_tkynADO7lK2cVO_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab79af6/tgQrA1lAxWZcgRV5TGIiS_base_basic_pbr.glb","walk":null};
 const LIBRARIAN_ASSET={"role":"Librarian","height":2.24,"local":"assets/librarian-mature.glb","localWalk":"assets/librarian-mature-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78e3a/QQvpsSkDa1dGw1D6Jp4gU_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78e34/KWaTiohb0B6XOF1-mcP8k_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78e39/ssF7Nv3jbdsuL8_9w_irW_walking_armature.glb"};
 const LIBRARIAN_PRIOR_ASSET={"role":"Librarian","height":2.24,"local":"assets/librarian.glb","localWalk":"assets/librarian-walk.glb","rig":"https://v3b.fal.media/files/b/0ab78dd9/HVRA0BwYh_34wZLWHgkny_rigged_character.glb","raw":"https://v3b.fal.media/files/b/0ab78dce/_xzUC8nEL_0p6K8uwswns_base_basic_pbr.glb","walk":"https://v3b.fal.media/files/b/0ab78dd8/4Lz6I3wtuLhmgwFaVHVGi_walking_armature.glb"};
 // The total height includes the pointed hat. Unhatted crown target ~2.0 units.
 const LIBRARIAN_SCALE=LIBRARIAN_ASSET.height/2.72;
-const LIBRARIAN_SPEED=1.18*LIBRARIAN_SCALE;
+const LIBRARIAN_SPEED=1.10*LIBRARIAN_SCALE;
+const LIBRARIAN_STRIDE=.92;
 const LIBRARIAN_HOME={x:0,z:-17.72,yaw:0};
 let librarianAssetState='loading';
 const libAngle=(n)=>Math.atan2(Math.sin(n),Math.cos(n));
@@ -2959,7 +2968,7 @@ function librarianAdvance(s,elapsed,player=null,observers=[]){
  s.pace=s.yielding?0:want+((s.pace||0)-want)*Math.exp(-8*dt);
  const step=s.yielding||turnWeight===0?0:Math.min(dist,dt*speed*Math.min(s.pace,turnWeight));
  const nx=s.x+tx/dist*step,nz=s.z+tz/dist*step;
- if(step>0&&librarianPointClear(nx,nz)){s.x=nx;s.z=nz;s.travel=step;s.walkPhase+=step*5.65/LIBRARIAN_SCALE;}
+ if(step>0&&librarianPointClear(nx,nz)){s.x=nx;s.z=nz;s.travel=step;s.walkPhase+=step*2*Math.PI/LIBRARIAN_STRIDE;}
  s.walkWeight=dt>0?libClamp(s.travel/(dt*speed),0,1):0;
  return s;
 }
@@ -2967,7 +2976,7 @@ let librarianRoutine=null;
 function librarianBook(a){
  const b=falReadingBook(a.root);b.root.visible=false;return b;
 }
-// Librarian-only polish of the original Meshy skeletal walking clip.
+// Legacy gait overlay retained for regression checks; not used for Verdant Elegance.
 // Bounded, paired angles in character space; no locomotion/root translation.
 function librarianGait(phase,weight){
  const w=libClamp(Number.isFinite(weight)?weight:0,0,1);
@@ -3012,12 +3021,108 @@ function librarianApplyGait(a,s,dt,fromClip){
 }
 // Optional, texture-guided secondary motion on the actual lower robe. Do not
 // guess at vertices if material/UV data are absent; preserve approved mesh.
+// Art-directed two-bone walk. The stance leg travels backward at the exact
+// rate the actor moves forward; the other foot lifts and passes. Unlike a
+// generic clip, changing navigation speed cannot change the step length.
+function librarianTailoredStep(phase,sign,stride=LIBRARIAN_STRIDE){
+ const tau=2*Math.PI,stance=.61;
+ const raw=(phase/tau)+(sign<0?.5:0),p=raw-Math.floor(raw);
+ if(p<stance){
+  const heel=-.13*(1-libSmooth(p/.105)),toe=.16*libSmooth((p-.49)/(stance-.49));
+  return {z:(stance*.5-p)*stride,lift:0,pitch:heel+toe,support:true,p};
+ }
+ const u=(p-stance)/(1-stance),h=u*u*(3-2*u);
+ // Hermite ends match the planted foot's velocity at toe-off and heel strike.
+ const tangent=-(1-stance)*stride;
+ const z=(-stance*.5+stance*h)*stride+tangent*(2*u*u*u-3*u*u+u);
+ return {z,lift:.080*Math.pow(Math.sin(Math.PI*u),1.35),pitch:.16*(1-h)-.13*h,support:false,p};
+}
+function librarianTailoredBalance(phase,w){
+ const side=Math.cos(phase-.30),lead=Math.sin(phase);
+ return {hip:[.015*w,.055*lead*w,.069*side*w],
+  spine:[-.016*w,-.043*lead*w,-.050*side*w],
+  head:[.006*w,-.010*lead*w,-.015*side*w],
+  lateral:.024*side*w};
+}
+function librarianCacheTailoredRig(a){
+ a.gaitNeutralX=a.turn.position.x;
+ const inv=a.root.getWorldQuaternion(new THREE.Quaternion()).invert();
+ a.gaitFeet=a.limbs.map(l=>inv.clone().multiply(l.side.foot.getWorldQuaternion(new THREE.Quaternion())));
+}
+function librarianFootPitch(a,i,pitch){
+ const foot=a.limbs[i].side.foot;if(!foot?.parent||!a.gaitFeet?.[i])return;
+ const inverse=foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+ const root=a.root.getWorldQuaternion(new THREE.Quaternion());
+ const roll=new THREE.Quaternion().setFromAxisAngle(falV(1,0,0),pitch);
+ foot.quaternion.copy(inverse.multiply(root).multiply(roll).multiply(a.gaitFeet[i])).normalize();
+ foot.updateWorldMatrix(false,true);
+}
+function librarianPoseTailoredWalk(a,s,dt,snap=false){
+ if(!a.gaitFeet)librarianCacheTailoredRig(a);
+ const target=libClamp(s.walkWeight,0,1),w=snap?target:target+((a.gaitWeight||0)-target)*Math.exp(-13*libClamp(dt,0,.075));
+ a.gaitWeight=w;
+ const phase=s.walkPhase,g=librarianTailoredBalance(phase,w);
+ // A small weight shift over the planted leg, relaxed pelvis and
+ // counter-rotating shoulders. The waypoint position is never moved.
+ a.turn.position.x=a.gaitNeutralX+g.lateral;
+ for(const j of [a.hips,a.spine,a.head])if(j&&a.rest.has(j))j.quaternion.copy(a.rest.get(j));
+ a.root.updateMatrixWorld(true);
+ librarianOffsetJoint(a,a.hips,g.hip);librarianOffsetJoint(a,a.spine,g.spine);librarianOffsetJoint(a,a.head,g.head);
+ for(let i=0;i<a.limbs.length;i++){
+  const l=a.limbs[i],leg=l.leg,arm=l.arm,k=librarianTailoredStep(phase,l.sign);
+  const foot=leg.restEnd.clone();
+  // A modest narrow track, never crossing over the other ankle.
+  const lane=l.sign*libClamp(Math.abs(leg.restEnd.x)*.78,.075,.132);
+  foot.x+=(lane-foot.x)*w;
+  foot.y+=k.lift*w+.009*w;foot.z+=k.z*w;
+  falChain(a,leg,foot,[0,0,1],dt,true);
+  librarianFootPitch(a,i,k.pitch*w);
+  const swing=Math.cos(phase+(l.sign<0?Math.PI:0)-.10);
+  const start=a.at(arm.a),length=arm.A+arm.B;
+  const hand=falV(start.x+l.sign*.073,start.y-length*(.94-.014*Math.abs(swing)*w),start.z+.047-.067*swing*w);
+  // Tucked elbows, lowered shoulders and opposing small arm swings.
+  falChain(a,arm,hand,[l.sign*.27,-.80,-.33],dt,snap);
+ }
+}
+// The new tailored model requires no legacy robe texture. If the new model
+// fails to load, keep prior identity and remove the saturated purple palette.
+function archiveVerdantBackup(model){
+ const maps=new Map();
+ model.traverse(o=>{
+  if(!o.isMesh)return;
+  const convert=mat=>{
+   if(!mat?.map?.image)return mat;
+   const src=mat.map,im=src.image;
+   try{
+    if(!maps.has(src)){
+     const c=document.createElement('canvas'),k=Math.min(1,1024/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+     const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0,c.width,c.height);
+     const data=q.getImageData(0,0,c.width,c.height),p=data.data;
+     for(let i=0;i<p.length;i+=4){
+      const r=p[i],g=p[i+1],b=p[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+      if(hi-lo<14)continue;
+      if(r>g*1.08&&b>g*1.08&&b>r*.63){
+       const v=(r*.26+g*.44+b*.30);p[i]=Math.round(v*.40);p[i+1]=Math.round(v*.83);p[i+2]=Math.round(v*.57);
+      }else if(g>r*1.25&&b>r*1.25&&b>g*.65){
+       const v=(g+b)*.5;p[i]=Math.min(255,Math.round(v*1.14));p[i+1]=Math.round(v*.90);p[i+2]=Math.round(v*.50);
+      }
+     }
+     q.putImageData(data,0,0);maps.set(src,archiveCanvasMap(src,c));
+    }
+    const copy=mat.clone();copy.map=maps.get(src);copy.needsUpdate=true;return copy;
+   }catch(e){return mat;}
+  };
+  o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);
+ });
+}
+
 function librarianClothWeight(x,y,z,h,r,g,b){
  if(![x,y,z,h,r,g,b].every(Number.isFinite)||h<=0)return 0;
  const yN=y/h,contrast=Math.max(r,g,b)-Math.min(r,g,b);
  const purple=r>g*1.10&&b>g*1.07&&b>r*.53;
  const teal=g>r*1.20&&b>r*1.20&&b>g*.65;
- if((!purple&&!teal)||contrast<18)return 0;
+ const green=g>r*1.20&&g>b*1.12&&r<115;
+ if((!purple&&!teal&&!green)||contrast<18)return 0;
  return between(.09,.17,yN)*(1-between(.34,.50,yN))*between(.035,.085,Math.hypot(x,z)/h);
 }
 function librarianSetupRobe(a){
@@ -3086,6 +3191,7 @@ function librarianPoseRobe(a,s,dt,t,moving){
 
 function poseLivingLibrarian(a,s,dt,t,snap=false){
  falClearGroundEdits(a);librarianClearGait(a);
+ if(a.gaitNeutralX!==undefined)a.turn.position.x=a.gaitNeutralX;
  const moving=s.mode==='walk'&&s.walkWeight>.065&&!s.yielding;
  const b=a.heldBook;
  const read=s.mode==='read',deskMode=s.mode==='desk',inspect=s.mode==='inspect';
@@ -3101,7 +3207,7 @@ function poseLivingLibrarian(a,s,dt,t,snap=false){
   const phase=s.timer%11;b.flip.visible=readyBook&&phase>6.6&&phase<7.9;
   b.flip.rotation.z=b.flip.visible?Math.PI*libSmooth((phase-6.6)/1.3):0;
  }
- if(moving&&falWalk(a,s,dt)){librarianApplyGait(a,s,dt,true);falGroundPose(a,dt,true,true);librarianPoseRobe(a,s,dt,t,true);return;}
+ if(moving){falStopWalk(a);librarianPoseTailoredWalk(a,s,dt,snap);falGroundPose(a,dt,true,true);librarianPoseRobe(a,s,dt,t,true);return;}
  falStopWalk(a);a.root.updateMatrixWorld(true);
  const greet=s.near?libSmooth(s.greetClock/.42)*(1-libSmooth((s.greetClock-1.45)/.85)):0;
  const idleBreath=.018*Math.sin(t*1.85);
@@ -3122,6 +3228,7 @@ function poseLivingLibrarian(a,s,dt,t,snap=false){
   falChain(a,arm,target,[l.sign*.50,-.75,-.26],dt,snap);
   const ft=leg.restEnd.clone();ft.z+=.125*stride*bodyScale;ft.y+=.065*Math.max(0,Math.cos(p))*s.walkWeight*bodyScale;
   falChain(a,leg,ft,[0,0,1],dt,snap);
+  if(a.gaitFeet)librarianFootPitch(a,a.limbs.indexOf(l),0);
  }
  const dx=camera.position.x-s.x,dz=camera.position.z-s.z;
  const gaze=s.near?libClamp(libAngle(Math.atan2(dx,dz)-s.yaw),-.50,.50):.045*Math.sin(t*.68);
@@ -3129,7 +3236,7 @@ function poseLivingLibrarian(a,s,dt,t,snap=false){
  if(s.near)pitch=.03*greet+.09*Math.sin(Math.PI*libClamp(s.greetClock/1.5,0,1))*greet;
  falJointPitch(a,a.head,pitch,gaze,dt,snap);
  falJointPitch(a,a.spine,idleBreath,0,dt,snap);
- if(moving)librarianApplyGait(a,s,dt,false);else a.gaitWeight=0;
+ a.gaitWeight=0;
  falGroundPose(a,dt,true,moving);librarianPoseRobe(a,s,dt,t,moving);
 }
 function tickFalLibrarian(dt,t){
@@ -3159,7 +3266,7 @@ function tickFalLibrarian(dt,t){
 // original desk model until the replacement has passed a complete initial pose.
 async function librarianChooseAsset(loader,attempt){
  let last;
- for(const def of [LIBRARIAN_ASSET,LIBRARIAN_PRIOR_ASSET]){
+ for(const def of [LIBRARIAN_VERDANT_ASSET,LIBRARIAN_ASSET,LIBRARIAN_PRIOR_ASSET].filter(Boolean)){
   try{return {candidate:await attempt(loader,def),def};}
   catch(e){last=e;console.warn('Librarian asset unavailable:',def.local,e);}
  }
@@ -3168,13 +3275,14 @@ async function librarianChooseAsset(loader,attempt){
 async function librarianPrepareAsset(loader,def){
  const gltf=await falAsset(loader,def.local,def.rig);
  const candidate=falNormalize(gltf.scene,def.height,0,true);
- candidate.walkTempo=.93; // preserve measured, confident gait
+ librarianCacheTailoredRig(candidate); // cache original boot orientations before any pose
  const prior=witch.children.map(child=>[child,child.visible]);
  const state=librarianMakeState(witch.position.x,witch.position.z,witch.rotation.y);
  try{
   candidate.root.visible=false;witch.add(candidate.root);candidate.heldBook=librarianBook(candidate);
-  try{librarianSetupRobe(candidate);}catch(e){console.warn('Optional cloth sway unavailable',e);}
-  await archiveApplySeraphineRobe(candidate,def);
+  if(def!==LIBRARIAN_VERDANT_ASSET){try{librarianSetupRobe(candidate);}catch(e){console.warn('Optional cloth sway unavailable',e);}}
+  if(def===LIBRARIAN_VERDANT_ASSET)candidate.robeFinish='verdant-tailored';
+  else{archiveVerdantBackup(candidate.model);candidate.robeFinish='verdant-legacy-fallback';}
   poseLivingLibrarian(candidate,state,.05,performance.now()/1000,true);
   candidate.root.visible=true;witchEnhancedRig=candidate;librarianRoutine=state;
   for(const [child] of prior)child.visible=false;
@@ -3189,11 +3297,10 @@ async function loadLivingLibrarian(){
   const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js');
   const loader=new GLTFLoader();
   const {candidate,def}=await librarianChooseAsset(loader,librarianPrepareAsset);
-  librarianAssetState=def===LIBRARIAN_ASSET?'rigged':'refined-fallback';
-  falInstallWalk(candidate,loader,def);
+  librarianAssetState=def===LIBRARIAN_VERDANT_ASSET?'verdant-rigged':'verdant-legacy-fallback';
  }catch(e){librarianAssetState='original-fallback';console.warn('Both enhanced librarian assets unavailable; retaining original librarian at desk',e);}
 }
-window.arcaneLibrarianStatus=()=>({asset:librarianAssetState,mode:librarianRoutine?.mode||'original-desk',trip:librarianRoutine?.trip||0,robe:witchEnhancedRig?.robeFinish||'original'});
+window.arcaneLibrarianStatus=()=>({asset:librarianAssetState,mode:librarianRoutine?.mode||'original-desk',trip:librarianRoutine?.trip||0,robe:witchEnhancedRig?.robeFinish||'verdant-fallback',gait:witchEnhancedRig?'tailored-ik':'desk-fallback'});
 loadLivingLibrarian();
 // END LIVING LIBRARIAN
 
@@ -3227,7 +3334,7 @@ function npcAimCandidates(){
   items.push({id,root:n,balls:[{x:p.x,y:p.y+h*.55,z:p.z,r},{x:p.x,y:p.y+h*.79,z:p.z,r:r*.80}]});
  };
  human('archivist',witch,2.24);
- for(const v of visitors)if(v.mode!=='wait')human(NPC_READER_IDS[v.index],v.npc,v.falRig?.height||2.1);
+ for(const v of visitors)if(v.mode!=='wait')human(NPC_READER_IDS[v.index],v.npc,v.falRig?.height||(typeof ARCHIVE_READER_HEIGHTS!=='undefined'?ARCHIVE_READER_HEIGHTS[v.index]:2.2));
  if(ambientFairy?.started&&ambientFairy.root.visible&&!fairyActive){
   const p=ambientFairy.root.position;
   items.push({id:'fairy',root:ambientFairy.root,balls:[{x:p.x,y:p.y,z:p.z,r:.32},{x:p.x,y:p.y+.19,z:p.z,r:.23}]});
@@ -3348,7 +3455,7 @@ function animateLivingArchive(dt,now){
    const seated=v.mode==='read'?1:v.mode==='sit'?castSmooth(v.timer/1.25):1-castSmooth(v.timer/1.15);
    const face=v.seat[0]<0?Math.PI/2:-Math.PI/2;
    const delta=face-n.rotation.y;n.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-10*dt));
-   v.walkWeight=0;n.position.y=-(v.falRig?v.falRig.sitDrop:.37)*seated;poseReader(v,dt,t,seated,0);
+   v.walkWeight=0;n.position.y=-(v.falRig?v.falRig.sitDrop:.37*ARCHIVE_READER_RATIOS[v.index])*seated;poseReader(v,dt,t,seated,0);
    if(v.mode==='sit'&&v.timer>=1.25){v.mode='read';v.timer=0;}
    else if(v.mode==='read'&&v.timer>38+v.index*9){v.mode='stand';v.timer=0;}
    else if(v.mode==='stand'&&v.timer>=1.15){n.position.y=0;beginWalk(v,'leave');}
@@ -3372,7 +3479,7 @@ function animateLivingArchive(dt,now){
     n.rotation.y+=delta*(1-Math.exp(-9*dt));
    }
    if(dist<.07){v.routeIndex++;v.pace=0;}
-   const travel=dist>.001?step:0;v.walkPhase+=travel*5.5;
+   const travel=dist>.001?step:0;v.walkPhase+=travel*5.5/ARCHIVE_READER_RATIOS[v.index];
    const weight=Math.min(1,travel/Math.max(.001,dt)/speed),swing=Math.sin(v.walkPhase)*weight;v.walkWeight=weight;
    n.position.y=castDamp(n.position.y,v.falRig?0:.018*Math.abs(swing),dt,14);poseReader(v,dt,t,0,swing);
   }
