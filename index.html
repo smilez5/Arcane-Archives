@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.19</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.21</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -11,7 +11,7 @@
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
 
 #npcQuestHUD{margin-top:4px;color:#f2d895;font-size:11px;line-height:1.25;max-width:46vw}#npcBark{position:fixed;left:50%;top:29%;transform:translateX(-50%);max-width:min(62vw,420px);padding:8px 12px;background:#17152bea;border:1px solid #9a7a54;border-radius:11px;text-align:center;color:#fff1d0;pointer-events:none;z-index:5}#npcBark[hidden],#npcQuestHUD[hidden]{display:none}#panel.npc-panel{inset:auto 10% calc(10px + env(safe-area-inset-bottom)) 10%;max-height:72dvh;padding:12px 14px;box-shadow:0 0 0 100vmax #0004;border-color:#c0a16c;background:#17162df5}#panel.npc-panel h2{font-size:17px;margin:0 76px 7px 0;color:#ffe6b7}#panel .npc-role{font-size:12px;color:#d6b98e;margin-bottom:7px}#panel .npc-line{font-size:15px;line-height:1.4;margin:8px 0 10px}#panel .npc-quest{background:#282442;border:1px solid #685b75;padding:9px 10px;border-radius:9px;margin:6px 0}#panel .npc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}#panel .npc-actions button{margin:0;display:inline-block;width:auto;flex:1;text-align:center;padding:9px 10px}#panel .npc-meter{background:#19162b;height:5px;border-radius:6px;margin:7px 0;overflow:hidden}#panel .npc-meter span{display:block;height:100%;background:#d9b773}#panel .npc-status{color:#ecd29b;font-size:11px}#panel .npc-row{padding:9px 0;border-bottom:1px solid #574965}#panel .npc-row:last-child{border-bottom:0}#panel .npc-row p{margin:4px 0}#panel .npc-row button{width:auto;display:inline-block;margin:5px 0} @media(orientation:portrait){#panel.npc-panel{inset:auto 4% calc(56px + env(safe-area-inset-bottom)) 4%;max-height:68dvh}#npcQuestHUD{max-width:56vw}#npcBark{top:34%;max-width:76vw}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.19 · Seamless Shelving</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.21 · Vaulted Starlight</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -556,17 +556,109 @@ function celestialGlassTexture(){
  for(let k=0;k<=rows;k++){q.beginPath();q.moveTo(0,k*ch);q.lineTo(W,k*ch);q.stroke()}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
-// Production art asset, locally packaged; procedural atlas is the offline fallback.
+// BEGIN VAULTED STARLIGHT — v0.9.75.21
+// Circular-segment barrel vault fitted to the original 46 x 49 skylight opening.
+// No changes to walls, gallery, movement, raycast lists, saves or gameplay.
+const vaultHalfWidth=23,vaultHalfLength=24.5,vaultRise=11.2,vaultBase=ceilingY-.035;
+const vaultRadius=(vaultHalfWidth*vaultHalfWidth+vaultRise*vaultRise)/(2*vaultRise);
+const vaultCenterY=vaultBase+vaultRise-vaultRadius;
+const vaultAngle=Math.asin(vaultHalfWidth/vaultRadius),vaultSegments=64;
+const vaultGroup=new THREE.Group();vaultGroup.name='Vaulted Starlight';scene.add(vaultGroup);
+let vaultArtStatus='procedural fallback';
 const celestialTex=celestialGlassTexture();
-const galleryArt=new THREE.TextureLoader().load('./celestial-skylight.webp',
-  t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());skyGlass.map=t;skyGlass.needsUpdate=true;},
-  undefined,()=>{console.warn('Using procedural celestial glass fallback')});
-// Basic material retains luminous blue and engraved gold when viewed from below.
-const skyGlass=new THREE.MeshBasicMaterial({map:celestialTex,color:0xe0efff,side:THREE.DoubleSide});
-const glassPlane=new THREE.Mesh(new THREE.PlaneGeometry(46,49),skyGlass);
-glassPlane.rotation.x=Math.PI/2;glassPlane.position.set(0,ceilingY-.035,0);scene.add(glassPlane);
-// A second, faint frosted layer prevents any remaining open-sky appearance.
-box(0,ceilingY+.075,0,46,.035,49,new THREE.MeshBasicMaterial({color:0x7194bd,side:THREE.DoubleSide}));
+const skyGlass=new THREE.MeshBasicMaterial({map:celestialTex,color:0xffffff,side:THREE.DoubleSide});
+function loadVaultArt(path,status,failure){
+ new THREE.TextureLoader().load(path,t=>{
+  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;
+  skyGlass.map=t;skyGlass.needsUpdate=true;vaultArtStatus=status;celestialTex.dispose();
+ },undefined,failure);
+}
+loadVaultArt('./vaulted-starlight.webp','Fal Vaulted Starlight',()=>{
+ console.warn('Using original skylight artwork fallback');
+ loadVaultArt('./celestial-skylight.webp','original skylight artwork',()=>console.warn('Using procedural celestial glass fallback'));
+});
+function vaultPoint(theta,z,radialOffset=0){
+ const r=vaultRadius+radialOffset;
+ return [r*Math.sin(theta),vaultCenterY+r*Math.cos(theta),z];
+}
+function vaultGeometry(positions,uvs,indices){
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+ g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;
+}
+// Continuous UVs follow arc length, with one original Fal atlas over the entire canopy.
+function makeVaultGlass(){
+ const p=[],uv=[],indices=[];
+ for(let i=0;i<=vaultSegments;i++){
+  const u=i/vaultSegments,a=(u*2-1)*vaultAngle;
+  for(const v of [0,1]){
+   p.push(...vaultPoint(a,(v*2-1)*vaultHalfLength));uv.push(u,v);
+  }
+  if(i<vaultSegments){const k=i*2;indices.push(k,k+2,k+1,k+1,k+2,k+3);}
+ }
+ return vaultGeometry(p,uv,indices);
+}
+const vaultGlassMesh=new THREE.Mesh(makeVaultGlass(),skyGlass);
+vaultGlassMesh.name='Continuous curved stained glass';vaultGroup.add(vaultGlassMesh);
+// Close both segmental arch ends; the spring line meets existing solid end coffers.
+function makeVaultEnd(z){
+ const p=[],uv=[],indices=[];
+ p.push(0,vaultBase,z);uv.push(.5,0);
+ for(let i=0;i<=vaultSegments;i++){
+  const a=(i/vaultSegments*2-1)*vaultAngle,point=vaultPoint(a,z);
+  p.push(...point);uv.push((point[0]+vaultHalfWidth)/(2*vaultHalfWidth),(point[1]-vaultBase)/vaultRise);
+  if(i<vaultSegments)indices.push(0,i+1,i+2);
+ }
+ return vaultGeometry(p,uv,indices);
+}
+for(const z of [-vaultHalfLength,vaultHalfLength]){
+ const end=new THREE.Mesh(makeVaultEnd(z),skyGlass);end.name='Glazed arch end';vaultGroup.add(end);
+}
+// Curved ribs are swept rectangular profiles, batched by material rather than by segment.
+// The center bay stays open around the celestial medallion.
+function makeVaultRib(radialCenter,depth,width){
+ const p=[],uv=[],indices=[];
+ for(let i=0;i<=vaultSegments;i++){
+  const t=i/vaultSegments,a=(t*2-1)*vaultAngle;
+  for(const [dr,z] of [[-depth/2,-width/2],[depth/2,-width/2],[depth/2,width/2],[-depth/2,width/2]]){
+   p.push(...vaultPoint(a,z,radialCenter+dr));uv.push(t,z/width+.5);
+  }
+  if(i<vaultSegments)for(let face=0;face<4;face++){
+   const k=i*4+face,n=i*4+(face+1)%4;indices.push(k,n,n+4,k,n+4,k+4);
+  }
+ }
+ indices.push(0,2,1,0,3,2);
+ const k=vaultSegments*4;indices.push(k,k+1,k+2,k,k+2,k+3);
+ return vaultGeometry(p,uv,indices);
+}
+const vaultRibZ=[-24.5,-15.5,-8,8,15.5,24.5];
+const vaultRibDark=new THREE.MeshStandardMaterial({color:0x63412d,roughness:.66,side:THREE.DoubleSide});
+const vaultRibGold=new THREE.MeshStandardMaterial({color:0xe7bd77,metalness:.38,roughness:.42,emissive:0x9b5c23,emissiveIntensity:.29,side:THREE.DoubleSide});
+const vaultRibHighlight=new THREE.MeshBasicMaterial({color:0xffd993,side:THREE.DoubleSide});
+function addVaultRibs(radialCenter,depth,width,material,zOffset=0){
+ const m=new THREE.InstancedMesh(makeVaultRib(radialCenter,depth,width),material,vaultRibZ.length);
+ const matrix=new THREE.Matrix4();
+ vaultRibZ.forEach((z,i)=>m.setMatrixAt(i,matrix.makeTranslation(0,0,z+zOffset)));
+ m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();vaultGroup.add(m);
+}
+addVaultRibs(-.13,.40,.57,vaultRibDark);
+addVaultRibs(-.34,.15,.38,vaultRibGold);
+addVaultRibs(-.427,.045,.10,vaultRibHighlight);
+// Longitudinal mouldings continue the arch frame along the roof's length.
+// Keep them away from the central medallion and never add horizontal bars at the old ceiling height.
+for(const fraction of [-.77,-.44,.44,.77]){
+ const a=fraction*vaultAngle,[x,y]=vaultPoint(a,0,-.12);
+ const rail=box(x,y,0,.16,.32,49.1,vaultRibGold,vaultGroup);rail.rotation.z=-a;
+ const [hx,hy]=vaultPoint(a,0,-.30);
+ const highlight=box(hx,hy,0,.045,.05,49.1,vaultRibHighlight,vaultGroup);highlight.rotation.z=-a;
+}
+// Lightweight inspection hook; reports only static ceiling geometry and loaded artwork.
+window.arcaneVaultStatus=()=>({art:vaultArtStatus,rise:vaultRise,width:vaultHalfWidth*2,length:vaultHalfLength*2,
+ springHeight:vaultBase,crownHeight:vaultBase+vaultRise,segments:vaultSegments,ribs:vaultRibZ.length,
+ glassTriangles:vaultGlassMesh.geometry.index.count/3});
+// END VAULTED STARLIGHT
 // Inset gilded trim around the entire glass and warm carved timber framing.
 for(const x of [-23.02,23.02]){
  box(x,ceilingY-.18,0,.52,.37,49.7,ceilingDark);
@@ -578,9 +670,6 @@ for(const z of [-24.52,24.52]){
  box(0,ceilingY-.40,z,46.7,.07,.17,ceilingBrass);
  box(0,ceilingY-.23,z+(z>0?.34:-.34),46.7,.09,.10,ceilingBrass);
 }
-// Golden mullions are below the glass and therefore visible from the balcony.
-for(let x of [-23,0,23]){box(x,ceilingY-.115,0,.20,.22,49,ceilingDark);box(x,ceilingY-.242,0,.065,.045,49,ceilingBrass)}
-for(let z of [-24.5,0,24.5]){box(0,ceilingY-.115,z,46,.22,.20,ceilingDark);box(0,ceilingY-.242,z,46,.045,.065,ceilingBrass)}
 // Shared hand-illustrated coffer texture: engraved walnut, concentric gilt frames,
 // botanical corner flourishes and a glowing eight-point star lamp.
 function cofferTexture(){
@@ -629,13 +718,6 @@ for(const z of [-24.14,24.14]){
  box(0,ceilingY-.33,z,45.5,.065,.075,edgeWarm);
  box(0,ceilingY-.30,z+(z>0?.20:-.20),45.5,.08,.06,goldMetal);
 }
-// Gilded bosses at glass lattice intersections, using a single instanced draw.
-const bossPositions=[];
-for(let x of [-23,0,23])for(let z of [-24.5,0,24.5])bossPositions.push([x,z]);
-const bosses=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.19,0),goldMetal,bossPositions.length);
-const bossDummy=new THREE.Object3D();
-bossPositions.forEach(([x,z],i)=>{bossDummy.position.set(x,ceilingY-.31,z);bossDummy.scale.set(1,.44,1);bossDummy.updateMatrix();bosses.setMatrixAt(i,bossDummy.matrix)});
-bosses.instanceMatrix.needsUpdate=true;scene.add(bosses);
 // Luminous architectural cove: a low-cost, continuous line, not dozens of point lights.
 for(const x of [-26.96,26.96]){
  box(x,ceilingY-.55,0,.09,.075,56,edgeWarm);
@@ -843,44 +925,21 @@ for(const id of placed)archiveAddRestoredBook(id);
 for(const m of archiveShelvedMeshes){m.instanceMatrix.clearUpdateRanges();if(m.instanceColor)m.instanceColor.clearUpdateRanges();}
 // END GILDED BOOKS
 
-// Keep every loose book at a deterministic, persistent world position. No moving 160-book window.
-// Instancing renders all 12,800 potential books in one draw call without pop-in.
-// A bound book has a paper page-block, colored cloth cover and illustrated front.
-// 8 procedural illustrated cover themes; per-series cloth tint distinguishes all 400 series.
-const coverTextures=archiveBookAtlases;
-// v0.9.26: a unified hardback book, with geometry-local parts sharing ONE world transform.
-// This prevents page blocks and bindings drifting apart as the book rotates.
-const coverGeometry=new THREE.BoxGeometry(.385,.025,.51);
-coverGeometry.translate(0,.075,0);archiveAtlasUV(coverGeometry,'cover');
-const backCoverGeometry=new THREE.BoxGeometry(.385,.024,.51);
-backCoverGeometry.translate(0,-.075,0);
-const pageBlockGeometry=new THREE.BoxGeometry(.345,.118,.468);
-const spineGeometry=new THREE.CylinderGeometry(.071,.071,.49,10);
-spineGeometry.rotateX(Math.PI/2);spineGeometry.translate(-.177,0,0);
-const pageEdgeGeometry=new THREE.BoxGeometry(.012,.095,.43);
-pageEdgeGeometry.translate(.177,0,0);
-const coverMats=coverTextures.map(t=>new THREE.MeshStandardMaterial({map:t,roughness:.91,metalness:0,side:THREE.DoubleSide}));
-function bookShape(){
- const sh=new THREE.Shape();
- sh.moveTo(-.16,-.255);sh.lineTo(.16,-.255);
- sh.quadraticCurveTo(.195,-.255,.195,-.22);sh.lineTo(.195,.22);
- sh.quadraticCurveTo(.195,.255,.16,.255);sh.lineTo(-.16,.255);
- sh.quadraticCurveTo(-.195,.255,-.195,.22);sh.lineTo(-.195,-.22);
- sh.quadraticCurveTo(-.195,-.255,-.16,-.255);
- const g=new THREE.ExtrudeGeometry(sh,{depth:.118,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:2,curveSegments:3});
- g.rotateX(-Math.PI/2);g.translate(0,-.059,0);g.computeVertexNormals();return g;
+// BEGIN ARCHIVE UNIFIED LOOSE GEOMETRY
+// The invisible catalog-indexed ray proxy uses the *actual* hardback geometry.
+// Visible book batches use the same mesh, atlas and material as the shelf.
+const looseMesh=new THREE.InstancedMesh(archiveShelvedGeo,material(0xffffff),TOTAL),looseIds=[],loosePositions=[];
+looseMesh.visible=false;looseMesh.frustumCulled=false;looseMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(looseMesh);
+function archiveLooseHalfThickness(id){return .0945*archiveShelfBookScale(id).x;}
+function archiveLooseBookTurn(id,p){return p.turn??scatterNoise(id,193)*Math.PI*2;}
+function archiveLooseBookEuler(turn){return new THREE.Euler(0,turn,Math.PI/2,'YXZ');}
+function archiveLooseBookMatrix(id,p,visible,turn){
+ const b=archiveShelfBookScale(id);
+ dummy.position.set(p.x,p.y??(.029+archiveLooseHalfThickness(id)),p.z);
+ dummy.rotation.set(0,turn,Math.PI/2,'YXZ');
+ dummy.scale.set(visible?b.x:0,visible?b.y:0,visible?b.z:0);dummy.updateMatrix();return dummy.matrix;
 }
-// Keep the original rounded interaction volume, but do not render its solid
-// body over the page block. Three's explicit Raycaster still intersects it.
-const looseMesh=new THREE.InstancedMesh(bookShape(),material(0xd9c6a4),TOTAL),looseIds=[],loosePositions=[];
-looseMesh.visible=false;
-const loosePages=new THREE.InstancedMesh(pageBlockGeometry,new THREE.MeshStandardMaterial({map:archivePaper,roughness:.94}),TOTAL);
-const looseBindings=new THREE.InstancedMesh(spineGeometry,material(0xb88c55),TOTAL);
-const looseBackCovers=new THREE.InstancedMesh(backCoverGeometry,material(0x73549b),TOTAL);
-const loosePageEdges=new THREE.InstancedMesh(pageEdgeGeometry,new THREE.MeshStandardMaterial({map:archivePaper,roughness:.94}),TOTAL);
-for(const mesh of [looseMesh,loosePages,looseBindings,looseBackCovers,loosePageEdges]){
- mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(mesh);
-}
+// END ARCHIVE UNIFIED LOOSE GEOMETRY
 // BEGIN ARCHIVE BOOK PERFORMANCE
 // Stable catalog ID -> genre-local instance slot. No zero-scale placeholder
 // instances for the other seven genres, no change to book positions or pick IDs.
@@ -894,9 +953,8 @@ function archiveBookGridSet(grid,id,p){
  if(prior!==undefined){const bucket=grid.cells.get(prior);bucket.delete(id);if(!bucket.size)grid.cells.delete(prior);grid.keys.delete(id);}
  if(next!==undefined){let bucket=grid.cells.get(next);if(!bucket){bucket=new Set();grid.cells.set(next,bucket);}bucket.add(id);grid.keys.set(id,next);}
 }
-// The old rounded interaction geometry has bounding radius < .36 at unit scale.
-// Expand the segment AABB by .40 in all dimensions; candidates still undergo the
-// exact original Three.js mesh triangle intersection with the original material.
+// Expand the segment AABB conservatively for all scaled hardback poses.
+// Candidate IDs still undergo exact Three.js mesh triangle intersection.
 function archiveBookCandidates(grid,origin,direction,near,far,padding=.40){
  const a=[origin.x+near*direction.x,origin.y+near*direction.y,origin.z+near*direction.z];
  const b=[origin.x+far*direction.x,origin.y+far*direction.y,origin.z+far*direction.z];
@@ -934,7 +992,7 @@ function archiveBookNeedsUpdate(id,visible,p,turn){
 }
 function archiveInstallBookRaycast(mesh){
  const proxy=new THREE.Mesh(mesh.geometry,mesh.material),matrix=new THREE.Matrix4(),localHit=[],center=new THREE.Vector3();
- mesh.geometry.computeBoundingSphere();const radius=mesh.geometry.boundingSphere.radius+mesh.geometry.boundingSphere.center.length()+.001;
+ mesh.geometry.computeBoundingSphere();const radius=Math.max(.40,(mesh.geometry.boundingSphere.radius+mesh.geometry.boundingSphere.center.length())*1.06+.001);
  mesh.raycast=function(raycaster,hits){
   // This archive uses identity world transform, a normalized camera ray and far=4.5.
   // For third-party long or transformed rays, retain the stock exact algorithm.
@@ -956,7 +1014,38 @@ function archiveInstallBookRaycast(mesh){
 const archiveBookIdentity=new THREE.Matrix4();
 // END ARCHIVE BOOK PERFORMANCE
 
-const looseCovers=coverMats.map((m,g)=>{const mesh=new THREE.InstancedMesh(coverGeometry,m,archiveCoverSlots[g]);mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(mesh);return mesh});
+// BEGIN ARCHIVE UNIFIED LOOSE BATCHES
+const archiveLooseSlots=new Int32Array(TOTAL).fill(-1),archiveLooseGenreIds=genres.map(()=>[]);
+const archiveLooseSwapMatrix=new THREE.Matrix4(),archiveLooseSwapColor=new THREE.Color();
+const looseBooks=archiveShelvedMeshes.map((restored,g)=>{
+ const mesh=new THREE.InstancedMesh(archiveShelvedGeo,restored.material,archiveCoverSlots[g]);
+ mesh.name='loose-hardback-'+g;mesh.count=0;mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(mesh);return mesh;
+});
+function archiveBookVisualTint(id,highlighted=false){
+ const slot=archiveLooseSlots[id];if(slot===undefined||slot<0)return;
+ const mesh=looseBooks[catalog[id].genre];
+ mesh.setColorAt(slot,highlighted?new THREE.Color(0xffffd4):archiveBookArtTint(id));
+ archiveBookRange(mesh.instanceColor,slot);
+}
+function archiveUpdateLooseInstance(id,visible,matrix){
+ const g=catalog[id].genre,mesh=looseBooks[g],ids=archiveLooseGenreIds[g];
+ let slot=archiveLooseSlots[id];
+ if(visible){
+  if(slot<0){slot=mesh.count;archiveLooseSlots[id]=slot;ids.push(id);mesh.count++;}
+  mesh.setMatrixAt(slot,matrix);archiveBookRange(mesh.instanceMatrix,slot);
+ }else if(slot>=0){
+  const last=mesh.count-1;
+  // Swap-remove the last active instance and maintain the exact catalog mapping.
+  // No invisible loose instances remain in the rendered draw count.
+  if(slot!==last){
+   const moved=ids[last];mesh.getMatrixAt(last,archiveLooseSwapMatrix);mesh.setMatrixAt(slot,archiveLooseSwapMatrix);archiveBookRange(mesh.instanceMatrix,slot);
+   mesh.getColorAt(last,archiveLooseSwapColor);mesh.setColorAt(slot,archiveLooseSwapColor);archiveBookRange(mesh.instanceColor,slot);
+   ids[slot]=moved;archiveLooseSlots[moved]=slot;
+  }
+  ids.pop();mesh.count=last;archiveLooseSlots[id]=-1;
+ }
+}
+// END ARCHIVE UNIFIED LOOSE BATCHES
 // v0.9.62: physically supported, tapered book mountain.
 // The previous generator exhausted its 17 tiers at 12,800 books, then placed
 // remaining books on a repeating spiral with unsupported heights (floating wall).
@@ -967,7 +1056,7 @@ const bookCell=(x,z)=>Math.round(x/BOOK_CELL)+','+Math.round(z/BOOK_CELL);
 const bookFloorOK=(x,z)=>Math.abs(x)<15&&Math.abs(z)<15;
 const allLoosePositions=[];
 const moundColumns=[];
-const MOUND_SPACING=.71, MOUND_RADIUS=13.0, BOOK_LAYER_HEIGHT=.153;
+const MOUND_SPACING=.71, MOUND_RADIUS=13.0;
 for(let iz=-20;iz<=20;iz++)for(let ix=-20;ix<=20;ix++){
  const x=ix*MOUND_SPACING,z=iz*MOUND_SPACING;
  const radius=Math.hypot(x/MOUND_RADIUS,z/(MOUND_RADIUS*.90));
@@ -1004,7 +1093,7 @@ for(const c of moundColumns){
  const dx=(scatterNoise(c.ix+51,c.iz+99)-.5)*.11;
  const dz=(scatterNoise(c.ix+73,c.iz+121)-.5)*.11;
  for(let level=0;level<c.height;level++)mountainSlots.push({
-  x:c.x+dx,z:c.z+dz,y:.091+level*BOOK_LAYER_HEIGHT,
+  x:c.x+dx,z:c.z+dz,y:.029,
   layer:level,turn:scatterNoise(c.ix+11+level*3,c.iz+17+level*7)*Math.PI*2
  });
 }
@@ -1015,6 +1104,28 @@ for(let i=mountainSlots.length-1;i>0;i--){
  [mountainSlots[i],mountainSlots[j]]=[mountainSlots[j],mountainSlots[i]];
 }
 for(let id=0;id<TOTAL;id++)allLoosePositions.push(mountainSlots[id]);
+// BEGIN ARCHIVE MOUND SETTLING
+// Keep the original exact horizontal coordinates, shuffle, layer order and yaw.
+// Repack only the vertical stack when collected books disappear, according to
+// the same volume thickness used on the shelf. No overlapping/floating tiers.
+const archiveMoundStacks=new Map();
+for(let id=0;id<TOTAL;id++){
+ const p=allLoosePositions[id],key=p.x+','+p.z;let stack=archiveMoundStacks.get(key);
+ if(!stack){stack=[];archiveMoundStacks.set(key,stack);}stack.push(id);
+}
+for(const stack of archiveMoundStacks.values())stack.sort((a,b)=>allLoosePositions[a].layer-allLoosePositions[b].layer);
+function archiveSettleMound(carried){
+ for(const stack of archiveMoundStacks.values()){
+  let base=.029;
+  for(const id of stack){
+   if(placed.has(id)||carried.has(id)||dropped[id])continue;
+   const half=archiveLooseHalfThickness(id);allLoosePositions[id].y=base+half;base+=half*2;
+  }
+ }
+ // Existing drops retain their saved X/Z and turn, but rest on the floor.
+ for(const [key,p] of Object.entries(dropped)){const id=Number(key);if(Number.isInteger(id)&&id>=0&&id<TOTAL)p.y=.029+archiveLooseHalfThickness(id);}
+}
+// END ARCHIVE MOUND SETTLING
 // Keep dropped books away from other books and shelf geometry as well.
 function findSafeDrop(x,z,excludedId){
  const used=new Set();
@@ -1047,34 +1158,26 @@ for(const [key,p] of Object.entries(dropped)){
  sanitizedDrops[id]=p;
 }
 dropped=sanitizedDrops;
-function archiveBookVisualTint(id,highlighted=false){
- const tint=shelfLeatherTint(id);
- const top=highlighted?new THREE.Color(0xffffd4):archiveBookArtTint(id);
- const back=highlighted?new THREE.Color(0xf8d58f):tint;
- looseBackCovers.setColorAt(id,back);looseBindings.setColorAt(id,highlighted?new THREE.Color(0xe3bc76):tint.clone().multiplyScalar(.72));
- const cover=looseCovers[catalog[id].genre],slot=archiveCoverSlot(id,VOLUMES,genres.length);cover.setColorAt(slot,top);
- archiveBookRange(looseBackCovers.instanceColor,id);archiveBookRange(looseBindings.instanceColor,id);archiveBookRange(cover.instanceColor,slot);
-}
+// BEGIN ARCHIVE UNIFIED REFRESH
 function refreshLoose(){
  looseIds.length=0;loosePositions.length=0;
  const carried=new Set(inventory);let changed=0;
+ archiveSettleMound(carried);
  for(let id=0;id<TOTAL;id++){
    const visible=!placed.has(id)&&!carried.has(id),p=dropped[id]||allLoosePositions[id];
    if(visible){looseIds.push(id);loosePositions.push(p);}
-   const turn=p.turn??scatterNoise(id,193)*Math.PI*2;
+   const turn=archiveLooseBookTurn(id,p);
    if(!archiveBookNeedsUpdate(id,visible,p,turn))continue;
    changed++;
-   dummy.position.set(p.x,p.y??.091,p.z);dummy.rotation.set(0,turn,0);dummy.scale.setScalar(visible?1:0);dummy.updateMatrix();
-   for(const mesh of [looseMesh,loosePages,looseBindings,looseBackCovers,loosePageEdges]){
-    mesh.setMatrixAt(id,dummy.matrix);archiveBookRange(mesh.instanceMatrix,id);
-   }
-   const cover=looseCovers[catalog[id].genre],slot=archiveCoverSlot(id,VOLUMES,genres.length);
-   cover.setMatrixAt(slot,dummy.matrix);archiveBookRange(cover.instanceMatrix,slot);
-   if(visible||archiveBookRefreshCount===0)archiveBookVisualTint(id,id===highlightedBook);
+   const matrix=archiveLooseBookMatrix(id,p,visible,turn);
+   looseMesh.setMatrixAt(id,matrix);archiveBookRange(looseMesh.instanceMatrix,id);
+   archiveUpdateLooseInstance(id,visible,matrix);
+   if(visible)archiveBookVisualTint(id,id===highlightedBook);
  }
  archiveBookFlush();archiveBookRefreshCount++;archiveBookChangedCount=changed;
  if(changed){looseMesh.boundingSphere=null;archivePileShadowDirty=true;}
 }
+// END ARCHIVE UNIFIED REFRESH
 archiveInstallBookRaycast(looseMesh);
 function syncLoose(){} // World objects stay put while walking.
 // BEGIN ARCHIVE BOOK LANDING
@@ -1084,7 +1187,6 @@ function syncLoose(){} // World objects stay put while walking.
 const bookFlights=[],archiveShelfFlightQueue=[],archiveShelfFlightPending=new Set();
 const ARCHIVE_MAX_BOOK_FLIGHTS=14,ARCHIVE_SHELF_LAUNCH_GAP=.07;
 let archiveShelfLaunchCooldown=0;
-const flightPageMaterial=new THREE.MeshStandardMaterial({map:archivePaper,roughness:.94});
 function archiveReleaseBookFlight(f){
  scene.remove(f.group);for(const mat of f.owned)mat.dispose();
 }
@@ -1115,15 +1217,17 @@ function archiveStartBookFlight(id,kind,from,sourceYaw=camera.rotation.y){
   add(archiveShelvedGeo,mat);landingScale=new THREE.Vector3(b.x,b.y,b.z);
   group.scale.copy(landingScale).multiplyScalar(from.hand?.38:1);
   // Rotate upright outside the cabinet; then insert through the open front.
-  departureRotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,sourceYaw,0,'YXZ'));
+  departureRotation=new THREE.Quaternion().setFromEuler(archiveLooseBookEuler(from.turn??sourceYaw));
   landingRotation=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),pose.angle);
   entry=destination.clone().add(new THREE.Vector3(Math.sin(pose.angle)*.63,0,Math.cos(pose.angle)*.63));
   group.quaternion.copy(departureRotation);
  }else{
-  const cover=shelfLeatherTint(id),top=coverMats[catalog[id].genre].clone();top.color.copy(archiveBookArtTint(id));top.emissive.setRGB(.12,.075,.04);top.emissiveIntensity=.35;
-  add(coverGeometry,top);add(backCoverGeometry,new THREE.MeshStandardMaterial({color:cover,roughness:.87}));
-  add(pageBlockGeometry,flightPageMaterial,true);
-  add(spineGeometry,new THREE.MeshStandardMaterial({color:cover.clone().multiplyScalar(.70),roughness:.79}));
+  // Pickup starts at the *exact* pile/drop pose with identical complete artwork.
+  const mat=archiveShelvedMeshes[catalog[id].genre].material.clone();mat.color.copy(archiveBookArtTint(id));
+  const b=archiveShelfBookScale(id);landingScale=new THREE.Vector3(b.x,b.y,b.z);
+  add(archiveShelvedGeo,mat);group.scale.copy(landingScale);
+  departureRotation=new THREE.Quaternion().setFromEuler(archiveLooseBookEuler(from.turn??sourceYaw));landingRotation=new THREE.Quaternion();
+  group.quaternion.copy(departureRotation);
   camera.getWorldDirection(destination);destination.multiplyScalar(1.05).add(camera.position);destination.y-=.25;
  }
  group.position.copy(origin);scene.add(group);
@@ -1140,7 +1244,7 @@ function flyBook(id,kind,from){
  if(kind==='shelf'){
   if(!placed.has(id)||archiveShelvedSlots.has(id)||archiveShelfFlightPending.has(id))return false;
   archiveCancelPickupFlight(id);
-  archiveShelfFlightPending.add(id);archiveShelfFlightQueue.push({id,from:{x:from.x,y:from.y,z:from.z,hand:!!from.hand},yaw:camera.rotation.y});
+  archiveShelfFlightPending.add(id);archiveShelfFlightQueue.push({id,from:{x:from.x,y:from.y,z:from.z,turn:from.turn,hand:!!from.hand},yaw:camera.rotation.y});
   archiveDrainShelfFlights();return true;
  }
  if(bookFlights.length>=ARCHIVE_MAX_BOOK_FLIGHTS||placed.has(id)||archiveShelfFlightPending.has(id))return false;
@@ -1173,7 +1277,9 @@ function animateBookFlights(dt){
    f.group.position.lerpVectors(f.origin,f.destination,ease);
    f.group.position.y+=Math.sin(t*Math.PI)*(.65+.20*Math.sin(t*Math.PI));
    f.group.position.x+=Math.sin(t*Math.PI)*Math.sin(t*Math.PI*2)*.16;
-   f.group.rotation.set(.18*Math.sin(t*Math.PI),camera.rotation.y+Math.sin(t*Math.PI)*.82,.13*Math.sin(t*Math.PI*2));
+   f.landingRotation.setFromEuler(archiveLooseBookEuler(camera.rotation.y+Math.sin(t*Math.PI)*.28));
+   f.group.quaternion.slerpQuaternions(f.departureRotation,f.landingRotation,ease);
+   f.group.scale.copy(f.landingScale).multiplyScalar(1-.55*ease);
   }
   if(f.age>=f.trailNext&&t<1){f.trailNext=f.age+.052;arcaneMoteBurst(f.kind==='pickup'?'pickup':'shelve',f.group.position,2,.12,.12,.52,.07);}
   if(t>=1){
@@ -1716,9 +1822,9 @@ function animateFairy(now){
 }
 function awardRow(){audioCue('complete');xp+=25;points+=1;toast('✨ Series complete! +25 XP · +1 skill point')}
 function placeBook(id,shelfId){if(shelfId>=SERIES||catalog[id].series!==shelfId){triggerFairy();return false}/* Any volume may be shelved in its matching series, regardless of order. */if(placed.has(id)){toast('That volume is already shelved.');return false}const sh=shelves[shelfId];placed.add(id);npcRecordShelved(id,shelfId);inventory.splice(inventory.indexOf(id),1);flyBook(id,'shelf',archivePlayerShelfOrigin(sh));const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;const gainedXP=shelfCount*2+perkRank('fortune')*2;audioCue('shelf',shelfCount);xp+=gainedXP;if(shelfCount===VOLUMES){awardRow();toast(`Shelved ${name(id)} · 32/32 · +${gainedXP+25} XP · +1 SP · Series complete!`)}else toast(`Shelved ${name(id)} · ${shelfCount}/${VOLUMES} · +${gainedXP} XP`);save();return true}
-function interact(){if(archiveContextLost||$('panel').style.display==='block')return;let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='npc'){npcStartConversation(t.id);return;}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:t.obj.y??.091,z:t.obj.z});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done)refreshLoose()}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${keys.size}/6`)}else if(t.type==='chest'){if(keys.size<3+t.id*3){toast(`Need ${3+t.id*3} hidden keys to open this chest`);return}chests.add(t.id);t.obj.mesh.visible=false;save();toast(t.id===0?'Sprint unlocked! Movement speed increased.':'Mega-jump chest opened! Jump is now available.') }updateHUD()}
+function interact(){if(archiveContextLost||$('panel').style.display==='block')return;let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='npc'){npcStartConversation(t.id);return;}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:t.obj.y,z:t.obj.z,turn:archiveLooseBookTurn(t.id,t.obj)});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done)refreshLoose()}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${keys.size}/6`)}else if(t.type==='chest'){if(keys.size<3+t.id*3){toast(`Need ${3+t.id*3} hidden keys to open this chest`);return}chests.add(t.id);t.obj.mesh.visible=false;save();toast(t.id===0?'Sprint unlocked! Movement speed increased.':'Mega-jump chest opened! Jump is now available.') }updateHUD()}
 $('act').onclick=interact;function panel(title,html){neutralizeArchiveInput();npcConversation=null;$('panel').classList?.remove('npc-panel');$('panelTitle').textContent=title;$('content').innerHTML=html;$('panel').style.display='block'}function close(){neutralizeArchiveInput();npcConversation=null;$('panel').classList?.remove('npc-panel');$('panel').style.display='none'}$('close').onclick=close;
-function dropBook(id){if(!inventory.includes(id))return;let forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw);let x=Math.max(-25.5,Math.min(25.5,camera.position.x+forwardX*1.4)),z=Math.max(-27.5,Math.min(27.5,camera.position.z+forwardZ*1.4));const safe=findSafeDrop(x,z,id);if(!safe){toast('No clear space to drop that book here');return}dropped[id]=safe;inventory.splice(inventory.indexOf(id),1);active=0;save();refreshLoose();toast('Dropped '+name(id));openSatchel()}
+function dropBook(id){if(!inventory.includes(id))return;let forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw);let x=Math.max(-25.5,Math.min(25.5,camera.position.x+forwardX*1.4)),z=Math.max(-27.5,Math.min(27.5,camera.position.z+forwardZ*1.4));const safe=findSafeDrop(x,z,id);if(!safe){toast('No clear space to drop that book here');return}archiveCancelPickupFlight(id);dropped[id]=safe;inventory.splice(inventory.indexOf(id),1);active=0;save();refreshLoose();toast('Dropped '+name(id));openSatchel()}
 let satchelView='series';
 function satchelList(){
  const sorted=[...inventory];
@@ -1756,7 +1862,7 @@ function bookwormTrip(){
   const shelfId=catalog[id].series,sh=shelves[shelfId],src=dropped[id]||allLoosePositions[id];
   if(!src)continue;
   placed.add(id);npcRecordShelved(id,shelfId);delete dropped[id];
-  flyBook(id,'shelf',{x:src.x,y:src.y??.091,z:src.z});
+  flyBook(id,'shelf',{x:src.x,y:src.y??(.029+archiveLooseHalfThickness(id)),z:src.z,turn:archiveLooseBookTurn(id,src)});
   const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;
   const gained=shelfCount*2+perkRank('fortune')*2;xp+=gained;totalXP+=gained;
   if(shelfCount===VOLUMES){awardRow();totalXP+=25}
@@ -1787,7 +1893,7 @@ function abilityTick(now,dt){
  lanternLight.position.copy(camera.position);lanternLight.intensity=0;
  if(perkRank('autoShelve')&&now>=autoShelveNext){autoShelveNext=now+Math.max(.5,2.5-perkRank('autoShelve')*.6);const radius=1.7+perkRank('autoShelve')*.65;const id=inventory.find(id=>{const sh=shelves[catalog[id].series];return sh.floor===floorNow()&&Math.hypot(sh.x-camera.position.x,sh.z-camera.position.z)<=radius});if(id!==undefined){placeBook(id,catalog[id].series);updateHUD()}}
  if(inventory.length===0&&magnetRank()>0)magnetCycleActive=true; if(inventory.length>=satchelLimit())magnetCycleActive=false;
- if(magnetRank()>0&&magnetCycleActive&&inventory.length<satchelLimit()&&now>=magnetTick){magnetTick=now+.25;let nearest=-1,best=magnetRadius()**2;for(let id=0;id<TOTAL;id++){if(placed.has(id)||inventory.includes(id))continue;const p=dropped[id]||allLoosePositions[id];if(floorNow()!==0)continue;const d=(p.x-camera.position.x)**2+(p.z-camera.position.z)**2;if(d<best){best=d;nearest=id}}if(nearest>=0){const src=dropped[nearest]||allLoosePositions[nearest];audioCue('pickup');flyBook(nearest,'pickup',{x:src.x,y:src.y??.091,z:src.z});inventory.push(nearest);delete dropped[nearest];save();refreshLoose();if(inventory.length>=satchelLimit()){magnetCycleActive=false;toast('🧲 Satchel full — magnet paused until empty')}else toast('🧲 Collected '+name(nearest));updateHUD()}}
+ if(magnetRank()>0&&magnetCycleActive&&inventory.length<satchelLimit()&&now>=magnetTick){magnetTick=now+.25;let nearest=-1,best=magnetRadius()**2;for(let id=0;id<TOTAL;id++){if(placed.has(id)||inventory.includes(id))continue;const p=dropped[id]||allLoosePositions[id];if(floorNow()!==0)continue;const d=(p.x-camera.position.x)**2+(p.z-camera.position.z)**2;if(d<best){best=d;nearest=id}}if(nearest>=0){const src=dropped[nearest]||allLoosePositions[nearest];audioCue('pickup');flyBook(nearest,'pickup',{x:src.x,y:src.y,z:src.z,turn:archiveLooseBookTurn(nearest,src)});inventory.push(nearest);delete dropped[nearest];save();refreshLoose();if(inventory.length>=satchelLimit()){magnetCycleActive=false;toast('🧲 Satchel full — magnet paused until empty')}else toast('🧲 Collected '+name(nearest));updateHUD()}}
  if(skill.spectral&&now<spectralUntil&&now>=spectralNext){spectralNext=now+1.5;let chosen=-1;for(const id of inventory){const sh=shelves[catalog[id].series];if(sh.floor!==floorNow())continue;if(Math.hypot(sh.x-camera.position.x,sh.z-camera.position.z)<5){chosen=id;break}}if(chosen>=0){placeBook(chosen,catalog[chosen].series);refreshLoose();updateHUD()}}
  if(now>=oracleUntil)oracleSeries=null;
 }
