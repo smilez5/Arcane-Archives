@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.23</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.24</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -11,7 +11,7 @@
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
 
 #npcQuestHUD{margin-top:4px;color:#f2d895;font-size:11px;line-height:1.25;max-width:46vw}#npcBark{position:fixed;left:50%;top:29%;transform:translateX(-50%);max-width:min(62vw,420px);padding:8px 12px;background:#17152bea;border:1px solid #9a7a54;border-radius:11px;text-align:center;color:#fff1d0;pointer-events:none;z-index:5}#npcBark[hidden],#npcQuestHUD[hidden]{display:none}#panel.npc-panel{inset:auto 10% calc(10px + env(safe-area-inset-bottom)) 10%;max-height:72dvh;padding:12px 14px;box-shadow:0 0 0 100vmax #0004;border-color:#c0a16c;background:#17162df5}#panel.npc-panel h2{font-size:17px;margin:0 76px 7px 0;color:#ffe6b7}#panel .npc-role{font-size:12px;color:#d6b98e;margin-bottom:7px}#panel .npc-line{font-size:15px;line-height:1.4;margin:8px 0 10px}#panel .npc-quest{background:#282442;border:1px solid #685b75;padding:9px 10px;border-radius:9px;margin:6px 0}#panel .npc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}#panel .npc-actions button{margin:0;display:inline-block;width:auto;flex:1;text-align:center;padding:9px 10px}#panel .npc-meter{background:#19162b;height:5px;border-radius:6px;margin:7px 0;overflow:hidden}#panel .npc-meter span{display:block;height:100%;background:#d9b773}#panel .npc-status{color:#ecd29b;font-size:11px}#panel .npc-row{padding:9px 0;border-bottom:1px solid #574965}#panel .npc-row:last-child{border-bottom:0}#panel .npc-row p{margin:4px 0}#panel .npc-row button{width:auto;display:inline-block;margin:5px 0} @media(orientation:portrait){#panel.npc-panel{inset:auto 4% calc(56px + env(safe-area-inset-bottom)) 4%;max-height:68dvh}#npcQuestHUD{max-width:56vw}#npcBark{top:34%;max-width:76vw}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.23 · Celestial Twins Fix</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.24 · Seraphine Refined</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -3070,7 +3070,7 @@ const LIBRARIAN_PRIOR_ASSET={"role":"Librarian","height":2.24,"local":"assets/li
 // The total height includes the pointed hat. Unhatted crown target ~2.0 units.
 const LIBRARIAN_SCALE=LIBRARIAN_ASSET.height/2.72;
 const LIBRARIAN_SPEED=1.10*LIBRARIAN_SCALE;
-const LIBRARIAN_STRIDE=.92;
+const LIBRARIAN_STRIDE=.84; // shorter, more measured stride; same patrol speed
 const LIBRARIAN_HOME={x:0,z:-17.72,yaw:0};
 let librarianAssetState='loading';
 const libAngle=(n)=>Math.atan2(Math.sin(n),Math.cos(n));
@@ -3104,7 +3104,7 @@ function librarianSegmentClear(ax,az,bx,bz){
  return true;
 }
 function librarianMakeState(x=LIBRARIAN_HOME.x,z=LIBRARIAN_HOME.z,yaw=LIBRARIAN_HOME.yaw){
- return {x,z,yaw,mode:'desk',timer:0,duration:10,trip:0,route:[],routeIndex:0,face:0,walkWeight:0,walkPhase:0,yielding:false,near:false,greetClock:10,travel:0,pace:0};
+ return {x,z,yaw,mode:'desk',timer:0,duration:10,trip:0,route:[],routeIndex:0,face:0,walkWeight:0,walkPhase:0,yielding:false,near:false,greetClock:10,travel:0,pace:0,talking:false,talkClock:0};
 }
 function librarianTurn(s,face,dt){
  const diff=libAngle(face-s.yaw);s.yaw=libAngle(s.yaw+diff*(1-Math.exp(-6.5*dt)));return diff;
@@ -3162,6 +3162,20 @@ function librarianAdvance(s,elapsed,player=null,observers=[]){
  if(step>0&&librarianPointClear(nx,nz)){s.x=nx;s.z=nz;s.travel=step;s.walkPhase+=step*2*Math.PI/LIBRARIAN_STRIDE;}
  s.walkWeight=dt>0?libClamp(s.travel/(dt*speed),0,1):0;
  return s;
+}
+// Dialogue is a temporary engagement, not a replacement for her patrol mode.
+// Keep the route, station timer and distance phase untouched until goodbye.
+function librarianEngagement(s,dt,player,talking){
+ if(!talking){if(s.talking){s.talking=false;s.talkClock=0;s.greetClock=10;}return false;}
+ if(!s.talking){s.talking=true;s.talkClock=0;}
+ s.talkClock+=dt;s.travel=0;s.walkWeight=0;s.pace=0;s.near=true;s.yielding=false;
+ const dx=player.x-s.x,dz=player.z-s.z;
+ if(Math.hypot(dx,dz)>.12){
+  const diff=libAngle(Math.atan2(dx,dz)-s.yaw);
+  const delta=libClamp(diff*(1-Math.exp(-4.8*dt)),-2.45*dt,2.45*dt);
+  s.yaw=libAngle(s.yaw+delta);
+ }
+ return true;
 }
 let librarianRoutine=null;
 function librarianBook(a){
@@ -3226,19 +3240,84 @@ function librarianTailoredStep(phase,sign,stride=LIBRARIAN_STRIDE){
  // Hermite ends match the planted foot's velocity at toe-off and heel strike.
  const tangent=-(1-stance)*stride;
  const z=(-stance*.5+stance*h)*stride+tangent*(2*u*u*u-3*u*u+u);
- return {z,lift:.080*Math.pow(Math.sin(Math.PI*u),1.35),pitch:.16*(1-h)-.13*h,support:false,p};
+ return {z,lift:.070*Math.pow(Math.sin(Math.PI*u),1.55),pitch:.16*(1-h)-.13*h,support:false,p};
 }
 function librarianTailoredBalance(phase,w){
  const side=Math.cos(phase-.30),lead=Math.sin(phase);
- return {hip:[.015*w,.055*lead*w,.069*side*w],
-  spine:[-.016*w,-.043*lead*w,-.050*side*w],
-  head:[.006*w,-.010*lead*w,-.015*side*w],
-  lateral:.024*side*w};
+ return {hip:[.012*w,.040*lead*w,.043*side*w],
+  spine:[-.012*w,-.031*lead*w,-.031*side*w],
+  head:[.003*w,-.007*lead*w,-.009*side*w],
+  lateral:.018*side*w,lift:(-.025+.014*Math.cos(2*phase-.35))*w};
 }
 function librarianCacheTailoredRig(a){
  a.gaitNeutralX=a.turn.position.x;
+ a.gaitHipRest=a.hips?.position.clone();
  const inv=a.root.getWorldQuaternion(new THREE.Quaternion()).invert();
  a.gaitFeet=a.limbs.map(l=>inv.clone().multiply(l.side.foot.getWorldQuaternion(new THREE.Quaternion())));
+ a.gaitHands=a.limbs.map(l=>({
+  rest:l.side.hand.quaternion.clone(),
+  axis:l.side.hand.scale.clone()
+ }));
+ // headfront is a marker on the approved real rig, not a fabricated eye joint.
+ const front=a.bones.get('headfront');
+ a.gazeAxis=front&&a.head?a.head.worldToLocal(front.getWorldPosition(falV())).normalize():falV(0,0,1);
+ // Calibrate up to four actual sole samples for each boot once, in the approved
+ // model's rest pose. A small sole solve replaces the generic accumulated
+ // ground offset so the planted foot remains on the floor during heel/toe roll.
+ const ankles=a.limbs.map(l=>a.at(l.side.foot)),samples=[[],[]];
+ const v=falV();
+ a.model.traverse(m=>{
+  if(!m.isSkinnedMesh||!m.geometry?.attributes.position)return;
+  for(let i=0;i<m.geometry.attributes.position.count;i++){
+   m.getVertexPosition(i,v);
+   const local=a.root.worldToLocal(m.localToWorld(v.clone()));
+   if(local.y>a.height*.035)continue;
+   const d=ankles.map(p=>Math.hypot(p.x-local.x,p.z-local.z));
+   samples[d[0]<d[1]?0:1].push(local);
+  }
+ });
+ a.gaitSoles=samples.map((list,i)=>{
+  if(!list.length)return [];
+  const min=Math.min(...list.map(p=>p.z)),max=Math.max(...list.map(p=>p.z)),foot=a.limbs[i].side.foot;
+  const picks=[];
+  for(let bin=0;bin<4;bin++){
+   const group=list.filter(p=>Math.min(3,Math.floor(4*(p.z-min)/Math.max(.0001,max-min)))===bin).sort((p,q)=>p.y-q.y);
+   if(group.length)picks.push(foot.worldToLocal(a.root.localToWorld(group[0].clone())));
+  }
+  return picks;
+ });
+
+}
+// Scale only the wrist/hand subtree of the approved rig. The skinned mesh's
+// forearm weights blend the change at the cuff; torso, head, outfit and height
+// are unchanged and the two-bone arm lengths still end at the original wrist.
+function librarianRefineHands(a){
+ for(let i=0;i<a.limbs.length;i++){
+  const l=a.limbs[i],base=a.gaitHands[i].axis;
+  l.side.hand.scale.copy(base).multiplyScalar(i===0?.84:.86);
+ }
+ a.root.updateMatrixWorld(true);
+ a.handFinish='proportion-refined';
+}
+function librarianLookAt(a,s,player,dt,snap){
+ const head=a.head;if(!head?.parent||!a.rest.has(head))return;
+ const rootQ=a.root.getWorldQuaternion(new THREE.Quaternion()),parentQ=head.parent.getWorldQuaternion(new THREE.Quaternion());
+ const delta=a.root.worldToLocal(falV(player.x,player.y,player.z)).sub(a.at(head));
+ const yaw=libClamp(Math.atan2(delta.x,delta.z),-.65,.65);
+ const pitch=libClamp(Math.atan2(delta.y,Math.hypot(delta.x,delta.z)),-.30,.30);
+ const want=falV(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).applyQuaternion(rootQ);
+ const rest=a.rest.get(head),neutral=a.gazeAxis.clone().applyQuaternion(rest).applyQuaternion(parentQ).normalize();
+ const correction=new THREE.Quaternion().setFromUnitVectors(neutral,want.normalize());
+ const pose=parentQ.clone().invert().multiply(correction).multiply(parentQ).multiply(rest);
+ head.quaternion.slerp(pose,snap?1:1-Math.exp(-11*dt)).normalize();head.updateWorldMatrix(false,true);
+}
+// A smooth emphasis and nod envelope. No gestures retrigger when the quest
+// card redraws; conversational time only starts at a fresh interaction.
+function librarianGesture(clock){
+ const cycle=Math.max(0,clock-.55)%6.8;
+ const pulse=(start,rise,fall)=>libSmooth((cycle-start)/rise)*(1-libSmooth((cycle-start-rise)/fall));
+ return {emphasis:pulse(.18,.60,.95)+.50*pulse(3.5,.72,.95),
+  nod:.065*pulse(.48,.28,.48)+.045*pulse(3.8,.30,.60)};
 }
 function librarianFootPitch(a,i,pitch){
  const foot=a.limbs[i].side.foot;if(!foot?.parent||!a.gaitFeet?.[i])return;
@@ -3248,31 +3327,55 @@ function librarianFootPitch(a,i,pitch){
  foot.quaternion.copy(inverse.multiply(root).multiply(roll).multiply(a.gaitFeet[i])).normalize();
  foot.updateWorldMatrix(false,true);
 }
-function librarianPoseTailoredWalk(a,s,dt,snap=false){
+function librarianPoseTailoredWalk(a,s,dt,snap=false,pose={}){
  if(!a.gaitFeet)librarianCacheTailoredRig(a);
- const target=libClamp(s.walkWeight,0,1),w=snap?target:target+((a.gaitWeight||0)-target)*Math.exp(-13*libClamp(dt,0,.075));
- a.gaitWeight=w;
+ const target=s.mode==='walk'&&!s.talking&&!s.yielding?libClamp(s.walkWeight,0,1):0;
+ const w=snap?target:target+((a.gaitWeight||0)-target)*Math.exp(-(target>0?10:12)*libClamp(dt,0,.075));
+ if(a.ground){a.ground.offset=0;a.turn.position.y=a.ground.baseY;for(const f of a.ground.feet)f.lock=null;}
+ a.gaitWeight=w<.002?0:w;
  const phase=s.walkPhase,g=librarianTailoredBalance(phase,w);
- // A small weight shift over the planted leg, relaxed pelvis and
- // counter-rotating shoulders. The waypoint position is never moved.
  a.turn.position.x=a.gaitNeutralX+g.lateral;
- for(const j of [a.hips,a.spine,a.head])if(j&&a.rest.has(j))j.quaternion.copy(a.rest.get(j));
+ if(a.hips&&a.gaitHipRest){
+  a.hips.position.copy(a.gaitHipRest);
+  const parent=a.hips.parent;
+  // Small vertical pelvis movement in normalized actor units, not root travel.
+  const local=a.root.localToWorld(falV(0,g.lift,0));
+  const origin=a.root.localToWorld(falV());
+  a.hips.position.add(parent.worldToLocal(local).sub(parent.worldToLocal(origin)));
+ }
+ for(const j of [a.hips,a.spine])if(j&&a.rest.has(j))j.quaternion.copy(a.rest.get(j));
  a.root.updateMatrixWorld(true);
- librarianOffsetJoint(a,a.hips,g.hip);librarianOffsetJoint(a,a.spine,g.spine);librarianOffsetJoint(a,a.head,g.head);
+ librarianOffsetJoint(a,a.hips,g.hip);
+ librarianOffsetJoint(a,a.spine,[g.spine[0]+(pose.breath||0),g.spine[1],g.spine[2]]);
  for(let i=0;i<a.limbs.length;i++){
   const l=a.limbs[i],leg=l.leg,arm=l.arm,k=librarianTailoredStep(phase,l.sign);
   const foot=leg.restEnd.clone();
-  // A modest narrow track, never crossing over the other ankle.
-  const lane=l.sign*libClamp(Math.abs(leg.restEnd.x)*.78,.075,.132);
-  foot.x+=(lane-foot.x)*w;
-  foot.y+=k.lift*w+.009*w;foot.z+=k.z*w;
+  const lane=l.sign*libClamp(Math.abs(leg.restEnd.x)*.91,.085,.145);
+  foot.x+=(lane-foot.x)*w;foot.y+=k.lift*w+.012*w;foot.z+=k.z*w;
   falChain(a,leg,foot,[0,0,1],dt,true);
   librarianFootPitch(a,i,k.pitch*w);
-  const swing=Math.cos(phase+(l.sign<0?Math.PI:0)-.10);
+  const sole=a.gaitSoles?.[i];
+  if(sole?.length){
+   const ankle=l.side.foot,low=Math.min(...sole.map(v=>a.root.worldToLocal(ankle.localToWorld(v.clone())).y));
+   const correction=libClamp(k.lift*w-low,-.065,.065);
+   if(Math.abs(correction)>.001){foot.y+=correction;falChain(a,leg,foot,[0,0,1],dt,true);librarianFootPitch(a,i,k.pitch*w);}
+  }
+  // The opposite hand swings forward when a boot is back, not locked at
+  // the waist. Use a low, soft elbow bend and preserve the original wrist.
+  const swing=Math.cos(phase+(l.sign<0?Math.PI:0)-.16);
   const start=a.at(arm.a),length=arm.A+arm.B;
-  const hand=falV(start.x+l.sign*.073,start.y-length*(.94-.014*Math.abs(swing)*w),start.z+.047-.067*swing*w);
-  // Tucked elbows, lowered shoulders and opposing small arm swings.
-  falChain(a,arm,hand,[l.sign*.27,-.80,-.33],dt,snap);
+  const relaxed=falV(start.x+l.sign*.054,start.y-length*.977,start.z+.022);
+  const walking=falV(start.x+l.sign*.055,start.y-length*(.965-.017*Math.abs(swing)),start.z+.035-.112*swing);
+  const idle=pose.handTarget?pose.handTarget(l,relaxed.clone()):relaxed;
+  const hand=idle.lerp(walking,w);
+  falChain(a,arm,hand,[l.sign*.22,-.47,-.84],dt,snap);
+  // Keep the existing palm facing inward while walking. Small controlled
+  // wrist flex follows swing, and the conversational palm opens gently.
+  const wrist=l.side.hand,base=a.gaitHands[i].rest;
+  const flex=new THREE.Quaternion().setFromAxisAngle(falV(1,0,0),.065*swing*w);
+  const open=new THREE.Quaternion().setFromAxisAngle(falV(0,1,0),l.sign*(pose.gesture||0)*.21*(1-w));
+  const desired=base.clone().multiply(flex).multiply(open);
+  wrist.quaternion.slerp(desired,snap?1:1-Math.exp(-14*dt)).normalize();wrist.updateWorldMatrix(false,true);
  }
 }
 // The new tailored model requires no legacy robe texture. If the new model
@@ -3381,62 +3484,77 @@ function librarianPoseRobe(a,s,dt,t,moving){
 }
 
 function poseLivingLibrarian(a,s,dt,t,snap=false){
- falClearGroundEdits(a);librarianClearGait(a);
- if(a.gaitNeutralX!==undefined)a.turn.position.x=a.gaitNeutralX;
- const moving=s.mode==='walk'&&s.walkWeight>.065&&!s.yielding;
- const b=a.heldBook;
- const read=s.mode==='read',deskMode=s.mode==='desk',inspect=s.mode==='inspect';
- const readyBook=read||deskMode;
- const bodyScale=a.height/2.72;
+ falClearGroundEdits(a);librarianClearGait(a);falStopWalk(a);
+ const talking=!!s.talking,read=s.mode==='read',deskMode=s.mode==='desk',inspect=s.mode==='inspect';
+ const readyBook=read||deskMode,bodyScale=a.height/2.72,b=a.heldBook;
+ const gesture=talking?librarianGesture(s.talkClock):{emphasis:0,nod:0};
+ const target=talking?1:0;
+ a.talkBlend=snap?target:target+((a.talkBlend||0)-target)*Math.exp(-8*dt);
+ const talkWeight=a.talkBlend;
+ const player=camera.position;
  if(b){
   b.root.visible=readyBook;
-  // The desk remains at its original location; the book rests just inside
-  // the back edge. Away from the desk, she carries an open reading volume.
   b.root.scale.setScalar(deskMode?1:bodyScale);
-  b.root.position.set(0,deskMode?1.16:a.height*.53,deskMode?.52:.37*bodyScale);
-  b.root.rotation.x=deskMode?0:-.25;b.root.rotation.y=0;
-  const phase=s.timer%11;b.flip.visible=readyBook&&phase>6.6&&phase<7.9;
-  b.flip.rotation.z=b.flip.visible?Math.PI*libSmooth((phase-6.6)/1.3):0;
+  if(deskMode){
+   // Book remains aligned with the counter even while she turns to speak.
+   b.root.position.set(-Math.sin(s.yaw)*.52,1.16,Math.cos(s.yaw)*.52);
+   b.root.rotation.set(0,-s.yaw,0);
+  }else{
+   b.root.position.set(0,a.height*.53-.10*talkWeight,.37*bodyScale);
+   b.root.rotation.set(-.25+.12*talkWeight,0,0);
+  }
+  const page=s.timer%11;b.flip.visible=readyBook&&!talking&&page>6.6&&page<7.9;
+  b.flip.rotation.z=b.flip.visible?Math.PI*libSmooth((page-6.6)/1.3):0;
  }
- if(moving){falStopWalk(a);librarianPoseTailoredWalk(a,s,dt,snap);falGroundPose(a,dt,true,true);librarianPoseRobe(a,s,dt,t,true);return;}
- falStopWalk(a);a.root.updateMatrixWorld(true);
- const greet=s.near?libSmooth(s.greetClock/.42)*(1-libSmooth((s.greetClock-1.45)/.85)):0;
- const idleBreath=.018*Math.sin(t*1.85);
- for(const l of a.limbs){
-  const arm=l.arm,leg=l.leg,p=s.walkPhase+(l.sign===1?0:Math.PI),stride=Math.sin(p)*s.walkWeight;
-  let target=falV(arm.start.x+l.sign*.07*bodyScale,arm.start.y-(arm.A+arm.B)*.90,arm.start.z+(.07+.088*stride)*bodyScale);
+ const greet=s.near&&!talking?libSmooth(s.greetClock/.42)*(1-libSmooth((s.greetClock-1.45)/.85)):0;
+ const handTarget=(l,relaxed)=>{
+  const arm=l.arm;
+  let target=relaxed.clone();
   if(readyBook){
    target.set(l.sign*.165*(deskMode?1:bodyScale),deskMode?1.24:a.height*.54,((deskMode?.47:.38)+(l.sign===1?.025:0))*(deskMode?1:bodyScale));
    const turn=s.timer%11;
-   if(l.sign===1&&turn>6.6&&turn<7.9)target.y+=.13*bodyScale*Math.sin(Math.PI*libClamp((turn-6.6)/1.3,0,1));
-   if(deskMode&&greet>.01&&l.sign===1)target.lerp(falV(arm.start.x+.11*bodyScale,a.height*.64,.38*bodyScale),greet*.85);
+   if(!talking&&l.sign===1&&turn>6.6&&turn<7.9)target.y+=.13*bodyScale*Math.sin(Math.PI*libClamp((turn-6.6)/1.3,0,1));
+   if(deskMode&&greet>.01&&l.sign===1)target.lerp(falV(arm.start.x+.11*bodyScale,a.height*.64,.38*bodyScale),greet*.65);
   }else if(inspect&&l.sign===1){
    const lift=libSmooth(s.timer/.7)*(1-libSmooth((s.timer-3.6)/.7));
    target.lerp(falV(arm.start.x+.05*bodyScale,a.height*.55,.40*bodyScale),lift*.65);
   }else if(s.yielding&&greet>.01&&l.sign===1){
-   target.lerp(falV(arm.start.x+.06*bodyScale,a.height*.60,.32*bodyScale),greet*.7);
+   target.lerp(falV(arm.start.x+.06*bodyScale,a.height*.60,.32*bodyScale),greet*.60);
   }
-  falChain(a,arm,target,[l.sign*.50,-.75,-.26],dt,snap);
-  const ft=leg.restEnd.clone();ft.z+=.125*stride*bodyScale;ft.y+=.065*Math.max(0,Math.cos(p))*s.walkWeight*bodyScale;
-  falChain(a,leg,ft,[0,0,1],dt,snap);
-  if(a.gaitFeet)librarianFootPitch(a,a.limbs.indexOf(l),0);
- }
- const dx=camera.position.x-s.x,dz=camera.position.z-s.z;
- const gaze=s.near?libClamp(libAngle(Math.atan2(dx,dz)-s.yaw),-.50,.50):.045*Math.sin(t*.68);
- let pitch=deskMode?.14:read?.22:inspect?-.055+.07*Math.sin(t*.9):.012;
- if(s.near)pitch=.03*greet+.09*Math.sin(Math.PI*libClamp(s.greetClock/1.5,0,1))*greet;
- falJointPitch(a,a.head,pitch,gaze,dt,snap);
- falJointPitch(a,a.spine,idleBreath,0,dt,snap);
- a.gaitWeight=0;
- falGroundPose(a,dt,true,moving);librarianPoseRobe(a,s,dt,t,moving);
+  if(talkWeight>.002){
+   const contact=relaxed.clone();
+   // One restrained expressive hand; the other remains relaxed or supports
+   // the lowered reading book. No constant waving or repeated greetings.
+   if(read&&l.sign<0)contact.set(l.sign*.13,a.height*.54-.10,.34*bodyScale);
+   else if(l.sign===1){
+    contact.set(arm.start.x+.075,arm.start.y-(arm.A+arm.B)*.77,.12);
+    contact.lerp(falV(arm.start.x+.095,a.height*.64,.30),gesture.emphasis*.68);
+   }
+   target.lerp(contact,talkWeight);
+  }
+  return target;
+ };
+ librarianPoseTailoredWalk(a,s,dt,snap,{handTarget,gesture:gesture.emphasis*talkWeight,breath:.010*Math.sin(t*1.65)});
+ const dx=player.x-s.x,dz=player.z-s.z;
+ const gaze=s.near?libClamp(libAngle(Math.atan2(dx,dz)-s.yaw),-.50,.50):.035*Math.sin(t*.68);
+ let pitch=deskMode?.14:read?.22:inspect?-.055+.06*Math.sin(t*.9):.005;
+ if(s.near)pitch=.03*greet+.08*Math.sin(Math.PI*libClamp(s.greetClock/1.5,0,1))*greet;
+ if(talking){librarianLookAt(a,s,player,dt,snap);
+  if(gesture.nod>.001&&a.head?.parent){const joint=a.head;const x=falV(1,0,0).applyQuaternion(a.root.getWorldQuaternion(new THREE.Quaternion())).applyQuaternion(joint.parent.getWorldQuaternion(new THREE.Quaternion()).invert());
+   // Add a small nod without accumulating it across render frames.
+   if(!a.gaitBase)a.gaitBase=[];a.gaitBase.push([joint,joint.quaternion.clone()]);joint.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(x,gesture.nod));joint.updateWorldMatrix(false,true);}
+ }else falJointPitch(a,a.head,pitch*(1-a.gaitWeight),gaze*(1-a.gaitWeight),dt,snap);
+ // Sole contact was solved directly in the tailored pose; no accumulating offset.
+ if(!a.gaitSoles?.every(v=>v.length))falGroundPose(a,dt,true,false);
+ librarianPoseRobe(a,s,dt,t,a.gaitWeight>.10&&!talking);
 }
 function tickFalLibrarian(dt,t){
  if(!witchEnhancedRig||!librarianRoutine){poseLibrarian(dt,t);return;}
  const s=librarianRoutine;
  try{
   const people=visitors.map(v=>({x:v.npc.position.x,z:v.npc.position.z,visible:v.npc.visible}));
-  if(npcIsTalking('archivist')){s.walkWeight=0;s.pace=0;s.near=true;s.yielding=false;s.greetClock+=dt;librarianTurn(s,s.mode==='desk'?0:Math.atan2(camera.position.x-s.x,camera.position.z-s.z),dt);}
-  else librarianAdvance(s,dt,{x:camera.position.x,y:camera.position.y,z:camera.position.z},people);
+  if(!librarianEngagement(s,dt,camera.position,npcIsTalking('archivist')))
+   librarianAdvance(s,dt,{x:camera.position.x,y:camera.position.y,z:camera.position.z},people);
   witch.position.set(s.x,0,s.z);witch.rotation.y=s.yaw;
   // Root navigation is updated every frame; distant skeletal updates are
   // throttled to reduce CPU work on the user's mobile device.
@@ -3466,7 +3584,8 @@ async function librarianChooseAsset(loader,attempt){
 async function librarianPrepareAsset(loader,def){
  const gltf=await falAsset(loader,def.local,def.rig);
  const candidate=falNormalize(gltf.scene,def.height,0,true);
- librarianCacheTailoredRig(candidate); // cache original boot orientations before any pose
+ librarianCacheTailoredRig(candidate); // cache original boot and wrist orientations before any pose
+ if(def===LIBRARIAN_VERDANT_ASSET)librarianRefineHands(candidate);
  const prior=witch.children.map(child=>[child,child.visible]);
  const state=librarianMakeState(witch.position.x,witch.position.z,witch.rotation.y);
  try{
@@ -3491,7 +3610,7 @@ async function loadLivingLibrarian(){
   librarianAssetState=def===LIBRARIAN_VERDANT_ASSET?'verdant-rigged':'verdant-legacy-fallback';
  }catch(e){librarianAssetState='original-fallback';console.warn('Both enhanced librarian assets unavailable; retaining original librarian at desk',e);}
 }
-window.arcaneLibrarianStatus=()=>({asset:librarianAssetState,mode:librarianRoutine?.mode||'original-desk',trip:librarianRoutine?.trip||0,robe:witchEnhancedRig?.robeFinish||'verdant-fallback',gait:witchEnhancedRig?'tailored-ik':'desk-fallback'});
+window.arcaneLibrarianStatus=()=>({asset:librarianAssetState,mode:librarianRoutine?.mode||'original-desk',trip:librarianRoutine?.trip||0,robe:witchEnhancedRig?.robeFinish||'verdant-fallback',gait:witchEnhancedRig?'refined-distance-ik':'desk-fallback',hands:witchEnhancedRig?.handFinish||'original',talking:!!librarianRoutine?.talking});
 loadLivingLibrarian();
 // END LIVING LIBRARIAN
 
