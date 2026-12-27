@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.25</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.26</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -11,7 +11,7 @@
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
 
 #npcQuestHUD{margin-top:4px;color:#f2d895;font-size:11px;line-height:1.25;max-width:46vw}#npcBark{position:fixed;left:50%;top:29%;transform:translateX(-50%);max-width:min(62vw,420px);padding:8px 12px;background:#17152bea;border:1px solid #9a7a54;border-radius:11px;text-align:center;color:#fff1d0;pointer-events:none;z-index:5}#npcBark[hidden],#npcQuestHUD[hidden]{display:none}#panel.npc-panel{inset:auto 10% calc(10px + env(safe-area-inset-bottom)) 10%;max-height:72dvh;padding:12px 14px;box-shadow:0 0 0 100vmax #0004;border-color:#c0a16c;background:#17162df5}#panel.npc-panel h2{font-size:17px;margin:0 76px 7px 0;color:#ffe6b7}#panel .npc-role{font-size:12px;color:#d6b98e;margin-bottom:7px}#panel .npc-line{font-size:15px;line-height:1.4;margin:8px 0 10px}#panel .npc-quest{background:#282442;border:1px solid #685b75;padding:9px 10px;border-radius:9px;margin:6px 0}#panel .npc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}#panel .npc-actions button{margin:0;display:inline-block;width:auto;flex:1;text-align:center;padding:9px 10px}#panel .npc-meter{background:#19162b;height:5px;border-radius:6px;margin:7px 0;overflow:hidden}#panel .npc-meter span{display:block;height:100%;background:#d9b773}#panel .npc-status{color:#ecd29b;font-size:11px}#panel .npc-row{padding:9px 0;border-bottom:1px solid #574965}#panel .npc-row:last-child{border-bottom:0}#panel .npc-row p{margin:4px 0}#panel .npc-row button{width:auto;display:inline-block;margin:5px 0} @media(orientation:portrait){#panel.npc-panel{inset:auto 4% calc(56px + env(safe-area-inset-bottom)) 4%;max-height:68dvh}#npcQuestHUD{max-width:56vw}#npcBark{top:34%;max-width:76vw}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.25 · Seraphine Motioncraft</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.26 · Architectural Cleanup</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -374,51 +374,6 @@ box(0,-.18,0,56,.3,60,stone);for(let x of [-28,28])box(x,6.4,0,.3,12.8,60,stone)
 
 // v0.9.62: Initialize gallery elevations before window geometry uses them.
 const GALLERY_TOP=5.89,GALLERY_CENTER=5.72,UPPER_BASE=7.35,ROOF_RISE=2.1;
-// v0.9.26 Sunlit Gothic Windows: lightweight emissive glass and daylight pools.
-// Decorative wall panels do not change collision geometry, stairs or interaction rays.
-const daylightGlass=new THREE.MeshBasicMaterial({color:0x7fe9ff,transparent:true,opacity:.86,depthWrite:false,side:THREE.DoubleSide});
-const daylightCore=new THREE.MeshBasicMaterial({color:0xfff1c5,transparent:true,opacity:.40,depthWrite:false,side:THREE.DoubleSide});
-const windowFrame=material(0x5b4139),windowLead=material(0xc7a56d);
-const sunlightMat=new THREE.MeshBasicMaterial({color:0xffdfa0,transparent:true,opacity:.115,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
-const sunbeamMat=new THREE.MeshBasicMaterial({color:0xffe2a6,transparent:true,opacity:.052,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
-const sunlightPatches=[],sunbeamMeshes=[];
-function addSunWindow(side,z,level){
-  const x=side*27.77,cy=level?9.35:2.38,glassHeight=2.48;
-  // Luminous glass set just inside the existing wall, with a lancet-style apex.
-  box(x,cy,z,.055,glassHeight,1.45,daylightGlass);
-  box(x-side*.065,cy,z,.012,glassHeight*.85,1.14,daylightCore);
-  for(const edge of [-.79,.79])box(x-side*.13,cy,z+edge,.18,glassHeight+.32,.14,windowFrame);
-  for(const edge of [-1.35,1.35])box(x-side*.13,cy+edge,z,.18,.13,1.75,windowFrame);
-  box(x-side*.16,cy,z,.19,.065,1.56,windowLead);
-  box(x-side*.16,cy+.56,z,.19,.055,1.56,windowLead);
-  box(x-side*.16,cy,z,.19,glassHeight+.12,.045,windowLead);
-  // Three small stained-glass jewels: a warm sun amid cool blue glass.
-  for(let k=-1;k<=1;k++){
-    const gem=new THREE.Mesh(new THREE.SphereGeometry(.12,7,6),
-      new THREE.MeshBasicMaterial({color:k===0?0xffe2a0:0x77cdd8,transparent:true,opacity:.85}));
-    gem.position.set(x-side*.18,cy+.88,z+k*.4);scene.add(gem);
-  }
-  // Elliptical shafts aimed diagonally toward the floor. No costly real-time shadows.
-  const start=new THREE.Vector3(x-side*.2,cy-.12,z);
-  const end=new THREE.Vector3(x-side*8.2,level?GALLERY_TOP+.03:.051,z+(side>0?-2.2:2.2));
-  const direction=new THREE.Vector3().subVectors(end,start),distance=direction.length();
-  const beam=new THREE.Mesh(new THREE.ConeGeometry(1.3,distance,8,1,true),sunbeamMat);
-  beam.position.copy(start).add(end).multiplyScalar(.5);
-  beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.clone().normalize());
-  // daylight stays diffuse
-  const patch=new THREE.Mesh(new THREE.CircleGeometry(2.5,24),sunlightMat);
-  patch.rotation.x=-Math.PI/2;
-  patch.scale.set(1,.48,1);
-  patch.position.set(end.x,level?GALLERY_TOP+.015:.057,end.z);
-  // no bright circular floor spotlight
-}
-for(const z of [-20,-8,4,16])for(const side of [-1,1])for(const level of [0,1])addSunWindow(side,z,level);
-// Rounded ornamental crowns distinguish the windows from plain glowing rectangles.
-const archTrim=material(0xe7be7b);
-const lancet=new THREE.TorusGeometry(.72,.06,6,20,Math.PI);
-for(const z of [-20,-8,4,16])for(const side of [-1,1])for(const level of [0,1]){
- const arch=new THREE.Mesh(lancet,archTrim);arch.position.set(side*27.5,(level?9.35:2.38)+1.23,z);arch.rotation.y=Math.PI/2;scene.add(arch);
-}
 // Ambient daylight softens the darker fantasy lighting without overexposing the archive.
 const jewelFill=new THREE.DirectionalLight(0xb3d8ff,.44);jewelFill.position.set(16,9,12);scene.add(jewelFill);
 const sunlight=new THREE.DirectionalLight(0xffefd6,1.52);
@@ -1307,8 +1262,6 @@ function animateBookFlights(dt){
 }
 // END ARCHIVE BOOK LANDING
 
-const labels=new Map();function sign(text){let c=document.createElement('canvas');c.width=512;c.height=128;let a=c.getContext('2d');a.fillStyle='#261c35';a.fillRect(0,0,512,128);a.strokeStyle='#d7b577';a.lineWidth=7;a.strokeRect(3,3,506,122);a.fillStyle='#ffe2a5';a.font='bold 38px system-ui';a.textAlign='center';a.fillText(text,256,79);return new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true})}
-for(let g=0;g<8;g++){let sprite=new THREE.Sprite(sign(genres[g]));sprite.position.set(-24+g*6.5,3.2,-27);sprite.scale.set(3.5,.85,1);scene.add(sprite)}
 // v0.9.26 GRAPHICS EDITION: all decorations are visual only; no changes to movement, raycasting, saves, or audio.
 // Shared geometries and instancing keep the extra GPU cost low on mobile Safari.
 const decorGold=new THREE.MeshStandardMaterial({color:0xb78d52,metalness:.56,roughness:.37});
@@ -1334,21 +1287,6 @@ for(const sh of shelves){
 }
 instancedDecor(new THREE.SphereGeometry(.055,6,4),decorGold,rivets);
 instancedDecor(new THREE.BoxGeometry(.027,2.18,.028),decorGold,insetRails);
-// Eight heraldic banners: canvas art stays legible and requires no downloaded assets.
-const genreSigils=['♥','✦','ϟ','☾','✧','⚗','❧','⌛'];
-const bannerColors=['#743a58','#31656a','#8a422c','#53346e','#344c7b','#82672f','#41603e','#72513e'];
-for(let g=0;g<8;g++){
- const canvas=document.createElement('canvas');canvas.width=192;canvas.height=320;
- const ctx=canvas.getContext('2d');ctx.fillStyle=bannerColors[g];ctx.fillRect(0,0,192,320);
- ctx.strokeStyle='#d9b76d';ctx.lineWidth=9;ctx.strokeRect(10,10,172,300);ctx.lineWidth=2;ctx.strokeRect(22,22,148,276);
- ctx.fillStyle='#f9e5b2';ctx.textAlign='center';ctx.font='bold 104px Georgia,serif';ctx.fillText(genreSigils[g],96,170);
- ctx.font='bold 16px Georgia,serif';ctx.fillText(genres[g].toUpperCase().slice(0,17),96,252);
- const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
- const mat=new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide});
- const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1.55,2.5),mat);
- mesh.position.set(-22.8+g*6.5,9.4,-29.77);scene.add(mesh);
- const tassel=box(mesh.position.x,8.12,-29.72,1.66,.08,.1,decorGold);
-}
 // Arcane floor inlays at the entry, deliberately flat and non-colliding.
 const inlayPositions=[];
 for(let i=0;i<24;i++){const a=i*Math.PI/12;inlayPositions.push([Math.cos(a)*2.3,.044,26+Math.sin(a)*2.3]);}
