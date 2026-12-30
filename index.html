@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.29</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.30</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -216,9 +216,63 @@
 @media(orientation:portrait),(max-width:620px) and (min-height:430px){#arcMatch .am-subbrand{display:none}#arcMatch .am-layout{grid-template-columns:1fr;gap:7px}#arcMatch .am-hero{display:grid;grid-template-columns:94px 1fr;grid-template-rows:auto auto auto auto auto;min-height:105px;gap:3px 8px;align-items:center}#arcMatch .am-portrait{grid-row:1/6;min-height:105px;border-radius:44px 44px 8px 8px}#arcMatch .am-person{height:93%;background-size:1600% 400%;inset:auto auto 1% 50%;width:auto}#arcMatch .am-hero-name{font-size:10px;bottom:4px}#arcMatch .am-stage-arch{border-width:3px}#arcMatch .am-gate{padding:0 10%}#arcMatch .am-bar{flex-basis:2px}#arcMatch .am-line{font-size:12px;min-height:0}#arcMatch .am-danger-head{font-size:10px}#arcMatch .am-side{grid-row:2;display:grid;grid-template-columns:65px 1fr;gap:4px;align-items:center}#arcMatch .am-moves{grid-row:1/3;align-self:stretch;padding:3px;gap:2px}#arcMatch .am-targets{grid-column:2;display:flex;flex-wrap:wrap;gap:2px 7px}#arcMatch .am-goal{font-size:10px;min-height:19px;gap:4px}#arcMatch .am-goal b{font-size:14px}#arcMatch .am-goal .am-book,#arcMatch .am-goal .am-relic{height:19px;width:14px;flex-basis:14px}#arcMatch .am-spell{grid-column:2;min-height:29px;padding:3px 6px}#arcMatch .am-spell-icon{height:21px;width:21px;font-size:17px}#arcMatch .am-spell-label{grid-template-columns:auto 1fr;align-items:center;gap:2px 6px}#arcMatch .am-spell-label small{text-align:right}#arcMatch .am-charge{grid-column:1/3}#arcMatch .am-controls{grid-column:1/3}#arcMatch .am-boardwrap{grid-row:3;--board-size:clamp(225px,min(calc(100vw - 27px - env(safe-area-inset-left) - env(safe-area-inset-right)),calc(100dvh - 279px - env(safe-area-inset-top) - env(safe-area-inset-bottom))),500px)}#arcMatch .am-score{display:none}}
 @media(prefers-reduced-motion:reduce){#arcMatch .am-person,#arcMatch .am-stage-aura,#arcMatch .am-threat i,#arcMatch .am-spell,#arcMatch .am-event{animation:none!important}#arcMatch .am-person{background-position-x:0%!important}}
 /* END CURSEBREAKER STAGE */
+/* BEGIN INFINITE CODEX CAMPAIGN */
+#arcMatch .am-head-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+#arcMatch .am-chapters-button{background:linear-gradient(130deg,#344c49,#223337);border-color:#c9ad6b}
+#arcMatch .am-chapters-button:disabled{opacity:.5}
+#arcMatch .am-portrait[data-new-wing="true"] .am-stage-aura{--aura:var(--wing-glow,#9692ec)}
+#arcMatch .am-portrait[data-new-wing="true"] .am-stage-arch{border-color:var(--wing-glow,#9692ec);opacity:.68}
+#arcMatch .am-goal .am-stone-icon,#arcMatch .am-goal .am-ink-icon{display:grid;place-items:center;width:20px;height:21px;flex:0 0 20px;border-radius:5px;font-size:13px;font-weight:bold}
+#arcMatch .am-stone-icon{border:1px solid #bac4d2;background:linear-gradient(135deg,#5d687c,#263142);color:#eff4ff;box-shadow:inset 0 0 4px #111827}
+#arcMatch .am-ink-icon{border:1px solid #6bc6d9;color:#91e8fb;background:radial-gradient(ellipse,#264978,#11283c 70%);box-shadow:0 0 5px #54abd0a0}
+#arcMatch .am-cell[data-stone="1"],#arcMatch .am-cell[data-stone="2"]{background:#1e2835;border-color:#8d9ebd;box-shadow:inset 0 0 7px #090d16}
+#arcMatch .am-stone-piece{width:96%;height:96%;position:relative;display:grid;place-items:center;border-radius:6px;background:linear-gradient(145deg,#8b97a8 0%,#536178 23%,#2a364a 58%,#526079 100%);border:1px solid #d1d8e2;color:#f1e8d2;box-shadow:inset 2px 2px 3px #d1d8e27d,inset -3px -3px 3px #111827b9,0 1px 4px #0008;overflow:hidden;pointer-events:none}
+#arcMatch .am-stone-piece:before{content:"";position:absolute;inset:8%;border:1px solid #c0c9dc77;border-radius:4px;transform:rotate(7deg);background:linear-gradient(135deg,transparent 45%,#1c273a 46% 49%,transparent 50%),linear-gradient(48deg,transparent 15%,#122037 17% 19%,transparent 21% 73%,#182131 75% 77%,transparent 79%)}
+#arcMatch .am-stone-piece i{font-style:normal;z-index:1;font-size:clamp(12px,2.1vw,24px);color:#e2ecf8;text-shadow:0 0 5px #9fb8e1,0 1px 2px #0a1220}
+#arcMatch .am-stone-piece small{position:absolute;bottom:2px;right:3px;font-weight:800;font-size:10px;color:#fff1c6;text-shadow:0 1px 2px #0a1220}
+#arcMatch .am-stone-piece[data-hp="2"]{border:2px solid #e9ce95;background:linear-gradient(145deg,#8491a7,#36455d 40%,#434e64 78%,#a59678)}
+#arcMatch .am-stone-hit .am-stone-piece{animation:amStoneHit .22s ease-in-out both}
+#arcMatch .am-cell[data-ink="1"],#arcMatch .am-cell[data-ink="2"]{background:radial-gradient(ellipse,#2a6683,#101e3a 66%);border-color:#75e4f1;box-shadow:inset 0 0 7px #65d4e7a8,0 0 3px #3ea7da}
+#arcMatch .am-cell[data-ink="1"]:after,#arcMatch .am-cell[data-ink="2"]:after{content:"●";position:absolute;left:0;bottom:0;padding:0 2px;background:#142a42;border:1px solid #79d8e8;border-radius:4px;font-size:9px;color:#a5f4f8;line-height:1.2;z-index:3;pointer-events:none;box-shadow:0 0 3px #6ad6f8}
+#arcMatch .am-cell[data-ink="2"]:after{content:"Ⅱ";font-weight:bold;color:#ceffff}
+#arcMatch .am-targets{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;max-height:min(48dvh,240px)}
+#arcMatch .am-result-icon{font-size:clamp(23px,4vw,38px);letter-spacing:.06em}
+#arcMatch .am-map[hidden]{display:none!important}
+#arcMatch .am-map{position:fixed;inset:0;z-index:24;display:grid;place-items:center;background:#0a101bf2;backdrop-filter:blur(10px);padding:calc(9px + env(safe-area-inset-top)) calc(13px + env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) calc(13px + env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain}
+#arcMatch .am-map-card{width:min(100%,870px);max-height:100%;overflow:auto;border:1px solid #c5aa71;border-radius:15px;background:radial-gradient(ellipse at 45% 0,#263a40,#16242c 52%,#131c28);padding:14px 18px;box-shadow:0 12px 34px #000a,0 0 22px #b89a5430}
+#arcMatch .am-map-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#arcMatch .am-map-head h2{font:700 25px Georgia,serif;letter-spacing:.02em;color:#f0d69e;margin:0 0 4px}
+#arcMatch .am-map-head p{margin:0;font:12px system-ui;color:#c9d6d0}
+#arcMatch .am-map-head button{flex:0 0 auto;padding:8px 12px}
+#arcMatch .am-map-progress{height:5px;border-radius:4px;background:#0d1720;margin:9px 0;overflow:hidden}
+#arcMatch .am-map-progress i{height:100%;width:0;display:block;background:linear-gradient(90deg,#69a990,#efd18a);transition:width .2s}
+#arcMatch .am-wing-nav{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:9px;margin:8px 0}
+#arcMatch .am-wing-nav button{height:39px;padding:0;font-size:24px;line-height:1;background:#233542;border:1px solid #a58e63;border-radius:8px;color:#efdebb}
+#arcMatch .am-wing-nav button:disabled{opacity:.3}
+#arcMatch .am-wing-nav div{text-align:center;min-width:0;display:grid;gap:2px}
+#arcMatch .am-wing-nav b{font:700 19px Georgia,serif;color:#f1dcaa}
+#arcMatch .am-wing-nav small{font:11px system-ui;color:#b9c9c8}
+#arcMatch .am-chapter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#arcMatch .am-chapter-tile{min-width:0;min-height:75px;display:grid;grid-template-rows:auto 1fr auto;align-items:center;gap:3px;text-align:left;background:linear-gradient(135deg,#304c46,#23333b);border:1px solid #b6a16b;border-radius:9px;padding:7px;color:#f4eaca!important;box-shadow:0 1px 3px #0a1018a0;cursor:pointer;touch-action:manipulation}
+#arcMatch .am-chapter-tile b{font:700 21px Georgia,serif;color:#f8d891;line-height:1}
+#arcMatch .am-chapter-tile span{font:11px/1.18 system-ui;overflow-wrap:anywhere}
+#arcMatch .am-chapter-tile small{font:10px system-ui;color:#d8cbae}
+#arcMatch .am-chapter-tile.am-chapter-done{background:linear-gradient(135deg,#354d48,#24363a);border-color:#7eae99}
+#arcMatch .am-chapter-done small{color:#f0d086;font-size:12px;letter-spacing:.06em}
+#arcMatch .am-chapter-tile.am-chapter-current{border:2px solid #fce09a;box-shadow:0 0 7px #e1bd6a65}
+#arcMatch .am-chapter-tile.am-chapter-milestone b:after{content:" ◆";font-size:10px;color:#e8bd70}
+#arcMatch .am-chapter-tile:disabled{opacity:.53;background:linear-gradient(130deg,#29323e,#1d2732);border-color:#5a6779;cursor:default}
+#arcMatch .am-map-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:11px;color:#d0d0c3}
+#arcMatch .am-map-footer .am-primary{width:auto;min-width:170px;padding:8px 13px;font-size:13px}
+@keyframes amStoneHit{0%{transform:rotate(0);filter:brightness(1)}40%{transform:rotate(-8deg) scale(1.1);filter:brightness(1.8)}75%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+@media(orientation:landscape) and (max-height:400px){#arcMatch .am-map-card{padding:8px 11px}#arcMatch .am-map-head h2{font-size:21px}#arcMatch .am-map-head p{font-size:11px}#arcMatch .am-map-progress{margin:5px 0}#arcMatch .am-wing-nav{margin:5px 0;grid-template-columns:32px 1fr 32px}#arcMatch .am-wing-nav button{height:29px;font-size:21px}#arcMatch .am-wing-nav b{font-size:16px}#arcMatch .am-chapter-grid{gap:5px}#arcMatch .am-chapter-tile{min-height:56px;gap:2px;padding:4px 6px}#arcMatch .am-chapter-tile b{font-size:18px}#arcMatch .am-chapter-tile span{font-size:10px}#arcMatch .am-chapter-tile small{font-size:9px}#arcMatch .am-map-footer{margin-top:7px}#arcMatch .am-map-footer .am-primary{padding:6px 9px;font-size:12px}#arcMatch .am-targets{max-height:43dvh}#arcMatch .am-goal .am-stone-icon,#arcMatch .am-goal .am-ink-icon{width:15px;height:18px;flex-basis:15px;font-size:11px}}
+@media(orientation:portrait),(max-width:620px) and (min-height:430px){#arcMatch .am-head-actions{gap:4px}#arcMatch .am-head-actions button{font-size:11px;padding:6px}#arcMatch .am-map-card{padding:12px}#arcMatch .am-chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#arcMatch .am-chapter-tile{min-height:61px}#arcMatch .am-map-footer{align-items:flex-start;flex-direction:column;gap:6px}#arcMatch .am-map-footer .am-primary{width:100%}#arcMatch .am-map-head h2{font-size:23px}#arcMatch .am-targets{max-height:17dvh}#arcMatch .am-goal .am-stone-icon,#arcMatch .am-goal .am-ink-icon{width:15px;height:18px;flex-basis:15px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){#arcMatch .am-stone-hit .am-stone-piece{animation:none!important}}
+/* END INFINITE CODEX CAMPAIGN */
 
 
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.29 · Cursebreaker</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.30 · The Infinite Codex</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -4325,7 +4379,72 @@ const ArchiveMatch=(()=>{
   {name:'The Astral Vault',threat:'Astral storm',line:'The vault is collapsing into shadow. Save the three manuscripts to anchor the passage.',moves:30,targets:[10,0,10,0,0],relics:[1,3,5],wards:[[0,1],[6,1],[8,2],[10,1],[12,2],[16,2],[18,2],[23,1],[25,1],[30,2],[32,2],[36,1],[40,1],[42,1],[48,1]]},
   {name:'The Last Binding',threat:'Void surge',line:'The final curse is closing in. Save every manuscript, dispel the wards, and release me.',moves:33,targets:[0,10,0,10,10],relics:[0,3,6],wards:[[2,2],[4,2],[8,1],[10,2],[12,1],[15,1],[17,2],[19,1],[22,2],[24,2],[26,2],[29,1],[31,2],[33,1],[36,1],[38,2],[40,1],[44,2],[46,2]]}
  ];
- const piece=(c,p='')=>({c,p}),relic=()=>({c:-1,p:'',key:true});
+ // The first six chapters remain unchanged. The next 94 use a fixed authored
+ // campaign: wing identity, objective profiles, formation families and deterministic
+ // opening seeds. The refill stream still varies on each attempt.
+ const wings=[
+  {name:'The First Binding',threat:'Binding curse',color:'#9c95ec',chapters:['The Sealed Vestibule','The Whispering Stacks','The Inkbound Passage','The Thorn Archive','The Astral Vault','The Last Binding','The Unopened Door','The Broken Index','The Stone Passage','The Keeper of Seals']},
+  {name:'The Obsidian Annex',threat:'Stonefall',color:'#b9a2eb',chapters:['The Black Stair','The Shattered Plinth','The Buried Folio','The Iron Catalog','The Split Corridor','The Silent Quarry','The Cracked Reliquary','The Gilded Rubble','The Narrow Bridge','The Obsidian Custodian']},
+  {name:'The Drowned Scriptorium',threat:'Rising ink',color:'#7bd5d9',chapters:['The Ink Reservoir','The Flooded Desk','The Sinking Manuscript','The Blue Cipher','The Overflow','The Dripping Gallery','The Sunken Cabinet','The Broken Inkwell','The Deep Archive','The Ink Sovereign']},
+  {name:'The Verdant Labyrinth',threat:'Briar hex',color:'#8fd59a',chapters:['The Rooted Gate','The Ivy Index','The Mossbound Door','The Tangled Map','The Thorn Crossing','The Hollow Tree','The Seed Vault','The Overgrown Shelf','The Emerald Passage','The Briar Keeper']},
+  {name:'The Ember Repository',threat:'Ember cloud',color:'#ef9d72',chapters:['The Cinder Steps','The Brass Ledger','The Smoldering Seal','The Ashen Desk','The Furnace Stacks','The Copper Maze','The Spark Reliquary','The Scorched Folio','The Crimson Door','The Cinder Guardian']},
+  {name:'The Mirror Athenaeum',threat:'Mirror fracture',color:'#b5d4fa',chapters:['The Silver Door','The Glass Index','The Shattered Reflection','The Twin Stacks','The Prism Corridor','The Looking Glass','The Reflected Cipher','The Broken Lens','The Crystal Crossing','The Mirror Warden']},
+  {name:'The Lunar Observatory',threat:'Moon shadow',color:'#c8b0fa',chapters:['The Crescent Stair','The Falling Star','The Lunar Ledger','The Orbit Chamber','The Eclipse Gate','The Astral Crossing','The Constellation Vault','The Starlit Map','The Penumbra Hall','The Eclipse Guardian']},
+  {name:'The Clockwork Archive',threat:'Clockwork hex',color:'#f0cb81',chapters:['The Ticking Door','The Brass Clock','The Hourglass Hall','The Locked Minute','The Gear Index','The Pendulum Bridge','The Lost Hour','The Mechanized Folio','The Chronal Vault','The Timekeeper']},
+  {name:'The Nocturne Sanctum',threat:'Nocturnal veil',color:'#c48bea',chapters:['The Twilight Gate','The Shadow Ledger','The Midnight Shelf','The Unlit Hall','The Duskwoven Index','The Phantom Stair','The Black Lantern','The Dream Vault','The Starless Crossing','The Night Sentinel']},
+  {name:'The Infinite Codex',threat:'Codex rupture',color:'#f4dfac',chapters:['The Forgotten Key','The First Cipher','The Last Shelf','The Broken Chronicle','The Endless Passage','The Unwritten Page','The Grand Reliquary','The Final Constellation','The Heart of the Archive','The Infinite Binding']}
+ ];
+ const rngFrom=seed=>()=>((seed=(Math.imul(seed>>>0,1664525)+1013904223)>>>0)/4294967296);
+ const formations=[
+  [8,10,12,15,17,19,22,24,26,29,31,33,36,38,40,43,45,47],
+  [1,5,8,12,15,19,22,26,29,33,36,40,43,47,3,17,31,45],
+  [3,9,11,15,19,21,27,29,33,37,39,45,16,18,30,32,24,42],
+  [2,4,9,11,16,18,23,25,30,32,37,39,44,46,14,20,28,34],
+  [7,13,14,20,21,27,28,34,35,41,42,48,10,17,24,31,38,45],
+  [8,9,11,12,15,16,18,19,29,30,32,33,36,37,39,40,3,45],
+  [7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,45],
+  [3,10,17,21,22,23,24,25,26,27,31,38,45,8,12,36,40]
+ ];
+ const profiles=[
+  {tag:'Manuscript run',keys:3,ward:7,stone:1,ink:0,colors:1},
+  {tag:'Wardbreaker',keys:1,ward:14,stone:1,ink:1,colors:1},
+  {tag:'Stone maze',keys:2,ward:8,stone:5,ink:0,colors:1},
+  {tag:'Ink tide',keys:2,ward:7,stone:1,ink:4,colors:1},
+  {tag:'Tome harvest',keys:2,ward:7,stone:1,ink:1,colors:2},
+  {tag:'Split passage',keys:3,ward:9,stone:3,ink:1,colors:1},
+  {tag:'Cursed junction',keys:2,ward:10,stone:3,ink:3,colors:1},
+  {tag:'Deep seals',keys:2,ward:13,stone:2,ink:2,colors:1},
+  {tag:'Rescue rush',keys:4,ward:8,stone:2,ink:1,colors:1},
+  {tag:'Guardian trial',keys:3,ward:13,stone:5,ink:3,colors:2}
+ ];
+ function rotateCell(i,t){let r=Math.floor(i/7),c=i%7;if(t&4)c=6-c;for(let n=0;n<(t&3);n++){const q=r;r=c;c=6-q}return r*7+c}
+ function shuffleList(a,rng){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ for(let i=0;i<levels.length;i++){levels[i].wing=0;levels[i].tag='First Binding';levels[i].stone=[];levels[i].ink=[];levels[i].pressure=8+i*.7;levels[i].startDanger=10+i*4;levels[i].milestone=i===5}
+ for(let i=6;i<100;i++){
+  const wing=Math.floor(i/10),step=i%10,realm=wings[wing],profile=profiles[step],rng=rngFrom((0x42c083+Math.imul(i+1,0x9e3779b1))>>>0);
+  const relics=shuffleList([0,1,2,3,4,5,6],rng).slice(0,Math.min(profile.keys,wing===0?2:4)).sort((a,b)=>a-b);
+  const formation=formations[(wing*3+step)%formations.length].map(x=>rotateCell(x,(wing+step*3)%8));
+  const ward=[],stone=[],ink=[],used=new Set(relics);
+  const early=i<10,stoneCount=early?Math.min(profile.stone||2,step===9?3:2):Math.min(6,Math.max(profile.stone,wing>=4&&step%3===0?3:0));
+  // Place blockers across different columns and at least one above each
+  // required exit route where possible; never fill the bottom exit row.
+  const stonePool=shuffleList([...new Set([...formation,...Array.from({length:35},(_,j)=>j+7)])].filter(x=>x>=7&&x<42&&!used.has(x)),rng);
+  for(let j=0;j<stoneCount;j++){const at=stonePool.find(x=>!used.has(x)&&stone.filter(p=>p[0]%7===x%7).length<2);if(at===undefined)break;stone.push([at,wing>=2&&(j+step)%3===0?2:1]);used.add(at)}
+  const inkCount=early?0:Math.min(profile.ink,wing===1?1:4);
+  const inkPool=shuffleList([...new Set([...formation,...Array.from({length:49},(_,j)=>j)])].filter(x=>!used.has(x)),rng);
+  for(let j=0;j<inkCount;j++){const at=inkPool.find(x=>!used.has(x));if(at===undefined)break;ink.push([at,wing>=5&&(j+step)%3===0?2:1]);used.add(at)}
+  const wardPool=[...new Set([...formation,...shuffleList(Array.from({length:49},(_,j)=>j),rng)])].filter(x=>!used.has(x));
+  const wardCount=Math.min(16,profile.ward+(wing>=5?1:0));
+  for(let j=0;j<wardCount;j++){const at=wardPool[j];ward.push([at,(wing>=2||step===9)&&(j+step+wing)%4===0?2:1]);used.add(at)}
+  const targets=[0,0,0,0,0],colors=shuffleList([0,1,2,3,4],rng).slice(0,profile.colors);
+  for(const c of colors)targets[c]=Math.min(17,8+wing+(step===9?2:0));
+  let line=early?'The annex lies beyond the gate. Break the stone seals by matching beside them.':profile.tag==='Manuscript run'?'Clear paths below the golden manuscripts and bring them home.':profile.tag==='Wardbreaker'?'Dissolve the ward layers, one match at a time.':profile.tag==='Stone maze'?'Match beside stone seals, or blast them directly, to reopen the blocked columns.':profile.tag==='Ink tide'?'Ink wells feed the curse each turn. Match directly over them to drain the ink.':profile.tag==='Tome harvest'?'Collect the marked books while keeping the rescue paths open.':profile.tag==='Guardian trial'?'This wing’s guardian seals are fierce. Break the stones, drain the ink wells, and free the manuscripts.':'Clear the passage, rescue the manuscripts, and stop the curse from spreading.';
+  // Difficulty increases by wing but is deliberately capped, rather than escalating
+  // starting danger and per-turn pressure linearly to impossible values.
+  levels.push({name:realm.chapters[step],wing,tag:profile.tag,threat:realm.threat,line,milestone:step===9,moves:Math.min(41,28+Math.floor(wing/2)+(step===9?6:step===8?4:0)+Math.ceil(stoneCount/2)+Math.ceil(inkCount/2)),targets,relics,wards:ward,stone,ink,startDanger:Math.min(34,13+wing*2+(step===9?4:0)),pressure:Math.min(11.6,8.4+wing*.28+(step===9?.5:0)),seed:(0x113950+Math.imul(i+1,0x1f123bb5))>>>0});
+ }
+
+ const piece=(c,p='')=>({c,p}),relic=()=>({c:-1,p:'',key:true}),stonePiece=hp=>({c:-1,p:'',stone:hp});
  const color=(b,i)=>b[i]?.c??-1,copy=b=>b.map(p=>p?{...p}:null);
  const bound=(v,min,max)=>Math.max(min,Math.min(max,v));
  function adjacent(a,b){return Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>=0&&a<COUNT&&b<COUNT&&Math.abs(a%N-b%N)+Math.abs(Math.floor(a/N)-Math.floor(b/N))===1}
@@ -4346,14 +4465,16 @@ const ArchiveMatch=(()=>{
  function moveFind(b){
   for(let i=0;i<COUNT;i++)if(b[i]?.p)return {a:i,b:null};
   for(let i=0;i<COUNT;i++)for(const j of [i%N<N-1?i+1:-1,i+N]){
-   if(!adjacent(i,j)||color(b,i)===color(b,j))continue;
+   if(!adjacent(i,j)||b[i]?.stone||b[j]?.stone||color(b,i)===color(b,j))continue;
    [b[i],b[j]]=[b[j],b[i]];const ok=groups(b).length>0;[b[i],b[j]]=[b[j],b[i]];if(ok)return {a:i,b:j};
   }return null;
  }
- function makeBoard(rng=Math.random,relicPositions=[]){
+ function makeBoard(rng=Math.random,relicPositions=[],stonePositions=[]){
+  const stones=new Map(stonePositions);
   for(let tries=0;tries<200;tries++){
    const b=[];
    for(let i=0;i<COUNT;i++){
+    if(stones.has(i)){b.push(stonePiece(stones.get(i)));continue}
     if(relicPositions.includes(i)){b.push(relic());continue}
     const blocked=new Set();
     if(i%N>=2&&color(b,i-1)===color(b,i-2))blocked.add(color(b,i-1));
@@ -4363,14 +4484,14 @@ const ArchiveMatch=(()=>{
    }
    if(moveFind(b))return b;
   }
-  let seed=787;return makeBoard(()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),relicPositions);
+  let seed=787;return makeBoard(()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),relicPositions,stonePositions);
  }
  function create(level,rng=Math.random){
-  const l=levels[level],ward=Array(COUNT).fill(0);for(const [i,hp] of l.wards)ward[i]=hp;
-  return {level,board:makeBoard(rng,l.relics),ward,moves:l.moves,targets:l.targets.slice(),score:0,status:'playing',failure:'',keys:l.relics.length,totalKeys:l.relics.length,charge:0,danger:10+level*4,combo:0};
+  const l=levels[level],ward=Array(COUNT).fill(0),ink=Array(COUNT).fill(0);for(const [i,hp] of l.wards)ward[i]=hp;for(const [i,hp] of l.ink)ink[i]=hp;
+  return {level,board:makeBoard(l.seed?rngFrom(l.seed):rng,l.relics,l.stone),ward,ink,moves:l.moves,targets:l.targets.slice(),score:0,status:'playing',failure:'',keys:l.relics.length,totalKeys:l.relics.length,charge:0,danger:l.startDanger,combo:0};
  }
- function snapshot(s){return {...s,board:copy(s.board),ward:s.ward.slice(),targets:s.targets.slice()}}
- const won=s=>s.keys===0&&s.ward.every(h=>h===0)&&s.targets.every(n=>n<=0);
+ function snapshot(s){return {...s,board:copy(s.board),ward:s.ward.slice(),ink:s.ink.slice(),targets:s.targets.slice()}}
+ const won=s=>s.keys===0&&s.ward.every(h=>h===0)&&s.ink.every(h=>h===0)&&s.board.every(p=>!p?.stone)&&s.targets.every(n=>n<=0);
  function blast(i,p){
   const r=Math.floor(i/N),c=i%N,out=[];
   if(p==='row')for(let x=0;x<N;x++)out.push(r*N+x);
@@ -4382,10 +4503,11 @@ const ArchiveMatch=(()=>{
   const b=s.board,drops={};
   for(let c=0;c<N;c++){
    let dest=N-1;
-   for(let r=N-1;r>=0;r--){const i=r*N+c;if(!b[i])continue;const j=dest*N+c;
+   const fill=top=>{const count=dest-top+1;for(let r=dest;r>=top;r--){const j=r*N+c;b[j]=piece(Math.floor(rng()*K)%K);drops[j]=count}};
+   for(let r=N-1;r>=0;r--){const i=r*N+c;if(b[i]?.stone){fill(r+1);dest=r-1;continue}if(!b[i])continue;const j=dest*N+c;
     if(i!==j){b[j]=b[i];b[i]=null;drops[j]=dest-r;}dest--;
    }
-   for(let r=dest;r>=0;r--){const j=r*N+c;b[j]=piece(Math.floor(rng()*K)%K);drops[j]=dest+1;}
+   fill(0);
   }return drops;
  }
  function resolve(s,gs,trigger,preferred,frames,rng,spell=false){
@@ -4398,16 +4520,26 @@ const ArchiveMatch=(()=>{
   const pending=[...clear];
   for(let j=0;j<pending.length;j++){const i=pending[j],p=b[i]?.p;if(!p||powers.has(i))continue;powers.add(i);for(const n of blast(i,p))if(!clear.has(n)){clear.add(n);pending.push(n);}}
   if(!clear.size)return false;
-  let bookCount=0,wardCount=0;
-  for(const i of clear){if(b[i]&&!b[i].key)bookCount++;if(s.ward[i]>0)wardCount++}
-  frames.push({kind:'clear',state:snapshot(s),cells:[...clear].filter(i=>!b[i]?.key),powers:[...powers],wardCount,bookCount,spell});
+  let bookCount=0,wardCount=0,inkCount=0,stoneHits=new Set();
   for(const i of clear){
-   if(b[i]&&!b[i].key){s.targets[b[i].c]=Math.max(0,s.targets[b[i].c]-1);s.score+=10;b[i]=null}
-   if(s.ward[i]>0){s.ward[i]--;s.score+=35}
+   if(b[i]?.stone)stoneHits.add(i);
+   if(b[i]&&!b[i].key&&!b[i].stone){
+    bookCount++;
+    for(const j of [i-1,i+1,i-N,i+N])if(adjacent(i,j)&&b[j]?.stone)stoneHits.add(j);
+   }
+   if(s.ward[i]>0)wardCount++;
+   if(s.ink[i]>0)inkCount++;
   }
+  frames.push({kind:'clear',state:snapshot(s),cells:[...clear].filter(i=>!b[i]?.key&&!b[i]?.stone),powers:[...powers],stones:[...stoneHits],wardCount,inkCount,bookCount,spell});
+  for(const i of clear){
+   if(b[i]&&!b[i].key&&!b[i].stone){s.targets[b[i].c]=Math.max(0,s.targets[b[i].c]-1);s.score+=10;b[i]=null}
+   if(s.ward[i]>0){s.ward[i]--;s.score+=35}
+   if(s.ink[i]>0){s.ink[i]--;s.score+=60}
+  }
+  for(const i of stoneHits){if(b[i]?.stone){s.score+=45;b[i].stone--;if(b[i].stone===0)b[i]=null}}
   for(const [i,p] of spawn)b[i]=p;
-  s.danger=bound(s.danger-wardCount*2-powers.size*4-Math.max(0,bookCount-4)*.7,0,100);
-  if(!spell)s.charge=bound(s.charge+bookCount*4+wardCount*5+powers.size*6,0,100);
+  s.danger=bound(s.danger-wardCount*2-powers.size*4-inkCount*7-stoneHits.size*3-Math.max(0,bookCount-4)*.7,0,100);
+  if(!spell)s.charge=bound(s.charge+bookCount*4+wardCount*5+powers.size*6+stoneHits.size*5+inkCount*7,0,100);
   const firstDrops=collapse(s,rng);frames.push({kind:'drop',state:snapshot(s),drops:firstDrops});
   while(true){
    const landed=[];for(let i=COUNT-N;i<COUNT;i++)if(b[i]?.key)landed.push(i);
@@ -4418,7 +4550,7 @@ const ArchiveMatch=(()=>{
   }
   return true;
  }
- function refresh(s,rng){const pos=s.board.flatMap((p,i)=>p?.key?[i]:[]);s.board=makeBoard(rng,pos)}
+ function refresh(s,rng){const pos=s.board.flatMap((p,i)=>p?.key?[i]:[]),stones=s.board.flatMap((p,i)=>p?.stone?[[i,p.stone]]:[]);s.board=makeBoard(rng,pos,stones)}
  function finish(s,gs,trigger,preferred,frames,rng,spell=false){
   let cascades=0;
   while(gs.length||trigger.length){
@@ -4437,7 +4569,7 @@ const ArchiveMatch=(()=>{
   const s=snapshot(state),frames=[];
   if(s.status!=='playing'||!Number.isInteger(a)||a<0||a>=COUNT||!s.board[a])return {state,frames,valid:false};
   if(b===null&&!s.board[a].p)return {state,frames,valid:false};
-  if(b!==null&&!adjacent(a,b))return {state,frames,valid:false};
+  if(s.board[a]?.stone||b!==null&&(!adjacent(a,b)||s.board[b]?.stone))return {state,frames,valid:false};
   const trigger=[];
   if(b!==null){
    [s.board[a],s.board[b]]=[s.board[b],s.board[a]];
@@ -4446,7 +4578,7 @@ const ArchiveMatch=(()=>{
   }else trigger.push(a);
   let gs=groups(s.board);
   if(!trigger.length&&!gs.length){frames.push({kind:'invalid',state:snapshot(state),a,b});return {state,frames,valid:false}}
-  s.moves--;s.danger=bound(s.danger+8+s.level*.7,0,100);
+  s.moves--;s.danger=bound(s.danger+levels[s.level].pressure+Math.min(3.2,s.ink.filter(h=>h>0).length*.8),0,100);
   return finish(s,gs,trigger,b!==null?[b,a]:[a],frames,rng);
  }
  function cast(state,i,rng=Math.random){
@@ -4460,7 +4592,7 @@ const ArchiveMatch=(()=>{
   let best=null;
   const check=(a,b)=>{
    const board=copy(s.board),trigger=[];
-   if(b!==null){[board[a],board[b]]=[board[b],board[a]];if(board[a]?.p)trigger.push(a);if(board[b]?.p)trigger.push(b)}
+   if(b!==null){if(board[a]?.stone||board[b]?.stone)return;[board[a],board[b]]=[board[b],board[a]];if(board[a]?.p)trigger.push(a);if(board[b]?.p)trigger.push(b)}
    else if(board[a]?.p)trigger.push(a);
    const gs=groups(board);if(!gs.length&&!trigger.length)return;
    const clear=new Set(trigger);for(const g of gs)for(const i of g.ids)clear.add(i);
@@ -4468,31 +4600,39 @@ const ArchiveMatch=(()=>{
    for(let j=0;j<queue.length;j++){const i=queue[j],p=board[i]?.p;if(!p||seen.has(i))continue;seen.add(i);for(const n of blast(i,p))if(!clear.has(n)){clear.add(n);queue.push(n)}}
    let score=clear.size+seen.size*8;
    for(const g of gs)if(g.ids.size>=4)score+=5;
-   for(const i of clear){score+=s.ward[i]>0?6:0;score+=board[i]?.c>=0&&s.targets[board[i].c]>0?2:0;for(let k=i-N;k>=0;k-=N)if(board[k]?.key){score+=9;break}}
+   for(const i of clear){score+=s.ward[i]>0?6:0;score+=s.ink[i]>0?13:0;score+=board[i]?.stone?12:0;for(const j of [i-1,i+1,i-N,i+N])if(adjacent(i,j)&&board[j]?.stone)score+=5;score+=board[i]?.c>=0&&s.targets[board[i].c]>0?2:0;for(let k=i-N;k>=0;k-=N)if(board[k]?.key){score+=9;break}}
    if(!best||score>best.score)best={a,b,score};
   };
   for(let i=0;i<COUNT;i++){if(s.board[i]?.p)check(i,null);if(i%N<N-1)check(i,i+1);if(i<COUNT-N)check(i,i+N)}
   return best||moveFind(s.board);
  }
- return {N,K,COUNT,names,levels,create,groups,moveFind,makeBoard,play,cast,snapshot,adjacent,won,guide};
+ return {N,K,COUNT,names,levels,wings,create,groups,moveFind,makeBoard,play,cast,snapshot,adjacent,won,guide};
 })();
 // END ARCANE MATCH ENGINE
 
 // BEGIN ARCANE MATCH PORTAL
-var trialState={active:false,pose:null,session:0,busy:false,level:0,game:null,selected:-1,progress:null,spellArmed:false,reaction:"idle",reactionSeq:0};
+var trialState={active:false,pose:null,session:0,busy:false,level:0,game:null,selected:-1,progress:null,spellArmed:false,reaction:"idle",reactionSeq:0,mapWing:0};
 const trialKey='arcane_archives_trials_relic_v1',matchSaveKey='arcane_archives_match_trials_v1';
 function trialCrossing(a,b){return a.z>-22&&b.z<=-22&&Math.abs(a.x+(b.x-a.x)*(a.z+22)/(a.z-b.z))<.78}
 function matchReadProgress(){
- const fresh={unlocked:0,completed:[],best:[]};
+ const fresh={unlocked:0,completed:[],best:[],stars:[],master:false};
  try{const p=JSON.parse(localStorage.getItem(matchSaveKey)||'null');if(!p||typeof p!=='object')return fresh;
-  return {unlocked:Number.isInteger(p.unlocked)?Math.max(0,Math.min(ArchiveMatch.levels.length-1,p.unlocked)):0,completed:Array.isArray(p.completed)?p.completed.filter(i=>Number.isInteger(i)&&i>=0&&i<ArchiveMatch.levels.length):[],best:Array.isArray(p.best)?p.best.map(n=>Number.isFinite(n)?Math.max(0,n):0):[]};
+  const max=ArchiveMatch.levels.length-1,completed=Array.isArray(p.completed)?[...new Set(p.completed.filter(i=>Number.isInteger(i)&&i>=0&&i<=max))].sort((a,b)=>a-b):[];
+  let unlocked=Number.isInteger(p.unlocked)?Math.max(0,Math.min(max,p.unlocked)):0;
+  // v0.9.75.29 capped the highest unlock at chapter 6 even after victory.
+  // Walk forward through completed chapters to unlock the next unfinished door.
+  while(unlocked<max&&completed.includes(unlocked))unlocked++;
+  const best=Array.isArray(p.best)?p.best.slice(0,max+1).map(n=>Number.isFinite(n)?Math.max(0,n):0):[];
+  const stars=Array.isArray(p.stars)?p.stars.slice(0,max+1).map(n=>Number.isInteger(n)?Math.max(0,Math.min(3,n)):0):[];
+  for(const i of completed)stars[i]=Math.max(1,stars[i]||0);
+  return {unlocked,completed,best,stars,master:completed.length===max+1};
  }catch{return fresh}
 }
 function matchSaveProgress(){try{localStorage.setItem(matchSaveKey,JSON.stringify(trialState.progress));return true}catch{return false}}
 function matchClaimSeal(){try{if(localStorage.getItem(trialKey)==='1')return 'already';localStorage.setItem(trialKey,'1');return 'claimed'}catch{return 'unavailable'}}
 const matchRoot=document.createElement('section');matchRoot.id='arcMatch';matchRoot.hidden=true;matchRoot.setAttribute('aria-label','Arcane Trials book-matching adventure');matchRoot.setAttribute('aria-modal','true');matchRoot.setAttribute('role','dialog');
 matchRoot.innerHTML=`<div class="am-shell">
- <header class="am-head"><div><div class="am-brand">Arcane Trials <span class="am-subbrand">· CURSEBREAKER</span></div><div class="am-level" id="am-level"></div></div><button type="button" class="am-exit" id="am-return">↩ Library</button></header>
+ <header class="am-head"><div><div class="am-brand">Arcane Trials <span class="am-subbrand">· CURSEBREAKER</span></div><div class="am-level" id="am-level"></div></div><div class="am-head-actions"><button type="button" class="am-exit am-chapters-button" id="am-map-open">▤ Chapters</button><button type="button" class="am-exit" id="am-return">↩ Library</button></div></header>
  <div class="am-layout">
   <section class="am-hero" aria-label="Rescue Seraphine">
    <div class="am-portrait" id="am-portrait"><div class="am-stage-arch"></div><div class="am-stage-floor"></div><div class="am-stage-aura" id="am-aura"></div><div class="am-person" id="am-person" data-mood="idle" role="img" aria-label="Animated Seraphine, the librarian"></div><div class="am-gate" id="am-gate"><i class="am-bar"></i><i class="am-bar"></i><i class="am-bar"></i><i class="am-bar"></i><i class="am-bar"></i><i class="am-bar"></i></div><div class="am-threat" id="am-threat"><i></i></div><div class="am-hero-name">Seraphine</div></div>
@@ -4504,23 +4644,33 @@ matchRoot.innerHTML=`<div class="am-shell">
    <section class="am-result" id="am-result" hidden><div class="am-result-card"><div class="am-result-icon" id="am-result-icon"></div><div class="am-result-title" id="am-result-title"></div><p class="am-result-text" id="am-result-text"></p><button type="button" class="am-primary" id="am-result-action"></button><button type="button" class="am-secondary" id="am-result-return">Return to library</button></div></section>
   </main>
   <aside class="am-side"><div class="am-moves"><span>Moves</span><b id="am-moves">24</b></div><div class="am-targets" id="am-targets"></div><button class="am-spell" type="button" id="am-spell"><span class="am-spell-icon">✷</span><span class="am-spell-label"><b>Seraphine’s spell</b><small id="am-spell-text">0% charged</small><i class="am-charge"><i id="am-charge-fill"></i></i></span></button><div class="am-controls"><button type="button" class="am-small" id="am-hint">Hint</button><button type="button" class="am-small" id="am-retry">Restart</button></div><div class="am-score"><span>Score</span><b id="am-score">0</b></div></aside>
- </div></div>`;
+ </div></div>
+ <section class="am-map" id="am-map" hidden aria-label="Campaign chapter selector" role="dialog" aria-modal="true">
+  <div class="am-map-card">
+   <header class="am-map-head"><div><h2>Library wings</h2><p id="am-map-summary"></p></div><button type="button" class="am-small" id="am-map-close">✕ Close</button></header>
+   <div class="am-map-progress"><i id="am-map-progress"></i></div>
+   <div class="am-wing-nav"><button type="button" id="am-map-prev" aria-label="Previous wing">‹</button><div><b id="am-map-wing"></b><small id="am-map-wing-progress"></small></div><button type="button" id="am-map-next" aria-label="Next wing">›</button></div>
+   <div class="am-chapter-grid" id="am-map-grid"></div>
+   <footer class="am-map-footer"><span>★ Earn up to 3 stars per chapter.</span><button type="button" class="am-primary" id="am-map-continue">Continue campaign</button></footer>
+  </div>
+ </section>`;
 document.body.appendChild(matchRoot);
 const am=id=>matchRoot.querySelector('#am-'+id),matchBoard=am('board'),matchCells=[];
+const matchStoneHTML=hp=>`<span class="am-stone-piece" data-hp="${hp}" aria-hidden="true"><i>◆</i><small>${hp===2?'Ⅱ':'Ⅰ'}</small></span>`;
 const matchRelicHTML=()=>'<span class="am-relic" aria-hidden="true"><i></i><b>✧</b><small>▼</small></span>';
 const matchBookHTML=(c,p='')=>`<span class="am-book${p?' am-enchanted':''}" data-color="${c}" aria-hidden="true"><span class="am-cover"></span>${p?`<span class="am-power">${p==='row'?'↔':p==='col'?'↕':'✷'}</span>`:''}</span>`;
 for(let i=0;i<ArchiveMatch.COUNT;i++){const b=document.createElement('button');b.type='button';b.className='am-cell';b.dataset.index=i;b.setAttribute('aria-label','Book');matchBoard.appendChild(b);matchCells.push(b)}
 function matchSetStatus(msg){am('status').textContent=msg}
 function matchRender(s,frame=null){
- const l=ArchiveMatch.levels[s.level],ward=s.ward.reduce((a,b)=>a+b,0),maxWard=l.wards.reduce((n,p)=>n+p[1],0);
+ const l=ArchiveMatch.levels[s.level],ward=s.ward.reduce((a,b)=>a+b,0),stone=s.board.reduce((n,p)=>n+(p?.stone||0),0),ink=s.ink.reduce((a,b)=>a+b,0),barrier=ward+stone+ink,maxWard=[...l.wards,...l.stone,...l.ink].reduce((n,p)=>n+p[1],0);
  for(let i=0;i<matchCells.length;i++){
-  const b=matchCells[i],p=s.board[i],signature=p?(p.key?'manuscript':`${p.c}:${p.p}`):'';
-  b.className='am-cell';b.dataset.ward=s.ward[i];b.setAttribute('aria-pressed',String(trialState.selected===i));
-  if(signature!==b.dataset.piece){b.dataset.piece=signature;b.innerHTML=p?(p.key?matchRelicHTML():matchBookHTML(p.c,p.p)):''}
-  b.setAttribute('aria-label',p?`${p.key?'Golden rescue manuscript':ArchiveMatch.names[p.c]+' book'}, row ${Math.floor(i/7)+1}, column ${i%7+1}${p.p?', '+(p.p==='burst'?'burst':p.p+' sweep')+' enchanted tome':''}${s.ward[i]?', '+s.ward[i]+' ward layers':''}`:'Empty space');
+  const b=matchCells[i],p=s.board[i],signature=p?(p.key?'manuscript':p.stone?`stone:${p.stone}`:`${p.c}:${p.p}`):'';
+  b.className='am-cell';b.dataset.ward=s.ward[i];b.dataset.stone=p?.stone||0;b.dataset.ink=s.ink[i];b.setAttribute('aria-pressed',String(trialState.selected===i));
+  if(signature!==b.dataset.piece){b.dataset.piece=signature;b.innerHTML=p?(p.key?matchRelicHTML():p.stone?matchStoneHTML(p.stone):matchBookHTML(p.c,p.p)):''}
+  b.setAttribute('aria-label',p?`${p.key?'Golden rescue manuscript':p.stone?`Stone seal, ${p.stone} layers`:ArchiveMatch.names[p.c]+' book'}, row ${Math.floor(i/7)+1}, column ${i%7+1}${p.p?', '+(p.p==='burst'?'burst':p.p+' sweep')+' enchanted tome':''}${s.ward[i]?', '+s.ward[i]+' ward layers':''}${s.ink[i]?', '+s.ink[i]+' ink layers':''}`:'Empty space');
   b.classList.toggle('am-selected',trialState.selected===i);
  }
- if(frame?.kind==='clear'){for(const i of frame.cells)matchCells[i].classList.add('am-clearing');for(const i of frame.powers)matchCells[i].classList.add('am-blast')}
+ if(frame?.kind==='clear'){for(const i of frame.cells)matchCells[i].classList.add('am-clearing');for(const i of frame.powers)matchCells[i].classList.add('am-blast');for(const i of frame.stones||[])matchCells[i].classList.add('am-stone-hit')}
  if(frame?.kind==='rescue'){for(const i of frame.cells)matchCells[i].classList.add('am-rescue')}
  if(frame?.kind==='spell'){for(const i of frame.cells)matchCells[i].classList.add('am-spell-hit')}
  if(frame?.kind==='drop'){for(const [i,n] of Object.entries(frame.drops)){matchCells[i].style.setProperty('--fall',n);matchCells[i].classList.add('am-drop')}}
@@ -4534,19 +4684,21 @@ function matchRender(s,frame=null){
  am('moves').style.color=s.moves<=5?'#ffb7a0':'';
  am('score').textContent=s.score.toLocaleString();
  let rows=`<div class="am-target-title">Rescue objectives</div><div class="am-goal ${s.keys===0?'am-complete':''}">${matchRelicHTML()}<span>Manuscripts</span><b>${s.keys===0?'✓':s.keys}</b></div><div class="am-goal ${ward===0?'am-complete':''}"><span class="am-seal">✧</span><span>Wards</span><b>${ward===0?'✓':ward}</b></div>`;
+ if(l.stone.length)rows+=`<div class="am-goal ${stone===0?'am-complete':''}"><span class="am-stone-icon" aria-hidden="true">◆</span><span>Stone seals</span><b>${stone===0?'✓':stone}</b></div>`;
+ if(l.ink.length)rows+=`<div class="am-goal ${ink===0?'am-complete':''}"><span class="am-ink-icon" aria-hidden="true">●</span><span>Ink wells</span><b>${ink===0?'✓':ink}</b></div>`;
  for(let i=0;i<l.targets.length;i++)if(l.targets[i]>0)rows+=`<div class="am-goal ${s.targets[i]===0?'am-complete':''}">${matchBookHTML(i)}<span>${ArchiveMatch.names[i]}</span><b>${s.targets[i]===0?'✓':s.targets[i]}</b></div>`;
  if(am('targets').dataset.values!==rows){am('targets').dataset.values=rows;am('targets').innerHTML=rows}
- const ratio=1-ward/maxWard;
+ const ratio=maxWard?1-barrier/maxWard:1;
  am('channel').style.width=(ratio*100)+'%';
- am('gate-status').textContent=ward?Math.floor(ratio*100)+'% of the barrier dissolved':'Barrier broken';
- am('gate').classList.toggle('am-open',ward===0);
- am('portrait').classList.toggle('am-free',ward===0);
+ am('gate-status').textContent=barrier?Math.floor(ratio*100)+'% of the barrier dissolved':'Barrier broken';
+ am('gate').classList.toggle('am-open',barrier===0);
+ am('portrait').classList.toggle('am-free',barrier===0);
  const bars=am('gate').children;
  for(let i=0;i<bars.length;i++){const undone=i<Math.floor(ratio*bars.length);bars[i].style.transform=undone?'translateY(-110%)':'translateY(0)';bars[i].style.opacity=undone?'0':'.85'}
  const danger=Math.floor(s.danger),charge=Math.round(s.charge);
  am('danger-label').textContent=l.threat;am('danger-num').textContent=danger+'%';
  am('danger-fill').style.width=danger+'%';am('danger-meter').classList.toggle('am-critical',danger>=70);
- am('threat').style.height=Math.min(96,Math.max(5,danger))+'%';am('portrait').dataset.chapter=s.level;
+ am('threat').style.height=Math.min(96,Math.max(5,danger))+'%';am('portrait').dataset.chapter=s.level;am('portrait').dataset.newWing=String(s.level>=6);am('portrait').style.setProperty('--wing-glow',ArchiveMatch.wings[l.wing].color);
  am('portrait').classList.toggle('am-critical',danger>=70);
  am('person').dataset.mood=s.status==='won'?'escape':trialState.reaction!=='idle'?trialState.reaction:danger>=58?'worry':'idle';
  am('aura').classList.toggle('am-magic',trialState.reaction==='cast');
@@ -4556,21 +4708,23 @@ function matchRender(s,frame=null){
  am('spell').classList.toggle('am-armed',trialState.spellArmed);am('spell').classList.toggle('am-ready',charge===100);
  matchBoard.classList.toggle('am-targeting',trialState.spellArmed);
  am('exit-track').classList.toggle('am-exit-live',s.board.slice(-14).some(p=>p?.key));
- am('line').textContent=danger>=70?'The curse is closing in! Use enchanted tomes or a charged spell.':s.keys===0&&ward===0?'The manuscripts are safe. Finish collecting the books!':l.line;
+ am('line').textContent=danger>=70?'The curse is closing in! Use enchanted tomes or a charged spell.':s.keys===0&&barrier===0?'The manuscripts are safe. Finish collecting the books!':l.line;
  am('hint').disabled=trialState.busy||s.status!=='playing';
  // While animation is in flight all game actions except returning to the library are blocked.
- am('retry').disabled=trialState.busy;
+ am('retry').disabled=trialState.busy;am('map-open').disabled=trialState.busy;
 }
 function matchStart(level){
  trialState.session++;trialState.level=level;trialState.game=ArchiveMatch.create(level);trialState.selected=-1;trialState.busy=false;trialState.spellArmed=false;trialState.reaction='idle';trialState.reactionSeq++;am('event').className='am-event';
- am('result').hidden=true;matchRender(trialState.game);matchSetStatus('Match below golden manuscripts to bring them to the exit.');
+ am('map').hidden=true;am('result').hidden=true;matchRender(trialState.game);
+ const l=ArchiveMatch.levels[level];matchSetStatus(l.stone.length?'Match beside stone seals to break them.':l.ink.length?'Match over ink wells to drain the curse.':'Match below golden manuscripts to bring them to the exit.');
 }
 const matchDelay=ms=>new Promise(r=>setTimeout(r,ms));
 function matchCallout(label,kind='gold'){
  const e=am('event');e.textContent=label;e.className='am-event';void e.offsetWidth;e.classList.add('am-event-live','am-event-'+kind);
 }
 async function matchMove(a,b=null,magic=false){
- if(!trialState.active||trialState.busy||trialState.game?.status!=='playing')return;
+ if(!trialState.active||trialState.busy||!am('map').hidden||trialState.game?.status!=='playing')return;
+ if(!magic&&(trialState.game.board[a]?.stone||b!==null&&trialState.game.board[b]?.stone)){matchSetStatus('Stone seals cannot move. Match beside them or cast a spell.');return;}
  trialState.selected=-1;trialState.spellArmed=false;trialState.reaction='idle';trialState.reactionSeq++;
  const result=magic?ArchiveMatch.cast(trialState.game,a):ArchiveMatch.play(trialState.game,a,b);
  if(!result.frames.length){matchRender(trialState.game);return}
@@ -4584,7 +4738,7 @@ async function matchMove(a,b=null,magic=false){
   if(f.kind==='spell'){try{audioCue('upgrade')}catch{}matchSetStatus('Seraphine casts a ward-breaking spell!');matchCallout('SPELL UNLEASHED','magic')}
   if(f.kind==='clear'){
    chain++;try{audioCue(f.powers.length?'upgrade':'shelf',Math.min(chain,8))}catch{}
-   const label=f.powers.length?'ENCHANTED BLAST':chain>=3?`CHAIN ×${chain}`:f.wardCount>0?`WARD HIT ×${f.wardCount}`:'';
+   const label=f.powers.length?'ENCHANTED BLAST':chain>=3?`CHAIN ×${chain}`:f.inkCount>0?`INK DRAINED ×${f.inkCount}`:f.stones?.length>0?`STONE SEAL HIT ×${f.stones.length}`:f.wardCount>0?`WARD HIT ×${f.wardCount}`:'';
    if(label)matchCallout(label,f.powers.length?'magic':'gold');
    matchSetStatus(f.powers.length?'Enchanted tome released!':chain>1?`Cascade ×${chain}`:'Matching tomes…')
   }
@@ -4603,19 +4757,22 @@ async function matchMove(a,b=null,magic=false){
  }
 }
 function matchResult(s){
- const win=s.status==='won',last=s.level===ArchiveMatch.levels.length-1;
+ const win=s.status==='won',last=s.level===ArchiveMatch.levels.length-1,firstFinal=s.level===5,l=ArchiveMatch.levels[s.level];
  if(win){
   const p=trialState.progress;
   if(!p.completed.includes(s.level))p.completed.push(s.level);
   p.unlocked=Math.max(p.unlocked,Math.min(s.level+1,ArchiveMatch.levels.length-1));
   p.best[s.level]=Math.max(p.best[s.level]||0,s.score);
-  const saved=matchSaveProgress(),seal=last?matchClaimSeal():null;
-  am('line').textContent=last?'You have freed me. The archive is safe.':'Thank you. This passage is clear; the next awaits.';
-  am('result-icon').textContent='✧';trialState.reaction='escape';am('person').dataset.mood='escape';matchCallout('PASSAGE OPEN','rescue');
-  am('result-title').textContent=last?'Seraphine is free':'Binding broken';
-  am('result-text').textContent=(last?(seal==='unavailable'?'Archivist’s Seal earned for this session.':seal==='already'?'Your Archivist’s Seal remains secured.':'Archivist’s Seal secured.'):`Chapter ${s.level+1} completed. The next passage is unlocked.`)+(saved?'':' Progress could not be saved on this device.');
-  am('result-action').textContent=last?'Play again':'Next chapter';
-  am('result-action').onclick=()=>matchStart(last?0:s.level+1);
+  const earned=s.moves>=Math.ceil(l.moves*.3)&&s.danger<=50?3:s.moves>=Math.ceil(l.moves*.12)&&s.danger<=75?2:1;
+  p.stars[s.level]=Math.max(p.stars[s.level]||0,earned);p.master=p.completed.length===ArchiveMatch.levels.length;
+  const saved=matchSaveProgress(),seal=firstFinal||last?matchClaimSeal():null;
+  am('line').textContent=last?'The final wing is free of the curse.':firstFinal?'You have freed me! Beyond this gate, more sealed wings await.':'Thank you. This passage is clear; the next awaits.';
+  am('result-icon').textContent='★'.repeat(earned)+'☆'.repeat(3-earned);trialState.reaction='escape';am('person').dataset.mood='escape';matchCallout('PASSAGE OPEN','rescue');
+  am('result-title').textContent=last?(p.master?'Master Archivist':'Infinite binding broken'):firstFinal?'Seraphine is free':l.milestone?'Wing liberated':'Binding broken';
+  const sealText=seal==='unavailable'?'Archivist’s Seal earned for this session.':seal==='already'?'Your Archivist’s Seal remains secured.':'Archivist’s Seal secured.';
+  am('result-text').textContent=(last?`${p.completed.length} / ${ArchiveMatch.levels.length} chapters completed. ${sealText}`:firstFinal?`${sealText} Chapter 7 is now open.`:l.milestone?`${ArchiveMatch.wings[l.wing].name} is liberated. The next wing awaits.`:`Chapter ${s.level+1} complete · ${p.completed.length} / ${ArchiveMatch.levels.length} unlocked victories.`)+(saved?'':' Progress could not be saved on this device.');
+  am('result-action').textContent=last?'View chapters':'Next chapter';
+  am('result-action').onclick=()=>last?matchMapOpen():matchStart(s.level+1);
   try{audioCue('complete')}catch{}
  }else{
   am('result-icon').textContent='⌛';am('result-title').textContent='The ward holds';
@@ -4625,16 +4782,16 @@ function matchResult(s){
  am('result').hidden=false;am('hint').disabled=true;am('result-action').focus({preventScroll:true});
 }
 function matchTap(i){
- if(trialState.busy||!trialState.active||trialState.game.status!=='playing')return;
+ if(trialState.busy||!trialState.active||!am('map').hidden||trialState.game.status!=='playing')return;
  if(trialState.spellArmed){matchMove(i,null,true);return}
- const s=trialState.game,old=trialState.selected;
+ const s=trialState.game,old=trialState.selected;if(s.board[i]?.stone){trialState.selected=-1;matchRender(s);matchSetStatus('Match beside this stone seal or cast a spell.');return;}
  if(old!==-1&&ArchiveMatch.adjacent(old,i)){matchMove(old,i);return}
  if(s.board[i].p){matchMove(i);return}
  trialState.selected=old===i?-1:i;matchRender(s);
 }
 let matchPointer=null;
 matchBoard.addEventListener('pointerdown',e=>{
- if(e.button!==0&&e.pointerType!=='touch'||trialState.busy||!trialState.active||trialState.game.status!=='playing')return;
+ if(e.button!==0&&e.pointerType!=='touch'||trialState.busy||!trialState.active||!am('map').hidden||trialState.game.status!=='playing')return;
  const cell=e.target.closest('.am-cell');if(!cell)return;
  e.preventDefault();matchPointer={id:e.pointerId,i:Number(cell.dataset.index),x:e.clientX,y:e.clientY,threshold:Math.max(9,cell.getBoundingClientRect().width*.28)};
  try{matchBoard.setPointerCapture(e.pointerId)}catch{}
@@ -4655,6 +4812,29 @@ matchBoard.addEventListener('keydown',e=>{
  const i=Number(cell.dataset.index),j=i+delta;if(!ArchiveMatch.adjacent(i,j))return;e.preventDefault();
  if(e.shiftKey)matchMove(i,j);else matchCells[j].focus({preventScroll:true});
 });
+function matchMapRender(){
+ const p=trialState.progress,wing=trialState.mapWing,w=ArchiveMatch.wings[wing],start=wing*10,end=Math.min(start+10,ArchiveMatch.levels.length);
+ const completed=p.completed.length,wingDone=p.completed.filter(i=>i>=start&&i<end).length,totalStars=p.stars.reduce((n,x)=>n+(x||0),0);
+ am('map-summary').textContent=`${completed} / ${ArchiveMatch.levels.length} chapters complete · ${totalStars} stars`;
+ am('map-progress').style.width=(completed/ArchiveMatch.levels.length*100)+'%';
+ am('map-wing').textContent=`Wing ${wing+1} · ${w.name}`;am('map-wing-progress').textContent=`${wingDone} / ${end-start} cleared`;
+ am('map-prev').disabled=wing===0;am('map-next').disabled=wing===ArchiveMatch.wings.length-1;
+ const cells=[];
+ for(let i=start;i<end;i++){
+  const done=p.completed.includes(i),unlocked=i<=p.unlocked,active=i===trialState.level,stars=p.stars[i]||0,l=ArchiveMatch.levels[i];
+  cells.push(`<button type="button" class="am-chapter-tile ${done?'am-chapter-done':''} ${active?'am-chapter-current':''} ${l.milestone?'am-chapter-milestone':''}" data-chapter="${i}" ${unlocked?'':'disabled'} aria-label="Chapter ${i+1}, ${l.name}, ${done?stars+' stars':unlocked?'unlocked':'locked'}"><b>${i+1}</b><span>${l.name}</span><small>${done?'★'.repeat(stars)+'☆'.repeat(3-stars):unlocked?(l.milestone?'Guardian':'Open'):'🔒 Locked'}</small></button>`);
+ }
+ am('map-grid').innerHTML=cells.join('');
+ am('map-continue').textContent=p.master?'Replay chapter 100':`Continue · Chapter ${p.unlocked+1}`;
+}
+function matchMapOpen(){if(!trialState.active||trialState.busy)return;trialState.mapWing=Math.floor(trialState.level/10);am('map').hidden=false;matchMapRender();am('map-close').focus({preventScroll:true});}
+function matchMapClose(){am('map').hidden=true;am('map-open').focus({preventScroll:true})}
+function matchMapChoose(level){if(!trialState.active||trialState.busy||!Number.isInteger(level)||level<0||level>trialState.progress.unlocked||level>=ArchiveMatch.levels.length)return;am('map').hidden=true;if(level!==trialState.level||trialState.game.status!=='playing')matchStart(level)}
+am('map-open').onclick=matchMapOpen;am('map-close').onclick=matchMapClose;
+am('map-prev').onclick=()=>{trialState.mapWing=Math.max(0,trialState.mapWing-1);matchMapRender()};
+am('map-next').onclick=()=>{trialState.mapWing=Math.min(ArchiveMatch.wings.length-1,trialState.mapWing+1);matchMapRender()};
+am('map-continue').onclick=()=>matchMapChoose(trialState.progress.unlocked);
+am('map-grid').addEventListener('click',e=>{const b=e.target.closest('[data-chapter]');if(b&&!b.disabled)matchMapChoose(Number(b.dataset.chapter))});
 am('hint').onclick=()=>{if(trialState.busy||!trialState.active)return;const h=ArchiveMatch.guide(trialState.game);if(!h)return;matchRender(trialState.game);matchCells[h.a].classList.add('am-hint');if(h.b!==null)matchCells[h.b].classList.add('am-hint');matchSetStatus(h.b===null?'Tap the glowing enchanted tome.':'Swap the two highlighted tomes.')};
 am('spell').onclick=()=>{if(!trialState.active||trialState.busy||trialState.game.charge<100)return;trialState.spellArmed=!trialState.spellArmed;trialState.selected=-1;matchRender(trialState.game);matchSetStatus(trialState.spellArmed?'Tap any tile to release a 3 × 3 spell without spending a move.':'Spell targeting canceled.')};
 am('retry').onclick=()=>{if(!trialState.busy&&trialState.active)matchStart(trialState.level)};
@@ -4662,18 +4842,19 @@ am('return').onclick=am('result-return').onclick=()=>trialLeave();
 function trialEnter(){
  if(trialState.active)return;
  const safe=[-20,-19,-18].find(z=>playerSpotClear(0,z,0));if(safe===undefined){toast('Portal return route obstructed');return}
- trialState.pose={x:0,y:GROUND_EYE,z:safe,yaw,pitch};trialState.active=true;trialState.progress=matchReadProgress();
+ trialState.pose={x:0,y:GROUND_EYE,z:safe,yaw,pitch};trialState.active=true;trialState.progress=matchReadProgress();matchSaveProgress();
  neutralizeArchiveInput();storePlayerPose();matchRoot.hidden=false;matchStart(trialState.progress.unlocked);am('return').focus({preventScroll:true});
 }
 function trialLeave(){
  if(!trialState.active)return;const p=trialState.pose;trialState.active=false;trialState.session++;trialState.busy=false;trialState.spellArmed=false;trialState.reactionSeq++;matchPointer=null;
- matchRoot.hidden=true;camera.position.set(p.x,p.y,p.z);yaw=p.yaw;pitch=p.pitch;upperLevel=stairTravel=ladderTravel=fallingFromBalcony=false;jumpOffset=jumpVelocity=0;jumpQueued=false;
+ am('map').hidden=true;matchRoot.hidden=true;camera.position.set(p.x,p.y,p.z);yaw=p.yaw;pitch=p.pitch;upperLevel=stairTravel=ladderTravel=fallingFromBalcony=false;jumpOffset=jumpVelocity=0;jumpQueued=false;
  neutralizeArchiveInput();camera.rotation.set(pitch,yaw,0);storePlayerPose();toast('Returned to the archive.');
 }
 function trialTick(){// The puzzle uses its own responsive DOM board, independent of the paused three-dimensional library.
  jumpQueued=false;
 }
 // END ARCANE MATCH PORTAL
+
 
 
 
