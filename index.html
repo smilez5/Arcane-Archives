@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.26</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.27</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -11,7 +11,7 @@
 #joy{z-index:4;user-select:none;-webkit-user-select:none}#knob{pointer-events:none}#panel{touch-action:pan-y;overscroll-behavior:contain}canvas:not(#mapCanvas){touch-action:none;user-select:none;-webkit-user-select:none}
 
 #npcQuestHUD{margin-top:4px;color:#f2d895;font-size:11px;line-height:1.25;max-width:46vw}#npcBark{position:fixed;left:50%;top:29%;transform:translateX(-50%);max-width:min(62vw,420px);padding:8px 12px;background:#17152bea;border:1px solid #9a7a54;border-radius:11px;text-align:center;color:#fff1d0;pointer-events:none;z-index:5}#npcBark[hidden],#npcQuestHUD[hidden]{display:none}#panel.npc-panel{inset:auto 10% calc(10px + env(safe-area-inset-bottom)) 10%;max-height:72dvh;padding:12px 14px;box-shadow:0 0 0 100vmax #0004;border-color:#c0a16c;background:#17162df5}#panel.npc-panel h2{font-size:17px;margin:0 76px 7px 0;color:#ffe6b7}#panel .npc-role{font-size:12px;color:#d6b98e;margin-bottom:7px}#panel .npc-line{font-size:15px;line-height:1.4;margin:8px 0 10px}#panel .npc-quest{background:#282442;border:1px solid #685b75;padding:9px 10px;border-radius:9px;margin:6px 0}#panel .npc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}#panel .npc-actions button{margin:0;display:inline-block;width:auto;flex:1;text-align:center;padding:9px 10px}#panel .npc-meter{background:#19162b;height:5px;border-radius:6px;margin:7px 0;overflow:hidden}#panel .npc-meter span{display:block;height:100%;background:#d9b773}#panel .npc-status{color:#ecd29b;font-size:11px}#panel .npc-row{padding:9px 0;border-bottom:1px solid #574965}#panel .npc-row:last-child{border-bottom:0}#panel .npc-row p{margin:4px 0}#panel .npc-row button{width:auto;display:inline-block;margin:5px 0} @media(orientation:portrait){#panel.npc-panel{inset:auto 4% calc(56px + env(safe-area-inset-bottom)) 4%;max-height:68dvh}#npcQuestHUD{max-width:56vw}#npcBark{top:34%;max-width:76vw}}
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.26 · Architectural Cleanup</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.27 · Architectural Cleanup</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">HELP</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -1535,9 +1535,10 @@ function archiveCompletedRows(){
  return archiveRowsCached=rows;
 }
 function archiveHudText(id,value){const node=$(id),text=String(value);if(node.textContent!==text)node.textContent=text;}
+const archiveCompassFacing=new THREE.Vector3();
 function updateHUD(){let count=placed.size;archiveHudText('progress',`${count} / ${TOTAL}`);archiveHudText('rows',archiveCompletedRows());archiveHudText('carry',`Satchel: ${inventory.length} / ${satchelLimit()}`);archiveHudText('xp',`${xpAvailable()} / ${xp} · Lv${levelNow()}`);archiveHudText('points',points);let objective=count===TOTAL?'The archive is restored!':'Restore the series · Spend XP in MAGIC';const compassTarget=compassShelf();if(compassTarget!==null){const sh=shelves[compassTarget],dist=Math.hypot(sh.x-camera.position.x,sh.z-camera.position.z),a=Math.atan2(sh.x-camera.position.x,-(sh.z-camera.position.z));const dx=sh.x-camera.position.x,dz=sh.z-camera.position.z;
 // Camera-relative bearing: straight ahead is up, independent of world north.
-const facing=new THREE.Vector3();camera.getWorldDirection(facing);
+const facing=archiveCompassFacing;camera.getWorldDirection(facing);
 const forwardX=facing.x,forwardZ=facing.z;
 const bearing=Math.atan2(forwardX*dz-forwardZ*dx,forwardX*dx+forwardZ*dz);
 const direction=['↑','↗','→','↘','↓','↙','←','↖'][((Math.round(bearing/(Math.PI/4))%8)+8)%8];
@@ -1773,7 +1774,7 @@ function animateFairy(now){
 }
 function awardRow(){audioCue('complete');xp+=25;points+=1;toast('✨ Series complete! +25 XP · +1 skill point')}
 function placeBook(id,shelfId){if(shelfId>=SERIES||catalog[id].series!==shelfId){triggerFairy();return false}/* Any volume may be shelved in its matching series, regardless of order. */if(placed.has(id)){toast('That volume is already shelved.');return false}const sh=shelves[shelfId];placed.add(id);npcRecordShelved(id,shelfId);inventory.splice(inventory.indexOf(id),1);flyBook(id,'shelf',archivePlayerShelfOrigin(sh));const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;const gainedXP=shelfCount*2+perkRank('fortune')*2;audioCue('shelf',shelfCount);xp+=gainedXP;if(shelfCount===VOLUMES){awardRow();toast(`Shelved ${name(id)} · 32/32 · +${gainedXP+25} XP · +1 SP · Series complete!`)}else toast(`Shelved ${name(id)} · ${shelfCount}/${VOLUMES} · +${gainedXP} XP`);save();return true}
-function interact(){if(archiveContextLost||$('panel').style.display==='block')return;let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='npc'){npcStartConversation(t.id);return;}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:t.obj.y,z:t.obj.z,turn:archiveLooseBookTurn(t.id,t.obj)});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done)refreshLoose()}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${keys.size}/6`)}else if(t.type==='chest'){if(keys.size<3+t.id*3){toast(`Need ${3+t.id*3} hidden keys to open this chest`);return}chests.add(t.id);t.obj.mesh.visible=false;save();toast(t.id===0?'Sprint unlocked! Movement speed increased.':'Mega-jump chest opened! Jump is now available.') }updateHUD()}
+function interact(){if(trialState?.active)return;if(archiveContextLost||$('panel').style.display==='block')return;let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='npc'){npcStartConversation(t.id);return;}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:t.obj.y,z:t.obj.z,turn:archiveLooseBookTurn(t.id,t.obj)});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done)refreshLoose()}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${keys.size}/6`)}else if(t.type==='chest'){if(keys.size<3+t.id*3){toast(`Need ${3+t.id*3} hidden keys to open this chest`);return}chests.add(t.id);t.obj.mesh.visible=false;save();toast(t.id===0?'Sprint unlocked! Movement speed increased.':'Mega-jump chest opened! Jump is now available.') }updateHUD()}
 $('act').onclick=interact;function panel(title,html){neutralizeArchiveInput();npcConversation=null;$('panel').classList?.remove('npc-panel');$('panelTitle').textContent=title;$('content').innerHTML=html;$('panel').style.display='block'}function close(){neutralizeArchiveInput();npcConversation=null;$('panel').classList?.remove('npc-panel');$('panel').style.display='none'}$('close').onclick=close;
 function dropBook(id){if(!inventory.includes(id))return;let forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw);let x=Math.max(-25.5,Math.min(25.5,camera.position.x+forwardX*1.4)),z=Math.max(-27.5,Math.min(27.5,camera.position.z+forwardZ*1.4));const safe=findSafeDrop(x,z,id);if(!safe){toast('No clear space to drop that book here');return}archiveCancelPickupFlight(id);dropped[id]=safe;inventory.splice(inventory.indexOf(id),1);active=0;save();refreshLoose();toast('Dropped '+name(id));openSatchel()}
 let satchelView='series';
@@ -1786,9 +1787,17 @@ function satchelList(){
  }
  return sorted;
 }
+// Compass only needs the first sorted book, not a copied/sorted satchel.
 function compassShelf(){
  if(!xpPerks.compass||inventory.length===0)return null;
- const first=satchelList()[0];
+ let first=inventory[0];
+ if(xpPerks.satchelSort){
+  for(let i=1;i<inventory.length;i++){
+   const id=inventory[i],a=catalog[id],b=catalog[first];
+   const order=satchelView==='series'?(a.series-b.series||a.vol-b.vol):satchelView==='genre'?(a.genre-b.genre||id-first):satchelView==='volume'?(a.vol-b.vol||id-first):0;
+   if(order<0)first=id;
+  }
+ }
  return first===undefined?null:catalog[first].series;
 }
 function openSatchel(){let sorted=satchelList();let list=sorted.map((id,i)=>`<div class="book"><b>${name(id)}</b><br><small>${genres[catalog[id].genre]} · Series ${catalog[id].series+1} · Shelf ${catalog[id].series+1}</small><div><button data-select="${id}">${inventory[active]===id?'✓ Selected':'Select'}</button><button data-drop="${id}">DROP BOOK</button></div></div>`).join('');panel('Satchel · '+inventory.length+'/'+satchelLimit(),`<p>Select a book or drop it on the floor in front of you. Dropped books can be picked up again. Shelve volumes in any order.</p>${xpPerks.satchelSort?`<div class="mapTools"><button data-sortmode="series">By series</button><button data-sortmode="genre">By genre</button><button data-sortmode="volume">By volume</button></div><p>Sorted by ${satchelView}.</p>`:'<p>Unlock Satchel Sorting for 65 XP in MAGIC.</p>'}${list||'<p>Empty — collect scattered books.</p>'}`);$('content').querySelectorAll('[data-sortmode]').forEach(b=>b.onclick=()=>{satchelView=b.dataset.sortmode;openSatchel()});$('content').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{active=inventory.indexOf(Number(b.dataset.select));close();toast('Selected '+name(inventory[active]))});$('content').querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>dropBook(Number(b.dataset.drop)))}
@@ -1953,7 +1962,12 @@ function archiveShelfIndex(list){
 }
 function archiveShelfCandidates(grid,x,z,floor){return grid.get(floor+','+Math.floor(x/3)+','+Math.floor(z/3))||[];}
 const archiveShelfGrid=archiveShelfIndex(shelves);
-function archiveShelfCollision(x,z,floor){return archiveShelfCandidates(archiveShelfGrid,x,z,floor).some(sh=>shelfBlocksPlayer(x,z,sh));}
+function archiveShelfCollision(x,z,floor){
+ const items=archiveShelfGrid.get(floor+','+Math.floor(x/3)+','+Math.floor(z/3));
+ if(!items)return false;
+ for(let i=0;i<items.length;i++)if(shelfBlocksPlayer(x,z,items[i]))return true;
+ return false;
+}
 // END ARCHIVE SHELF INDEX
 function playerSpotClear(x,z,level){
  if(!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>25.5||Math.abs(z)>26.0)return false;
@@ -1978,6 +1992,7 @@ function addUnstuckButton(){
 addUnstuckButton();
 const poseStorage='arcane_archives_player_pose_v1';
 function storePlayerPose(){
+ if(trialState?.active){const p=trialState.pose;try{localStorage.setItem(poseStorage,JSON.stringify({...p,upperLevel:false,stairTravel:false,stamp:Date.now()}))}catch{}return;}
  try{localStorage.setItem(poseStorage,JSON.stringify({x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw,pitch,upperLevel,stairTravel,stamp:Date.now()}))}catch(e){}
 }
 try{
@@ -4091,11 +4106,39 @@ function archiveAtmosphereTick(dt,now){
 }
 // END ARCANE ATMOSPHERE
 
+// Arcane Trials: isolated scene, library pose and progression never mutated by puzzles.
+var trialState={active:false,stage:0,step:0,armed:false,pose:null};
+const trialOrders=[[0,1,2],[2,0,1,2]];
+function trialAdvance(s,r){if(s.stage>=trialOrders.length)return 'complete';const order=trialOrders[s.stage];if(r!==order[s.step]){s.step=0;return 'retry'}if(++s.step===order.length){s.step=0;s.stage++;return s.stage===trialOrders.length?'complete':'checkpoint'}return 'correct'}
+const trialKey='arcane_archives_trials_relic_v1';
+function trialClaim(storage){try{if(storage.getItem(trialKey)==='1')return 'already';storage.setItem(trialKey,'1');return 'claimed'}catch{return 'unavailable'}}
+function trialCrossing(a,b){return a.z>-22&&b.z<=-22&&Math.abs(a.x+(b.x-a.x)*(a.z+22)/(a.z-b.z))<.78}
+const trialScene=new THREE.Scene();trialScene.background=new THREE.Color(0x17132c);trialScene.add(new THREE.AmbientLight(0xffffff,1.6));
+const trialLight=new THREE.DirectionalLight(0xe5d4ff,2);trialLight.position.set(3,8,5);trialScene.add(trialLight);
+function trialBox(x,y,z,w,h,d,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color}));m.position.set(x,y,z);trialScene.add(m);return m}
+trialBox(0,-.15,0,12,.3,20,0x342b4c);for(const x of [-6,6])trialBox(x,2,0,.3,4,20,0x51436c);for(const z of [-10,10])trialBox(0,2,z,12,4,.3,0x51436c);
+const trialPads=[-3,0,3].map((x,i)=>trialBox(x,.12,-4,1.5,.24,1.5,[0xe7b75c,0x7cc9ed,0xb58cf5][i]));
+const trialExit=trialBox(0,.1,8,2,.2,1.5,0x62d5a3);
+// The Echo chamber has a different physical rune arrangement and visual identity.
+const trialLayouts=[[[-3,-4],[0,-4],[3,-4]],[[-3,-2],[3,-2],[0,-7]]];
+function trialLayout(){const stage=Math.min(trialState.stage,1);trialPads.forEach((p,i)=>{p.position.x=trialLayouts[stage][i][0];p.position.z=trialLayouts[stage][i][1]});trialScene.background.set(stage?0x102b35:0x17132c);}
+function trialCheckpoint(){camera.position.set(0,GROUND_EYE,5);trialState.armed=false;neutralizeArchiveInput();trialLayout();}
+
+const trialHUD=document.createElement('div');trialHUD.style.cssText='display:none;position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:8;background:#211a38ee;color:white;padding:12px;border:1px solid #d8b46b;border-radius:12px;font-size:14px;pointer-events:none';document.body.appendChild(trialHUD);
+const trialControls=document.createElement('div');trialControls.style.cssText='display:none;position:fixed;right:12px;bottom:calc(75px + env(safe-area-inset-bottom));z-index:8';
+for(const [label,fn] of [['RETRY ROOM',()=>{trialState.step=0;trialCheckpoint();trialMessage('Checkpoint retained.')}],['RETURN',()=>trialLeave()]]){const b=document.createElement('button');b.textContent=label;b.onclick=fn;trialControls.appendChild(b)}document.body.appendChild(trialControls);
+const trialHidden=['top','buttons','hint','jump','unstuck'];let trialDisplays=[];
+function trialMessage(msg=''){const s=trialState;const order=trialOrders[s.stage];trialHUD.textContent=order?`Arcane Trials · ${s.stage+1}/2 · ${s.stage?'Echo chamber':'Rune chamber'} | Walk onto: ${order.map(i=>['Gold','Blue','Violet'][i]).join(' → ')} | ${s.step}/${order.length}. ${msg}`:`Trial complete · Archivist's Seal. Walk onto the green exit or tap RETURN. ${msg}`;}
+function trialEnter(){if(trialState.active)return;const safe=[-20,-19,-18].find(z=>playerSpotClear(0,z,0));if(safe===undefined){toast('Portal return route obstructed');return}trialState.pose={x:0,y:GROUND_EYE,z:safe,yaw,pitch};trialState.active=true;trialState.stage=trialState.step=0;trialState.armed=false;storePlayerPose();trialDisplays=trialHidden.map(id=>$(id).style.display);trialHidden.forEach(id=>$(id).style.display='none');trialHUD.style.display=trialControls.style.display='block';trialCheckpoint();trialMessage('Step off each rune before the next activation.');}
+function trialLeave(){if(!trialState.active)return;const p=trialState.pose;trialState.active=false;camera.position.set(p.x,p.y,p.z);yaw=p.yaw;pitch=p.pitch;upperLevel=stairTravel=ladderTravel=fallingFromBalcony=false;jumpOffset=jumpVelocity=0;jumpQueued=false;trialHidden.forEach((id,i)=>$(id).style.display=trialDisplays[i]);trialHUD.style.display=trialControls.style.display='none';neutralizeArchiveInput();camera.rotation.set(pitch,yaw,0);storePlayerPose();toast('Returned to the archive.');}
+function trialTick(dt){let x=jx+(keysDown.KeyD?1:0)-(keysDown.KeyA?1:0),z=-jy+(keysDown.KeyW?1:0)-(keysDown.KeyS?1:0);const n=Math.max(1,Math.hypot(x,z));camera.position.x=THREE.MathUtils.clamp(camera.position.x+(Math.cos(yaw)*x-Math.sin(yaw)*z)*3.1*dt/n,-5.5,5.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z+(-Math.sin(yaw)*x-Math.cos(yaw)*z)*3.1*dt/n,-9.5,9.5);camera.rotation.set(pitch,yaw,0);jumpQueued=false;const s=trialState;const i=trialPads.findIndex(p=>Math.abs(camera.position.x-p.position.x)<.75&&Math.abs(camera.position.z-p.position.z)<.75);if(i<0)s.armed=true;else if(s.armed&&s.stage<2){s.armed=false;const result=trialAdvance(s,i);if(result==='checkpoint')trialCheckpoint();trialMessage(result==='complete'?trialClaim(localStorage)==='claimed'?'Seal recorded.':'Seal already earned or storage unavailable.':result==='retry'?'Wrong rune; retry this room.':result==='checkpoint'?'Checkpoint reached.':'Correct.');}if(Math.abs(camera.position.x)<1&&Math.abs(camera.position.z-8)<.75){trialLeave();return}renderer.render(trialScene,camera);}
+
 let prev=performance.now(),hudTick=0;
 function loop(now){
  requestAnimationFrame(loop);
  if(archiveFramePaused(document.hidden,archiveContextLost)){prev=now;return;}
  const frameMs=now-prev;const dt=Math.max(0,Math.min(.05,frameMs/1000));prev=now;if(archiveQualitySample(archiveQuality,frameMs))archiveApplyQuality();audioFrame(now/1000,$('panel').style.display!=='block'&&(Math.abs(jx)+Math.abs(jy)>.15||keysDown.KeyW||keysDown.KeyA||keysDown.KeyS||keysDown.KeyD),magnetRank()>0&&magnetCycleActive&&inventory.length<satchelLimit());
+ if(trialState.active){trialTick(dt);return;}
  const fairyReaction=animateFairy(now/1000);camera.rotation.set(pitch+fairyReaction.pitch,yaw+fairyReaction.yaw,fairyReaction.roll);
  if($('panel').style.display!=='block'){
   let x=jx+(keysDown.KeyD?1:0)-(keysDown.KeyA?1:0);
@@ -4116,6 +4159,7 @@ function loop(now){
   const nx=oldX+dx,nz=oldZ+dz;
   if(can(nx,oldZ))camera.position.x=nx;
   if(can(camera.position.x,nz))camera.position.z=nz;
+  if(!upperLevel&&!stairTravel&&!ladderTravel&&!fallingFromBalcony&&jumpOffset<.15&&trialCrossing({x:oldX,z:oldZ},camera.position)){trialEnter();if(trialState.active)return;}
   const stairSide=Math.abs(Math.abs(camera.position.x)-16.8)<1.85;
   const onStairs=stairSide&&camera.position.z>=STAIR_TOP&&camera.position.z<=STAIR_BOTTOM;
   // Ascend continuously along the steps, then walk across the bridge into the gallery.
