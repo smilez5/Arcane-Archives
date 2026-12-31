@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.31</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Arcane Archives v0.9.75.33</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b20;color:#fff2d7;font:13px system-ui;touch-action:auto}canvas{display:block}canvas:not(#mapCanvas){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important}button{background:#252052ed;border:1px solid #f1bf66;color:#fff1d0;border-radius:11px;padding:10px;font-weight:700;touch-action:manipulation}#top{position:fixed;top:env(safe-area-inset-top,5px);left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}#top>div{background:#151636e8;border:1px solid #8f7b59;border-radius:9px;padding:7px;max-width:72%}#stats{text-align:right;font-size:11px}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;color:#fbdc89;font-size:24px}#joy{position:fixed;left:18px;bottom:calc(40px + env(safe-area-inset-bottom));width:114px;height:114px;border:2px solid #ffffff50;border-radius:50%;background:#ffffff20;opacity:.35;touch-action:none}#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#e8d8f1a8}#buttons{position:fixed;right:9px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:7px;max-width:195px}#buttons button{padding:11px 5px}#act{grid-column:span 2;background:#9b4b8e}#hint{position:fixed;left:50%;top:64%;transform:translateX(-50%);max-width:75%;text-align:center;background:#1a1529c9;padding:6px 10px;border-radius:8px;pointer-events:none}#toast{position:fixed;left:50%;top:25%;transform:translateX(-50%);padding:10px;background:#211a48ef;border:1px solid #f1bf66;border-radius:10px;opacity:0;transition:opacity .2s;text-align:center;pointer-events:none;max-width:85%}#panel{display:none;position:fixed;inset:6% 5%;z-index:10;background:#11142cf7;border:1px solid #f1bf66;border-radius:14px;padding:14px;overflow:auto;box-shadow:0 0 0 100vmax #0009}#panel h2{margin:5px 0 12px}#panel button{margin:5px}#content{line-height:1.5}#content button{display:block;width:100%;text-align:left}#content .book{border-bottom:1px solid #77638b;padding:9px 2px}#mapCanvas{width:100%;height:auto;background:#141c3b;border-radius:9px;touch-action:auto}small{opacity:.75}.abilitySelect{padding:10px;border:1px solid #806c95;border-radius:9px}.abilitySelect input{width:100%;font-size:16px;padding:8px;background:#2d2240;color:#fff;border:1px solid #f1bf66;border-radius:6px}.mapTools{display:flex;gap:6px;margin:8px 0}.mapTools button{flex:1;padding:9px 3px;font-size:12px}#mapInfo{padding:10px;background:#20244c;border:1px solid #806c95;border-radius:9px;margin-top:9px;min-height:40px} @media(orientation:portrait){#joy{width:100px;height:100px;bottom:calc(90px + env(safe-area-inset-bottom));left:12px}#knob{left:30px;top:30px;width:36px;height:36px}#buttons{bottom:calc(82px + env(safe-area-inset-bottom));max-width:165px}#buttons button{font-size:11px;padding:9px 4px}#hint{top:60%;font-size:11px}#stats{font-size:10px}}@media(max-height:450px){#joy{bottom:12px}#buttons{bottom:10px}#hint{top:54%}}
 
 /* v0.9.62 thumb zones: menus above left joystick; action and jump on right */
@@ -291,7 +291,7 @@
 .adventure-summary{color:#a9d2cb;font-size:12px}
 @media(orientation:landscape) and (max-height:500px){#adventureHUD{font-size:10px;max-width:48vw}#adventureNotice{top:5%;max-width:35vw;font-size:11px}#adventurePulse{top:calc(50% + 14px)}}
 
-</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.31 · Living Archive</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div><div id="adventureHUD"></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">ADVENTURE</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="adventureNotice" hidden aria-live="polite"></div><div id="adventurePulse" hidden><span id="adventurePulseLabel">Wait for green</span><div class="track"><i id="adventurePulseCursor"></i></div></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
+</style></head><body><div id="top"><div><b>✧ Arcane Archives · v0.9.75.33 · Hidden Treasures</b><div id="objective">Loading the enchanted collection…</div><small id="carry">Satchel: 0 / 10</small><div id="npcQuestHUD" hidden></div><div id="adventureHUD"></div></div><div id="stats">📚 <span id="progress">0 / 12800</span><br>📖 Rows <span id="rows">0</span> / 400<br>✨ <span id="xp">0</span> XP · <span id="points">0</span> SP</div></div><div id="cross">+</div><div id="joy"><div id="knob"></div></div><div id="hint">Aim at a book or shelf</div><div id="buttons"><button id="inventory">SATCHEL</button><button id="map">MAP</button><button id="skills">MAGIC</button><button id="help">ADVENTURE</button><button id="act">PICK UP / PLACE</button></div><div id="toast"></div><div id="adventureNotice" hidden aria-live="polite"></div><div id="adventurePulse" hidden><span id="adventurePulseLabel">Wait for green</span><div class="track"><i id="adventurePulseCursor"></i></div></div><div id="npcBark" hidden aria-live="polite"></div><div id="panel"><button id="close">✕ Close</button><h2 id="panelTitle"></h2><div id="content"></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script type="module">
 const statusBox=document.createElement('div');
@@ -478,7 +478,7 @@ function npcHelpLine(id,ctx){
 }
 // END ARCHIVE NPC MEMORY
 
-const save=()=>{try{localStorage.setItem(storage,JSON.stringify({placed:[...placed],inventory,skill,xp,xpSpent,xpPerks,points,keys:[...keys],chests:[...chests],dropped,bookwormElapsed,bookwormTrips,npcSocial,adventure:adventureState}))}catch{toast('Save storage full; progress may not persist')}};
+const save=()=>{try{localStorage.setItem(storage,JSON.stringify({placed:[...placed],inventory,skill,xp,xpSpent,xpPerks,points,keys:[...keys],chests:[...chests],dropped,bookwormElapsed,bookwormTrips,npcSocial,adventure:adventureState,gardenDiscoveries:outdoorState?.found??saved.gardenDiscoveries??[]}))}catch{toast('Save storage full; progress may not persist')}};
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb9ca);scene.fog=new THREE.Fog(0x9bb9ca,65,135);const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.07,130),renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.17;renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);renderer.domElement.style.touchAction='none';renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';
 for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,e=>e.preventDefault(),{passive:false});
 const FIXED_FOV=72;
@@ -1652,7 +1652,7 @@ for(let i=0;i<96;i++){const k=(i*7919)%997;motePositions.push([-25+(k%101)/100*5
 const archiveMotes=instancedDecor(new THREE.SphereGeometry(.033,5,4),runeGlow,motePositions);
 archiveMotes.frustumCulled=false;
 const keyObjs=[];for(let k=0;k<6;k++){let x=-21+(k%3)*21,z=-18+Math.floor(k/3)*36,mesh=box(x,.28,z,.32,.18,.15,gold);mesh.rotation.z=.4;mesh.visible=!keys.has(k);keyObjs.push({mesh,x,z,k})}
-const chestObjs=[];for(let k=0;k<2;k++){let x=k?20:-20,z=-22,mesh=box(x,4.18,z,1,.75,.7,gold);mesh.visible=!chests.has(k);chestObjs.push({mesh,x,z,k})}
+const chestObjs=[]; // v0.9.75.33: both original treasure chests now live exclusively in Moonbloom Gardens.
 // The detailed oak staircase above is the only visible stair geometry.
 // BEGIN CONTROL RECOVERY v0.9.75.4
 let yaw=0,pitch=0,joyId=null,lookId=null,jx=0,jy=0,lookX=0,lookY=0;
@@ -1869,7 +1869,8 @@ function target(){
    blockDistance=hit.distance;break; // solid architecture wins
  }
  const npc=npcAimTarget(aimRay.ray,blockDistance);
- return adventureAim(aimRay.ray,Math.min(blockDistance,npc?.distance??4.5))||npc||chosen;
+ const limit=Math.min(blockDistance,npc?.distance??4.5),echo=adventureAim(aimRay.ray,limit),garden=gardenIndoorTarget(aimRay.ray,Math.min(limit,echo?.distance??4.5));
+ return garden||echo||npc||chosen;
 }
 let autoShelveNext=0;let lanternOn=false,oracleSeries=null,oracleUntil=0,spectralUntil=0,spectralNext=0,spectralCooldown=0,teleportCooldown=0,magnetTick=0,magnetCycleActive=inventory.length===0;
 const abilityClock=()=>performance.now()/1000;
@@ -1891,7 +1892,7 @@ function archiveCompletedRows(){
 }
 function archiveHudText(id,value){const node=$(id),text=String(value);if(node.textContent!==text)node.textContent=text;}
 const archiveCompassFacing=new THREE.Vector3();
-function updateHUD(){let count=placed.size;archiveHudText('progress',`${count} / ${TOTAL}`);archiveHudText('rows',archiveCompletedRows());archiveHudText('carry',`Satchel: ${inventory.length} / ${satchelLimit()}`);archiveHudText('xp',`${xpAvailable()} / ${xp} · Lv${levelNow()}`);archiveHudText('points',points);let objective=count===TOTAL?'The archive is restored!':'Restore the series · Spend XP in MAGIC';const compassTarget=compassShelf();if(compassTarget!==null){const sh=shelves[compassTarget],dist=Math.hypot(sh.x-camera.position.x,sh.z-camera.position.z),a=Math.atan2(sh.x-camera.position.x,-(sh.z-camera.position.z));const dx=sh.x-camera.position.x,dz=sh.z-camera.position.z;
+function updateHUD(){let count=placed.size;archiveHudText('progress',`${count} / ${TOTAL}`);archiveHudText('rows',archiveCompletedRows());archiveHudText('carry',`Satchel: ${inventory.length} / ${satchelLimit()} · Keys ${gardenKeyCount()}/6`);archiveHudText('xp',`${xpAvailable()} / ${xp} · Lv${levelNow()}`);archiveHudText('points',points);let objective=count===TOTAL?'The archive is restored!':'Restore the series · Spend XP in MAGIC';const compassTarget=compassShelf();if(compassTarget!==null){const sh=shelves[compassTarget],dist=Math.hypot(sh.x-camera.position.x,sh.z-camera.position.z),a=Math.atan2(sh.x-camera.position.x,-(sh.z-camera.position.z));const dx=sh.x-camera.position.x,dz=sh.z-camera.position.z;
 // Camera-relative bearing: straight ahead is up, independent of world north.
 const facing=archiveCompassFacing;camera.getWorldDirection(facing);
 const forwardX=facing.x,forwardZ=facing.z;
@@ -1901,7 +1902,7 @@ const floorDiff=sh.floor-floorNow();
 const arrival=dist<2.0&&floorDiff===0;
 const indicator=arrival?'✅':direction;
 const floorLabel=floorDiff>0?' · ↑ Upstairs':floorDiff<0?' · ↓ Downstairs':'';
-objective=`🧭 ${indicator} Shelf ${compassTarget+1} · ${dist.toFixed(1)}m${floorLabel}${arrival?' · Arrived!':''}`;}if(xpPerks.compass&&compassTarget===null)objective='🧭 Collect a book to find its shelf';archiveHudText('objective',objective);let t=$('panel').style.display==='block'?null:target();setAimHighlight(t);npcUpdateQuestHUD();npcBarkTick(t);adventureUpdateHUD(t);archiveHudText('hint',t?.type==='echo'?adventureAimHint():t?.type==='npc'?npcAimHint(t.id):t?.type==='book'?`📕 ${details(t.id)}`:t?.type==='shelf'?`📚 Shelf #${t.id+1} · ${t.id<SERIES?`${title(t.id*VOLUMES)} · ${genres[catalog[t.id*VOLUMES].genre]} · ${Array.from({length:VOLUMES},(_,v)=>placed.has(t.id*VOLUMES+v)?1:0).reduce((a,b)=>a+b,0)}/${VOLUMES} books`:'Reserve shelf · 0/0 books'}`:t?.type==='key'?'✨ Hidden key':t?.type==='chest'?`🎁 Chest ${t.id+1}: ${t.id===0?'Sprint (3 keys)':'Mega-jump (6 keys)'}`:'Aim at a book, shelf, or character');archiveHudText('act',t?.type==='echo'?adventureAction():t?.type==='npc'?'TALK':t?.type==='book'?'PICK UP':t?.type==='shelf'?'PLACE BOOK':t?.type==='key'?'TAKE KEY':t?.type==='chest'?'OPEN CHEST':'INTERACT')}
+objective=`🧭 ${indicator} Shelf ${compassTarget+1} · ${dist.toFixed(1)}m${floorLabel}${arrival?' · Arrived!':''}`;}if(xpPerks.compass&&compassTarget===null)objective='🧭 Collect a book to find its shelf';archiveHudText('objective',objective);let t=$('panel').style.display==='block'?null:target();setAimHighlight(t);npcUpdateQuestHUD();npcBarkTick(t);adventureUpdateHUD(t);archiveHudText('hint',t?.type==='gardenPortal'?'🌿 Moonbloom Gardens · Walk through to explore outside':t?.type==='echo'?adventureAimHint():t?.type==='npc'?npcAimHint(t.id):t?.type==='book'?`📕 ${details(t.id)}`:t?.type==='shelf'?`📚 Shelf #${t.id+1} · ${t.id<SERIES?`${title(t.id*VOLUMES)} · ${genres[catalog[t.id*VOLUMES].genre]} · ${Array.from({length:VOLUMES},(_,v)=>placed.has(t.id*VOLUMES+v)?1:0).reduce((a,b)=>a+b,0)}/${VOLUMES} books`:'Reserve shelf · 0/0 books'}`:t?.type==='key'?'✨ Hidden key':t?.type==='chest'?`🎁 Chest ${t.id+1}: ${t.id===0?'Sprint (3 keys)':'Mega-jump (6 keys)'}`:'Aim at a book, shelf, or character');archiveHudText('act',t?.type==='gardenPortal'?'ENTER GARDEN':t?.type==='echo'?adventureAction():t?.type==='npc'?'TALK':t?.type==='book'?'PICK UP':t?.type==='shelf'?'PLACE BOOK':t?.type==='key'?'TAKE KEY':t?.type==='chest'?'OPEN CHEST':'INTERACT')}
 // v0.9.26: reference-inspired fairy portrait with transparent background, embedded offline.
 // Uses a camera-facing character plane rather than blocky primitive anatomy.
 const fairyRoot=new THREE.Group();camera.add(fairyRoot);scene.add(camera);fairyRoot.visible=false;
@@ -2129,7 +2130,7 @@ function animateFairy(now){
 }
 function awardRow(){audioCue('complete');xp+=25;points+=1;toast('✨ Series complete! +25 XP · +1 skill point')}
 function placeBook(id,shelfId){if(shelfId>=SERIES||catalog[id].series!==shelfId){triggerFairy();return false}/* Any volume may be shelved in its matching series, regardless of order. */if(placed.has(id)){toast('That volume is already shelved.');return false}const sh=shelves[shelfId];placed.add(id);npcRecordShelved(id,shelfId);inventory.splice(inventory.indexOf(id),1);flyBook(id,'shelf',archivePlayerShelfOrigin(sh));const shelfCount=Array.from({length:VOLUMES},(_,v)=>placed.has(shelfId*VOLUMES+v)).filter(Boolean).length;const gainedXP=shelfCount*2+perkRank('fortune')*2;audioCue('shelf',shelfCount);xp+=gainedXP;if(shelfCount===VOLUMES){awardRow();toast(`Shelved ${name(id)} · 32/32 · +${gainedXP+25} XP · +1 SP · Series complete!`)}else toast(`Shelved ${name(id)} · ${shelfCount}/${VOLUMES} · +${gainedXP} XP`);save();return true}
-function interact(){if(trialState?.active)return;if(archiveContextLost||$('panel').style.display==='block')return;let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='echo'){adventureInteract();updateHUD();return;}if(t.type==='npc'){npcStartConversation(t.id);return;}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:t.obj.y,z:t.obj.z,turn:archiveLooseBookTurn(t.id,t.obj)});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done){refreshLoose();adventureBookBatch(t.id,done);}}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${keys.size}/6`)}else if(t.type==='chest'){if(keys.size<3+t.id*3){toast(`Need ${3+t.id*3} hidden keys to open this chest`);return}chests.add(t.id);t.obj.mesh.visible=false;save();toast(t.id===0?'Sprint unlocked! Movement speed increased.':'Mega-jump chest opened! Jump is now available.') }updateHUD()}
+function interact(){if(trialState?.active)return;if(archiveContextLost||$('panel').style.display==='block')return;if(outdoorState?.active){gardenInteract();return;}let t=target();if(!t){toast('Move closer and aim at an object');return}if(t.type==='gardenPortal'){gardenEnter();return;}if(t.type==='echo'){adventureInteract();updateHUD();return;}if(t.type==='npc'){npcStartConversation(t.id);return;}if(t.type==='book'){if(inventory.length>=satchelLimit()){toast('Satchel full');return}audioCue('pickup');flyBook(t.id,'pickup',{x:t.obj.x,y:t.obj.y,z:t.obj.z,turn:archiveLooseBookTurn(t.id,t.obj)});inventory.push(t.id);delete dropped[t.id];save();refreshLoose();toast(`Picked up ${name(t.id)}`)}else if(t.type==='shelf'){let match=inventory.filter(id=>catalog[id].series===t.id).sort((a,b)=>a-b);if(!match.length){if(inventory.length)triggerFairy();else toast('Your satchel is empty');return}let done=0;for(let id of match)if(placeBook(id,t.id))done++;if(done){refreshLoose();adventureBookBatch(t.id,done);}}else if(t.type==='key'){audioCue('key');keys.add(t.id);t.obj.mesh.visible=false;save();toast(`Hidden key found! ${gardenKeyCount()}/6 · The chests are in Moonbloom Gardens.`)}updateHUD()}
 $('act').onclick=interact;function panel(title,html){neutralizeArchiveInput();npcConversation=null;$('panel').classList?.remove('npc-panel');$('panelTitle').textContent=title;$('content').innerHTML=html;$('panel').style.display='block'}function close(){neutralizeArchiveInput();npcConversation=null;$('panel').classList?.remove('npc-panel');$('panel').style.display='none'}$('close').onclick=close;
 function dropBook(id){if(!inventory.includes(id))return;let forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw);let x=Math.max(-25.5,Math.min(25.5,camera.position.x+forwardX*1.4)),z=Math.max(-27.5,Math.min(27.5,camera.position.z+forwardZ*1.4));const safe=findSafeDrop(x,z,id);if(!safe){toast('No clear space to drop that book here');return}archiveCancelPickupFlight(id);dropped[id]=safe;inventory.splice(inventory.indexOf(id),1);active=0;save();refreshLoose();toast('Dropped '+name(id));openSatchel()}
 let satchelView='series';
@@ -2254,7 +2255,7 @@ function showSkills(tab=magicTab){magicTab=tab;
 let mapFloor=0,mapMode='progress';
 function mapXY(x,z){return [18+(x+27)/54*384,18+(z+27)/54*384]}
 function mapView(){
- panel('Enchanted Archive Atlas',`<div class="mapTools"><button id="mapF0">Ground floor</button><button id="mapF1">Upper floor</button></div><div class="mapTools"><button id="mapProgress">Progress</button><button id="mapBooks">Loose books</button></div><canvas id="mapCanvas" width="420" height="420"></canvas><div id="mapInfo">Tap a shelf to inspect its series and collection progress.</div><p><small>🟡 You · ◆ Expedition echo · 🟣 Stairs · 🟢 Complete · 🟠 Partial · 🔵 Empty · ◻ Reserve. Tap any shelf to see details. ${oracleSeries!==null&&abilityClock()<oracleUntil?'🟡 Oracle highlights missing volumes (both floors). ':''}${xpPerks.radar?'Book Radar active.':'Unlock Book Radar with XP to locate scattered books.'} ${xpPerks.compass?'Compass automatically follows the destination shelf of the first book displayed in your satchel.':'Unlock Waypoint Compass to track the first book in your satchel.'}</small></p>`);
+ panel('Enchanted Archive Atlas',`<div class="mapTools"><button id="mapF0">Ground floor</button><button id="mapF1">Upper floor</button></div><div class="mapTools"><button id="mapProgress">Progress</button><button id="mapBooks">Loose books</button></div><canvas id="mapCanvas" width="420" height="420"></canvas><div id="mapInfo">Tap a shelf to inspect its series and collection progress.</div><p><small>🟡 You · 🟢 Garden gateway · ◆ Expedition echo · 🟣 Stairs · 🟢 Complete · 🟠 Partial · 🔵 Empty · ◻ Reserve. Tap any shelf to see details. ${oracleSeries!==null&&abilityClock()<oracleUntil?'🟡 Oracle highlights missing volumes (both floors). ':''}${xpPerks.radar?'Book Radar active.':'Unlock Book Radar with XP to locate scattered books.'} ${xpPerks.compass?'Compass automatically follows the destination shelf of the first book displayed in your satchel.':'Unlock Waypoint Compass to track the first book in your satchel.'}</small></p>`);
  const ctx=$('mapCanvas').getContext('2d');ctx.fillStyle='#171525';ctx.fillRect(0,0,420,420);
  ctx.strokeStyle='#a78c5a';ctx.lineWidth=3;ctx.strokeRect(14,14,392,392);
  for(let n=0;n<=8;n++){ctx.strokeStyle='#514661';ctx.lineWidth=.6;let p=18+n*48;ctx.beginPath();ctx.moveTo(p,18);ctx.lineTo(p,402);ctx.moveTo(18,p);ctx.lineTo(402,p);ctx.stroke()}
@@ -2267,7 +2268,7 @@ function mapView(){
  const [x,z]=mapXY(sh.x,sh.z);ctx.fillStyle=n<0?'#7b7386':n===VOLUMES?'#61c98d':n>0?'#e2a45b':'#658db3';ctx.fillRect(x-7,z-4,14,8);
  if(compassShelf()===i){ctx.strokeStyle='#ffeb91';ctx.lineWidth=2;ctx.strokeRect(x-10,z-7,20,14)}
  }
- adventureMapMarker(ctx,mapFloor);
+ adventureMapMarker(ctx,mapFloor);gardenLibraryMap(ctx,mapFloor);
  if(mapFloor===floorNow()){let [x,z]=mapXY(camera.position.x,camera.position.z);ctx.fillStyle='#ffd45e';ctx.beginPath();ctx.arc(x,z,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff3b5';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,z);ctx.lineTo(x-Math.sin(yaw)*17,z-Math.cos(yaw)*17);ctx.stroke()}
  ctx.fillStyle='#eadcae';ctx.font='bold 14px system-ui';ctx.fillText(mapFloor?'UPPER FLOOR':'GROUND FLOOR',24,36);
  $('mapF0').onclick=()=>{mapFloor=0;mapView()};$('mapF1').onclick=()=>{mapFloor=1;mapView()};
@@ -2284,7 +2285,7 @@ function mapView(){
  };
 }
 $('map').onclick=()=>{mapFloor=floorNow();mapView()};
-$('help').onclick=()=>{panel('How to Play',`<p>A mischievous fairy scattered 12,800 books across this two-story archive. Restore all 400 thirty-two-volume series on 400 shelves.</p><p><b>Controls:</b> Left thumb joystick to move; right thumb drag to look. Both work simultaneously. Tap PICK UP or PLACE BOOK. Desktop: WASD + mouse drag + E, Space to jump. Mobile: tap JUMP to hop or vault the balcony railing.</p><p><b>Sorting:</b> Your starting satchel holds 10 books. Upgrades increase capacity. Each book has a genre, series and volume (1–32). Find its numbered shelf and place volumes in any order. A complete series earns a skill point.</p><p><b>Keys:</b> Find 6 keys. The upstairs first chest opens with 3 keys and unlocks sprint. The second opens with all 6 and awards mega-jump access (jump physics not yet implemented).</p><p><b>Shelf Sight:</b> Spend 1 skill point in MAGIC to reveal nearby shelf numbers above bookcases. Spend 2 more to extend visibility.</p><p><b>Dropping:</b> Open SATCHEL and tap DROP BOOK. Books remain on the floor and can be recovered.</p><p><b>Progress:</b> Saved on this browser/device. Your current location, books, upgrades and NPC quest progress are retained on this browser.</p><button id="npcJournalOpen">NPC Journal &amp; Quests</button><button id="graphicsOpen">Graphics settings</button><button id="restart">Reset all progress</button>`);const journalButton=$('npcJournalOpen');if(journalButton)journalButton.onclick=npcOpenJournal;const graphicsButton=$('graphicsOpen');if(graphicsButton)graphicsButton.onclick=archiveGraphicsPanel;const resetButton=$('content').querySelector('#restart');if(resetButton)resetButton.onclick=()=>{if(confirm('Erase all v0.7 progress?')){localStorage.removeItem(storage);localStorage.removeItem(poseStorage);location.reload()}}};
+$('help').onclick=()=>{panel('How to Play',`<p>A mischievous fairy scattered 12,800 books across this two-story archive. Restore all 400 thirty-two-volume series on 400 shelves.</p><p><b>Controls:</b> Left thumb joystick to move; right thumb drag to look. Both work simultaneously. Tap PICK UP or PLACE BOOK. Desktop: WASD + mouse drag + E, Space to jump. Mobile: tap JUMP to hop or vault the balcony railing.</p><p><b>Sorting:</b> Your starting satchel holds 10 books. Upgrades increase capacity. Each book has a genre, series and volume (1–32). Find its numbered shelf and place volumes in any order. A complete series earns a skill point.</p><p><b>Keys:</b> Find 6 keys. The two hidden chests are in Moonbloom Gardens. The first opens with 3 keys and unlocks sprint. The second opens with all 6 and unlocks a higher jump. Keys are not consumed.</p><p><b>Shelf Sight:</b> Spend 1 skill point in MAGIC to reveal nearby shelf numbers above bookcases. Spend 2 more to extend visibility.</p><p><b>Dropping:</b> Open SATCHEL and tap DROP BOOK. Books remain on the floor and can be recovered.</p><p><b>Progress:</b> Saved on this browser/device. Your current location, books, upgrades and NPC quest progress are retained on this browser.</p><button id="npcJournalOpen">NPC Journal &amp; Quests</button><button id="graphicsOpen">Graphics settings</button><button id="restart">Reset all progress</button>`);const journalButton=$('npcJournalOpen');if(journalButton)journalButton.onclick=npcOpenJournal;const graphicsButton=$('graphicsOpen');if(graphicsButton)graphicsButton.onclick=archiveGraphicsPanel;const resetButton=$('content').querySelector('#restart');if(resetButton)resetButton.onclick=()=>{if(confirm('Erase all v0.7 progress?')){localStorage.removeItem(storage);localStorage.removeItem(poseStorage);location.reload()}}};
 let stairTravel=false,upperLevel=false,ladderTravel=false,jumpVelocity=0,jumpOffset=0,jumpQueued=false,fallingFromBalcony=false;
 const jumpButton=document.createElement("button");jumpButton.id="jump";jumpButton.textContent="JUMP";jumpButton.style.cssText="position:fixed;right:12px;bottom:calc(235px + env(safe-area-inset-bottom));z-index:4;background:#66448c;border:1px solid #f1bf66;border-radius:28px;padding:14px 17px;touch-action:manipulation";document.body.appendChild(jumpButton);jumpButton.addEventListener("pointerdown",e=>{e.preventDefault();if(!inputBlocked())jumpQueued=true});window.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&!inputBlocked()&&!e.target?.matches?.('input,textarea,select,[contenteditable="true"]')){e.preventDefault();jumpQueued=true}});
 const GROUND_EYE=1.78,UPPER_EYE=GALLERY_TOP+1.78;
@@ -2348,6 +2349,7 @@ function addUnstuckButton(){
 addUnstuckButton();
 const poseStorage='arcane_archives_player_pose_v1';
 function storePlayerPose(){
+ if(typeof outdoorState!=='undefined'&&outdoorState?.active){const p=outdoorState.pose;try{localStorage.setItem(poseStorage,JSON.stringify({...p,upperLevel:false,stairTravel:false,stamp:Date.now()}))}catch{}return;}
  if(trialState?.active){const p=trialState.pose;try{localStorage.setItem(poseStorage,JSON.stringify({...p,upperLevel:false,stairTravel:false,stamp:Date.now()}))}catch{}return;}
  try{localStorage.setItem(poseStorage,JSON.stringify({x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw,pitch,upperLevel,stairTravel,stamp:Date.now()}))}catch(e){}
 }
@@ -5069,6 +5071,374 @@ function trialTick(){// The puzzle uses its own responsive DOM board, independen
 }
 // END ARCANE MATCH PORTAL
 
+// BEGIN MOONBLOOM GARDENS
+const GARDEN_PORTAL={x:0,z:23.2,half:1.03,returnZ:20.4};
+const GARDEN_OUTSIDE={x:0,z:29,spawnZ:25.8,limit:32};
+const GARDEN_SITES=[
+ {name:'Whispering Grove',x:-19,z:6,color:0x8debba},
+ {name:'Sunstone Ruins',x:19,z:1,color:0xffcb80},
+ {name:'Moonbloom Orchard',x:-12,z:-23,color:0xcfb5ff},
+ {name:'Starlit Arbor',x:18,z:-21,color:0x83defc}
+];
+function gardenProgress(raw){return Array.isArray(raw)?[...new Set(raw.filter(n=>Number.isInteger(n)&&n>=0&&n<GARDEN_SITES.length))].sort((a,b)=>a-b):[];}
+var outdoorState={active:false,pose:null,world:null,time:0,hud:0,found:gardenProgress(saved.gardenDiscoveries),buttons:null,jump:0,velocity:0};
+function gardenCross(a,b,z,half=1.03){
+ const dz=b.z-a.z;if(!Number.isFinite(dz)||Math.abs(dz)<1e-8)return false;
+ const k=(z-a.z)/dz;return k>0&&k<=1&&Math.abs(a.x+(b.x-a.x)*k)<half;
+}
+function gardenPortalRay(ray,z,maxDistance=4.5){
+ if(Math.abs(ray.direction.z)<1e-8)return null;
+ const d=(z-ray.origin.z)/ray.direction.z;
+ if(d<.15||d>maxDistance)return null;
+ const x=ray.origin.x+ray.direction.x*d,y=ray.origin.y+ray.direction.y*d;
+ return Math.abs(x)<1.08&&y>.12&&y<3.39&&((y<=2.34)||x*x+(y-2.34)**2<1.10**2)?d:null;
+}
+function gardenDoorBlocks(x,z,plane){
+ return Math.abs(z-plane)<.48&&Math.abs(Math.abs(x)-1.35)<.48;
+}
+function gardenIndoorTarget(ray,distance){
+ if(floorNow()!==0)return null;
+ const d=gardenPortalRay(ray,GARDEN_PORTAL.z,distance-.025);
+ return d===null?null:{type:'gardenPortal',distance:d,id:'garden'};
+}
+function gardenRng(seed){return()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+function gardenMat(color,extra={}){return new THREE.MeshStandardMaterial({color,roughness:.87,...extra});}
+function gardenMesh(group,geometry,material,x=0,y=0,z=0){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);group.add(m);return m;}
+function gardenBox(group,material,x,y,z,w,h,d){return gardenMesh(group,new THREE.BoxGeometry(w,h,d),material,x,y,z);}
+function gardenRing(group,material,x,y,z,inner,outer){const m=gardenMesh(group,new THREE.RingGeometry(inner,outer,80),material,x,y,z);m.rotation.x=-Math.PI/2;return m;}
+function gardenPlaque(text){
+ const c=document.createElement('canvas');c.width=512;c.height=112;const q=c.getContext('2d');
+ q.fillStyle='#163a32';q.fillRect(0,0,512,112);q.strokeStyle='#b9a46d';q.lineWidth=6;q.strokeRect(8,8,496,96);q.fillStyle='#fff1ce';q.font='bold 43px Georgia';q.textAlign='center';q.textBaseline='middle';q.fillText(text,256,57);
+ const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
+ return new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide});
+}
+function gardenGate(parent,x,z,label){
+ const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);
+ const stone=gardenMat(0x6e8072),dark=gardenMat(0x293d39),brass=gardenMat(0xc9ab71,{metalness:.55,roughness:.4}),light=new THREE.MeshBasicMaterial({color:0x91ffd1});
+ for(const sign of [-1,1]){
+  const px=sign*1.35;
+  gardenBox(g,dark,px,.16,0,.69,.32,.75);
+  gardenBox(g,stone,px,1.31,0,.45,2.22,.48);
+  for(let i=0;i<5;i++)gardenBox(g,dark,px,.43+i*.44,0,.47,.045,.50);
+  gardenBox(g,brass,px,.37,0,.58,.09,.62);gardenBox(g,brass,px,2.36,0,.58,.12,.60);
+  const crystal=gardenMesh(g,new THREE.OctahedronGeometry(.14),light,px,1.69,-.28);crystal.scale.y=1.7;
+  gardenMesh(g,new THREE.OctahedronGeometry(.14),light,px,1.69,.28).scale.y=1.7;
+ }
+ gardenMesh(g,new THREE.TorusGeometry(1.35,.24,12,52,Math.PI),stone,0,2.34,0);
+ for(const za of [-.16,.16])gardenMesh(g,new THREE.TorusGeometry(1.35,.067,10,52,Math.PI),brass,0,2.34,za);
+ for(let i=0;i<=12;i++){const a=Math.PI*i/12;const jewel=gardenMesh(g,new THREE.OctahedronGeometry(.064),light,Math.cos(a)*1.35,2.34+Math.sin(a)*1.35,-.25);jewel.rotation.z=a;}
+ const aperture=new THREE.Shape();aperture.moveTo(-1.10,.12);aperture.lineTo(1.10,.12);aperture.lineTo(1.10,2.34);aperture.absarc(0,2.34,1.10,0,Math.PI,false);aperture.lineTo(-1.10,.12);
+ const energy=new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},side:THREE.DoubleSide,vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 vP;uniform float uTime;void main(){vec2 p=vec2(vP.x,(vP.y-1.6)*.65);float f=atan(p.y,p.x);float r=length(p);float bands=.5+.5*sin(12.*r-1.7*uTime+2.8*sin(f*4.+uTime*.6));float mist=.5+.5*sin(p.x*8.+p.y*5.+uTime*1.5);float glow=pow(max(0.,1.-r*.7),2.);vec3 c=mix(vec3(.025,.15,.13),vec3(.19,.71,.45),bands*.53+mist*.18);c+=vec3(.19,.45,.26)*glow;gl_FragColor=vec4(c,1.);}`});
+ const field=gardenMesh(g,new THREE.ShapeGeometry(aperture,36),energy);field.position.z=.005;
+ const plaque=gardenPlaque(label);
+ for(const sign of [-1,1]){let m=gardenMesh(g,new THREE.PlaneGeometry(2.22,.49),plaque,0,3.96,sign*.25);if(sign===-1)m.rotation.y=Math.PI;}
+ gardenRing(g,new THREE.MeshBasicMaterial({color:0x8be6bc,transparent:true,opacity:.65,side:THREE.DoubleSide,depthWrite:false}),0,.027,0,1.49,1.54);
+ return {group:g,energy};
+}
+const gardenLibraryGate=gardenGate(scene,GARDEN_PORTAL.x,GARDEN_PORTAL.z,'MOONBLOOM GARDENS');
+function gardenFloorTexture(){
+ const rng=gardenRng(481),c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');
+ q.fillStyle='#718c4c';q.fillRect(0,0,256,256);
+ for(let i=0;i<12000;i++){const v=rng();q.fillStyle=v<.33?'#5c793e':v<.66?'#839957':'#93a061';q.globalAlpha=.17+rng()*.38;const x=rng()*256,y=rng()*256;q.fillRect(x,y,1+rng()*4,1+rng()*3);}
+ q.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(34,34);return t;
+}
+function gardenPathDistance(x,z){
+ const r=Math.hypot(x,z);
+ // Main axial walks connect to a circular route around the central fountain.
+ return Math.min(Math.abs(r-7.3),Math.abs(x),Math.abs(z),Math.abs(x+12)*.96+Math.max(0,z+9),Math.abs(x-18)*.96+Math.max(0,z+8));
+}
+function gardenWalkable(x,z,blocks=[]){
+ if(!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>GARDEN_OUTSIDE.limit||Math.abs(z)>GARDEN_OUTSIDE.limit||gardenDoorBlocks(x,z,GARDEN_OUTSIDE.z))return false;
+ return !blocks.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+.34);
+}
+function gardenBatchStatic(world){
+ // Merge immobile, single-material geometry to keep outdoor draw calls low on phones.
+ const batches=new Map(),v=new THREE.Vector3(),n=new THREE.Vector3(),normalMatrix=new THREE.Matrix3();
+ for(const m of world.children){if(!m.isMesh||m.isInstancedMesh||m.material.isShaderMaterial||Array.isArray(m.material))continue;const geo=m.geometry;if(!geo.attributes.position||!geo.attributes.normal||!geo.attributes.uv)continue;
+ const list=batches.get(m.material)||[];list.push(m);batches.set(m.material,list);}
+ for(const [mat,list] of batches){if(list.length<3)continue;
+  let total=0;for(const m of list)total+=m.geometry.index?.count??m.geometry.attributes.position.count;
+  const pos=new Float32Array(total*3),norm=new Float32Array(total*3),uv=new Float32Array(total*2);let offset=0;
+  for(const m of list){m.updateMatrix();normalMatrix.getNormalMatrix(m.matrix);const geo=m.geometry,index=geo.index,attrs=geo.attributes,count=index?.count??attrs.position.count;
+   for(let i=0;i<count;i++){const k=index?index.getX(i):i;v.fromBufferAttribute(attrs.position,k).applyMatrix4(m.matrix);n.fromBufferAttribute(attrs.normal,k).applyMatrix3(normalMatrix).normalize();pos.set([v.x,v.y,v.z],offset*3);norm.set([n.x,n.y,n.z],offset*3);uv.set([attrs.uv.getX(k),attrs.uv.getY(k)],offset*2);offset++;}
+   world.remove(m);m.geometry.dispose();
+  }
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(norm,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.computeBoundingSphere();world.add(new THREE.Mesh(geo,mat));
+ }
+}
+// BEGIN GARDEN HIDDEN TREASURES
+const GARDEN_CHESTS=[
+ {id:0,x:-25,z:-15,need:3,title:'Windrunner Chest',reward:'Sprint unlocked! Movement speed increased.',yaw:Math.PI/2,wood:0x59351d,metal:0xc6a56c},
+ {id:1,x:25,z:17,need:6,title:'Skybound Chest',reward:'Mega-jump unlocked! Jump higher in the archive and gardens.',yaw:-Math.PI/2,wood:0x343746,metal:0xa8b3cb}
+];
+function gardenKeyCount(){let count=0;for(let i=0;i<6;i++)if(keys.has(i))count++;return count;}
+function gardenChestCount(){return GARDEN_CHESTS.filter(p=>chests.has(p.id)).length;}
+function gardenJumpLaunch(){return chests.has(1)?7.2:5.2;}
+function gardenChestBuild(world,p,stone,blocks){
+ const root=new THREE.Group();root.position.set(p.x,.02,p.z);root.rotation.y=p.yaw;world.add(root);
+ const wood=gardenMat(p.wood,{roughness:.72}),dark=gardenMat(0x241a17),metal=gardenMat(p.metal,{metalness:.66,roughness:.35}),lining=gardenMat(p.id===0?0x374d47:0x3e3553,{roughness:.99});
+ // Hollow timber body with metallic rim and reinforced corner plates.
+ gardenBox(root,wood,0,.08,0,1.19,.16,.78);
+ for(const sign of [-1,1]){
+  gardenBox(root,wood,0,.31,sign*.34,1.19,.46,.11);
+  gardenBox(root,wood,sign*.55,.31,0,.10,.46,.74);
+  gardenBox(root,metal,sign*.54,.32,-.396,.11,.49,.045);
+ }
+ gardenBox(root,lining,0,.18,0,1.02,.045,.61);
+ gardenBox(root,metal,0,.52,-.35,1.24,.055,.085);
+ gardenBox(root,metal,0,.52,.35,1.24,.055,.085);
+ for(const sign of [-1,1])gardenBox(root,metal,sign*.55,.52,0,.11,.055,.77);
+ // Barrel-top hinged lid; a front lock remains attached to the base.
+ const hinge=new THREE.Group();hinge.position.set(0,.56,.37);root.add(hinge);
+ const lidshape=new THREE.Shape();lidshape.moveTo(-.39,0);lidshape.lineTo(.39,0);lidshape.bezierCurveTo(.39,.38,-.39,.38,-.39,0);
+ const lid=gardenMesh(hinge,new THREE.ExtrudeGeometry(lidshape,{depth:1.20,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:2,curveSegments:12}),wood,-.60,0,-.37);
+ lid.rotation.y=Math.PI/2;
+ for(const x of [-.38,.38]){
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(x,.018,-.76),new THREE.Vector3(x,.21,-.64),new THREE.Vector3(x,.286,-.37),new THREE.Vector3(x,.21,-.10),new THREE.Vector3(x,.018,.015)]);
+  gardenMesh(hinge,new THREE.TubeGeometry(curve,18,.037,6,false),metal);
+ }
+ gardenBox(root,metal,0,.42,-.42,.22,.25,.075);
+ gardenMesh(root,new THREE.CylinderGeometry(.050,.050,.019,12),dark,0,.45,-.468).rotation.x=Math.PI/2;
+ gardenBox(root,dark,0,.395,-.471,.046,.075,.022);
+ for(const sign of [-1,1])gardenMesh(root,new THREE.TorusGeometry(.11,.027,8,18),metal,sign*.604,.29,0).rotation.y=Math.PI/2;
+ const seal=gardenMesh(root,new THREE.OctahedronGeometry(.069),new THREE.MeshStandardMaterial({color:p.id===0?0xe1b45d:0x999cfa,roughness:.28,metalness:.3}),0,.67,-.408);seal.scale.z=.4;
+ const opened=chests.has(p.id);hinge.rotation.x=opened?1.93:0;seal.visible=!opened;
+ // The stone and foliage hide the chest from the main walk without blocking every approach.
+ const rng=gardenRng(481+p.id*18),shrub=gardenMat(0x426b41),moss=gardenMat(0x648653);
+ const shelter=[[-1.65,-1.15],[1.60,1.25],[-1.90,1.35]];
+ for(let i=0;i<shelter.length;i++){
+  const [dx,dz]=shelter[i],x=p.x+dx,z=p.z+dz;
+  const rock=gardenMesh(world,new THREE.IcosahedronGeometry(1,1),i===1?moss:stone,x,.34,z);rock.scale.set(.65,.38+rng()*.38,.57);rock.rotation.y=rng()*Math.PI;
+  const leaves=gardenMesh(world,new THREE.IcosahedronGeometry(1,1),shrub,x+.25,.66,z+.16);leaves.scale.set(.84,.55,.74);blocks.push({x,z,r:.58});
+ }
+ const block={x:p.x,z:p.z,r:.73};blocks.push(block);gardenBatchStatic(root);
+ return {id:p.id,root,hinge,seal,block,open:opened?1:0};
+}
+function gardenChestRayClear(ray,distance,exclude){
+ // Test the approach segment against solid rocks, trunks, pillars, pool and other chests.
+ const x=ray.origin.x,z=ray.origin.z,dx=ray.direction.x*distance,dz=ray.direction.z*distance,den=dx*dx+dz*dz;
+ if(den<1e-9)return true;
+ for(const b of outdoorState.world.blocks){
+  if(b===exclude)continue;
+  const u=Math.max(0,Math.min(1,((b.x-x)*dx+(b.z-z)*dz)/den));
+  if(Math.hypot(x+u*dx-b.x,z+u*dz-b.z)<b.r)return false;
+ }
+ return true;
+}
+function gardenChestClaim(id){
+ const p=GARDEN_CHESTS[id];
+ if(!p||!outdoorState.active)return false;
+ if(chests.has(id)){toast(p.title+' · Already opened');return false;}
+ const have=gardenKeyCount();if(have<p.need){toast(p.title+' · '+have+'/'+p.need+' keys — find more hidden keys inside the library.');return false;}
+ chests.add(id);save();audioCue('complete');toast(p.reward);return true;
+}
+// END GARDEN HIDDEN TREASURES
+
+function gardenBuildWorld(){
+ const world=new THREE.Scene();world.background=new THREE.Color(0xb4cfc5);world.fog=new THREE.FogExp2(0xb5cec5,.015);
+ const rng=gardenRng(129047),blocks=[],flowers=[],relics=[];
+ const stone=gardenMat(0xa3a394),stonesDark=gardenMat(0x687a73),brass=gardenMat(0xb6a66d,{metalness:.44,roughness:.5});
+ world.add(new THREE.HemisphereLight(0xfff3db,0x596841,2.1));
+ const sun=new THREE.DirectionalLight(0xffe3ad,2.0);sun.position.set(-24,38,13);world.add(sun);
+ const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{},vertexShader:'varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 vDir;void main(){vec3 d=normalize(vDir);float h=max(0.,d.y);vec3 c=mix(vec3(.73,.84,.76),vec3(.34,.60,.76),pow(h,.55));float s=max(0.,dot(d,normalize(vec3(-.6,.74,.21))));c+=vec3(.55,.39,.12)*pow(s,36.);c+=vec3(1.,.78,.38)*pow(s,680.);gl_FragColor=vec4(c,1.);}`});
+ const sky=gardenMesh(world,new THREE.SphereGeometry(105,32,20),skyMat);sky.renderOrder=-100;
+ const ground=gardenMesh(world,new THREE.PlaneGeometry(156,156,1,1),gardenMat(0xffffff,{map:gardenFloorTexture()}),0,-.035,0);ground.rotation.x=-Math.PI/2;
+ const hillmat=gardenMat(0x7f976d);
+ for(let i=0;i<22;i++){const a=i/22*Math.PI*2,rad=54+rng()*16;const hill=gardenMesh(world,new THREE.SphereGeometry(1,18,9),hillmat,Math.cos(a)*rad,-3.5,Math.sin(a)*rad);hill.scale.set(13+rng()*6,6+rng()*14,11+rng()*6);}
+ // Instanced stones form textured continuous paths with small irregular edges.
+ const pathstones=[];for(let x=-31;x<=31;x+=1.12)for(let z=-31;z<=31;z+=.82){
+  const d=gardenPathDistance(x,z),r=Math.hypot(x,z);
+  if(d>1.45||r<4.65||z>30&&Math.abs(x)>2)continue;
+  pathstones.push([x+(rng()-.5)*.16,.025,z+(rng()-.5)*.15,.96+rng()*.12,.68+rng()*.17,(rng()-.5)*.15]);
+ }
+ const dummy=new THREE.Object3D(),inst=(geo,mat,items,apply)=>{const m=new THREE.InstancedMesh(geo,mat,items.length);for(let i=0;i<items.length;i++){apply(dummy,items[i],i);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);}m.instanceMatrix.needsUpdate=true;world.add(m);return m;};
+ inst(new THREE.BoxGeometry(1,.10,1),gardenMat(0xbdb8a2),pathstones,(o,p)=>{o.position.set(p[0],p[1],p[2]);o.scale.set(p[3],1,p[4]);o.rotation.set(0,p[5],0);});
+ const gate=gardenGate(world,0,GARDEN_OUTSIDE.z,'ARCANE ARCHIVES');
+ // The garden faces the library's exterior, with an arched clerestory and vaulted roof silhouette.
+ const wall=gardenMat(0xaca997),windowMat=gardenMat(0x426b74,{roughness:.36,metalness:.35,emissive:0x294d62,emissiveIntensity:.22}),wood=gardenMat(0x5d544c),roof=gardenMat(0x536b68,{metalness:.18,roughness:.66});
+ gardenBox(world,wall,0,5.0,41,29,10,7.5);
+ gardenBox(world,stonesDark,0,.42,37.18,29.6,.84,.44);gardenBox(world,stone,0,5.20,37.18,29.6,.23,.48);gardenBox(world,stone,0,9.77,37.14,29.8,.35,.62);
+ for(const x of [-14,-9.4,-4.7,4.7,9.4,14]){
+  gardenBox(world,stone,x,4.55,37.08,.60,8.7,.94);
+  gardenBox(world,stonesDark,x,.64,37.0,.95,1.28,1.08);
+  gardenBox(world,brass,x,8.9,37.0,.81,.15,.85);
+ }
+ function archWindow(x,y,w,h){const a=new THREE.Shape(),r=w/2;a.moveTo(-r,0);a.lineTo(r,0);a.lineTo(r,h-r);a.absarc(0,h-r,r,0,Math.PI,false);a.lineTo(-r,0);
+  const win=gardenMesh(world,new THREE.ShapeGeometry(a,20),windowMat,x,y,37.15);win.rotation.y=Math.PI;
+  gardenMesh(world,new THREE.TorusGeometry(r,.09,8,24,Math.PI),brass,x,y+h-r,37.08);
+  for(const sign of [-1,1])gardenBox(world,wood,x+sign*r,y+(h-r)/2,37.08,.14,h-r,.10);
+  gardenBox(world,brass,x,y+.08,37.07,w+.17,.13,.13);
+  gardenBox(world,brass,x,y+(h-r)/2,37.05,.055,h-r,.12);
+  gardenBox(world,brass,x,y+(h-r)*.68,37.04,w,.045,.12);
+ }
+ for(const x of [-12,-7.05,7.05,12]){archWindow(x,1.17,2.3,3.47);archWindow(x,5.66,2.55,3.48);}
+ archWindow(0,1.04,3.7,4.25);archWindow(0,5.61,3.4,3.5);
+ const roofShape=new THREE.Shape();roofShape.moveTo(-15,0);roofShape.quadraticCurveTo(0,8.4,15,0);roofShape.lineTo(15,-.28);roofShape.quadraticCurveTo(0,8.12,-15,-.28);roofShape.closePath();
+ const roofMesh=gardenMesh(world,new THREE.ExtrudeGeometry(roofShape,{depth:8.5,bevelEnabled:false,curveSegments:24}),roof,0,9.95,36.75);
+ for(const z of [36.68,39.58,42.48,45.18]){const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-15,9.95,z),new THREE.Vector3(0,18.35,z),new THREE.Vector3(15,9.95,z));gardenMesh(world,new THREE.TubeGeometry(curve,36,.06,6,false),brass);}
+
+ // Moonwell: stone coping, water, a central statue-like spire and luminous rings.
+ const pool=gardenMesh(world,new THREE.CylinderGeometry(4.15,4.38,.48,64),stonesDark,0,.24,0);
+ gardenMesh(world,new THREE.CylinderGeometry(4.28,4.28,.17,64),stone,0,.5,0);
+ const waterMat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 vP;uniform float uTime;void main(){float r=length(vP);float w=.5+.5*sin(r*17.-uTime*2.4+sin(vP.x*4.+uTime)*.5);float v=.5+.5*sin(vP.x*8.+vP.y*11.+uTime);vec3 c=mix(vec3(.075,.38,.37),vec3(.35,.78,.65),w*.35+v*.12);gl_FragColor=vec4(c,1.);}`});
+ const water=gardenMesh(world,new THREE.CircleGeometry(3.90,64),waterMat,0,.61,0);water.rotation.x=-Math.PI/2;
+ gardenRing(world,brass,0,.64,0,3.90,4.05);
+ gardenMesh(world,new THREE.CylinderGeometry(.72,.99,.48,12),stone,0,.85,0);
+ gardenMesh(world,new THREE.CylinderGeometry(.34,.57,1.43,12),stone,0,1.73,0);
+ gardenMesh(world,new THREE.OctahedronGeometry(.62),new THREE.MeshStandardMaterial({color:0xb0fce0,emissive:0x47b2a1,emissiveIntensity:.65,roughness:.25}),0,2.75,0).scale.y=1.5;
+ blocks.push({x:0,z:0,r:4.38});
+ // Sunstone ruins and the starlit arbor, stone columns with capitals and broken lintels.
+ for(const [cx,cz] of [[19,1],[18,-21]]){
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+   const x=cx+sx*2.5,z=cz+sz*2.3,h=sz===1?3.05:2.35;
+   gardenBox(world,stonesDark,x,.16,z,.82,.32,.82);
+   gardenMesh(world,new THREE.CylinderGeometry(.29,.38,h,12),stone,x,.32+h/2,z);
+   gardenBox(world,brass,x,h+.38,z,.71,.15,.71);blocks.push({x,z,r:.55});
+  }
+  gardenBox(world,stone,cx,3.55,cz+2.3,5.65,.43,.61);
+  gardenRing(world,brass,cx,.08,cz,.95,1.03);
+ }
+ // Layered foliage with instanced crowns and trunks, separated from paths and discoveries.
+ const trees=[];const reserved=[...GARDEN_SITES.map(p=>({x:p.x,z:p.z,r:4})),...GARDEN_CHESTS.map(p=>({x:p.x,z:p.z,r:3.6}))];
+ const clearTree=(x,z)=>!(z>29&&Math.abs(x)<17)&&gardenPathDistance(x,z)>2.9&&Math.hypot(x,z)>10&&Math.hypot(x,z-29)>5.2&&!reserved.some(p=>Math.hypot(x-p.x,z-p.z)<p.r)&&!blocks.some(p=>Math.hypot(x-p.x,z-p.z)<p.r+1)&&!trees.some(p=>Math.hypot(x-p.x,z-p.z)<3.1);
+ for(let tries=0;tries<1900&&trees.length<110;tries++){const x=(rng()-.5)*72,z=(rng()-.5)*72;if(!clearTree(x,z))continue;const h=2.7+rng()*3.5,r=1.35+rng()*1.1;trees.push({x,z,h,r,angle:rng()*6.28,ton:Math.floor(rng()*3)});if(Math.abs(x)<32.8&&Math.abs(z)<32.8)blocks.push({x,z,r:.44});}
+ for(let i=0;i<40;i++){const a=i/40*Math.PI*2+(.5-rng())*.1,r=39+rng()*9;trees.push({x:Math.cos(a)*r,z:Math.sin(a)*r,h:3+rng()*4,r:1.7+rng()*1.4,angle:rng()*6.28,ton:i%3});}
+ inst(new THREE.CylinderGeometry(.17,.37,1,8),gardenMat(0x6c4e34),trees,(o,p)=>{o.position.set(p.x,p.h*.49,p.z);o.scale.set(1,p.h,1);o.rotation.set(0,p.angle,0);});
+ const crownGeo=new THREE.IcosahedronGeometry(1,2),leafColors=[0x5b884e,0x78964e,0x527a5e];
+ for(let c=0;c<3;c++){const items=[];trees.filter(p=>p.ton===c).forEach(p=>{for(let j=0;j<5;j++){const a=p.angle+j*2.4;items.push([p.x+Math.cos(a)*p.r*.50,p.h+(j===0?1.10:.28+j*.18),p.z+Math.sin(a)*p.r*.50,p.r*(j===0?1.13:.82),p.r*(j===0?1.46:.98),a]);}});inst(crownGeo,gardenMat(leafColors[c]),items,(o,p)=>{o.position.set(p[0],p[1],p[2]);o.scale.set(p[3],p[4],p[3]);o.rotation.set(0,p[5],.13);});}
+ // Natural grass tufts, flower drifts in soft lilac and white, and lanterns beside main walks.
+ const tufts=[],blooms=[[],[],[]];for(let i=0;i<3800;i++){const x=(rng()-.5)*64,z=(rng()-.5)*64;if(gardenPathDistance(x,z)<1.9||Math.hypot(x,z)<5||Math.hypot(x,z-29)<2.4||reserved.some(p=>Math.hypot(x-p.x,z-p.z)<1.1))continue;const h=.15+rng()*.32;tufts.push([x,h,z,rng()*6.28]);if(rng()<.16){const type=Math.floor(rng()*3);blooms[type].push([x,h+.04,z,.063+rng()*.044,rng()*6.28]);}}
+ const tuft=new THREE.BufferGeometry();tuft.setAttribute('position',new THREE.Float32BufferAttribute([-.12,0,0,.12,0,0,-.04,1,0,0,0,-.12,0,0,.12,.05,1,.02,-.08,0,-.08,.08,0,.08,.07,.72,.04],3));tuft.computeVertexNormals();
+ inst(tuft,gardenMat(0x617d3f,{side:THREE.DoubleSide}),tufts,(o,p)=>{o.position.set(p[0],0,p[2]);o.scale.set(1,p[1],1);o.rotation.set(0,p[3],0);});
+ for(let i=0;i<3;i++){const petal=[];blooms[i].forEach(p=>{for(let j=0;j<5;j++){const a=p[4]+j*2*Math.PI/5;petal.push([p[0]+Math.cos(a)*p[3],p[1],p[2]+Math.sin(a)*p[3],p[3],a]);}});inst(new THREE.SphereGeometry(1,6,4),gardenMat([0xc8b0db,0xe8dfb8,0xe5a8bd][i]),petal,(o,p)=>{o.position.set(p[0],p[1],p[2]);o.scale.set(p[3],p[3]*.35,p[3]*.66);o.rotation.set(0,-p[4],0);});}
+ const lampMat=new THREE.MeshBasicMaterial({color:0xffe4a7});
+ for(const [x,z] of [[-2.5,16],[2.5,16],[-2.5,26],[2.5,26],[-10,-2.5],[10,2.5],[2.5,-16],[-2.5,-16]]){gardenMesh(world,new THREE.CylinderGeometry(.075,.14,1.48,8),stonesDark,x,.74,z);gardenMesh(world,new THREE.OctahedronGeometry(.22),lampMat,x,1.57,z);gardenMesh(world,new THREE.ConeGeometry(.24,.20,8),brass,x,1.84,z);blocks.push({x,z,r:.29});}
+ // A perimeter wall of foliage and a soft fog horizon communicate the playable bounds.
+ const border=[];for(let i=0;i<=32;i++){const k=-32+i*2;for(const p of [[k,-33],[-33,k],[33,k],[k,33]])border.push([p[0],p[1],1.10+rng()*.45]);}
+ inst(new THREE.IcosahedronGeometry(1,1),gardenMat(0x50794e),border,(o,p)=>{o.position.set(p[0],.80,p[1]);o.scale.set(1.45,p[2],1.45);o.rotation.set(0,p[0]*.1+p[1]*.1,0);});
+ for(let i=0;i<GARDEN_SITES.length;i++){
+  const p=GARDEN_SITES[i],g=new THREE.Group();g.position.set(p.x,0,p.z);world.add(g);
+  const pedestal=gardenMesh(g,new THREE.CylinderGeometry(.50,.78,.47,8),stone,0,.235,0);gardenRing(g,brass,0,.475,0,.36,.46);
+  const gemMat=new THREE.MeshBasicMaterial({color:p.color}),gem=gardenMesh(g,new THREE.OctahedronGeometry(.31),gemMat,0,1.55,0);gem.scale.y=1.5;
+  const orbit=gardenMesh(g,new THREE.TorusGeometry(.65,.025,8,40),gemMat,0,1.55,0);const orbit2=gardenMesh(g,new THREE.TorusGeometry(.8,.016,6,36),gemMat,0,1.55,0);orbit2.rotation.x=1.1;
+  relics.push({g,gem,orbit,orbit2,id:i});blocks.push({x:p.x,z:p.z,r:.54});
+ }
+ const treasure=GARDEN_CHESTS.map(p=>gardenChestBuild(world,p,stone,blocks));
+ gardenBatchStatic(world);
+ return {scene:world,sky,gate,waterMat,blocks,relics,treasure};
+}
+function gardenNearest(){
+ let best=null;for(let i=0;i<GARDEN_SITES.length;i++){if(outdoorState.found.includes(i))continue;const q=GARDEN_SITES[i],d=Math.hypot(camera.position.x-q.x,camera.position.z-q.z);if(!best||d<best.d)best={...q,id:i,d};}return best;
+}
+function gardenOutdoorTarget(){
+ camera.updateMatrixWorld();aimRay.setFromCamera(aimCenter,camera);const ray=aimRay.ray;
+ const door=gardenPortalRay(ray,GARDEN_OUTSIDE.z,4.5);let best=door===null?null:{type:'return',distance:door};
+ for(const e of outdoorState.world.relics){if(outdoorState.found.includes(e.id))continue;const center=e.g.position.clone().add(e.gem.position);
+  const d=npcRaySphere(ray.origin,ray.direction,center,.59);if(d<4.1&&(!best||d<best.distance)){
+   // Require a clear ray through the walkable garden, excluding the relic's own pedestal.
+   const end=ray.origin.clone().addScaledVector(ray.direction,d);let blocked=false;
+   for(let k=.12;k<.94;k+=.13){const x=ray.origin.x+(end.x-ray.origin.x)*k,z=ray.origin.z+(end.z-ray.origin.z)*k;if(outdoorState.world.blocks.some(b=>Math.hypot(b.x-GARDEN_SITES[e.id].x,b.z-GARDEN_SITES[e.id].z)>.01&&Math.hypot(x-b.x,z-b.z)<b.r)){blocked=true;break;}}
+   if(!blocked)best={type:'relic',id:e.id,distance:d};
+  }
+ }
+ for(const chest of outdoorState.world.treasure){
+  const p=GARDEN_CHESTS[chest.id],center=new THREE.Vector3(p.x,.49,p.z),d=npcRaySphere(ray.origin,ray.direction,center,.69);
+  if(d<3.8&&(!best||d<best.distance)&&gardenChestRayClear(ray,d,chest.block))best={type:'chest',id:chest.id,distance:d};
+ }
+ return best;
+}
+function gardenFind(id){
+ if(!Number.isInteger(id)||id<0||id>=GARDEN_SITES.length||outdoorState.found.includes(id))return false;
+ outdoorState.found.push(id);outdoorState.found.sort((a,b)=>a-b);
+ xp+=20;if(outdoorState.found.length===GARDEN_SITES.length)points++;
+ save();audioCue('complete');toast(GARDEN_SITES[id].name+' discovered · +20 XP'+(outdoorState.found.length===GARDEN_SITES.length?' · +1 SP':''));
+ return true;
+}
+function gardenInteract(){
+ const t=gardenOutdoorTarget();if(t?.type==='return'){gardenLeave();return;}if(t?.type==='relic'){gardenFind(t.id);gardenUpdateHUD();return;}if(t?.type==='chest'){gardenChestClaim(t.id);gardenUpdateHUD();return;}
+ toast('Aim at a garden sigil, hidden treasure chest, or the emerald return gateway.');
+}
+function gardenButtonMode(active){
+ const ids=['inventory','map','skills','help','unstuck'];
+ if(active){
+  outdoorState.buttons=ids.map(id=>({id,text:$(id).textContent,onclick:$(id).onclick}));
+  $('inventory').onclick=()=>panel('Satchel · Garden visit','<p>Your '+inventory.length+' carried books are safe. Return to the library to shelve or drop them.</p>');
+  $('map').onclick=gardenMap;$('skills').textContent='RETURN';$('skills').onclick=()=>{panel('Return to the archive?','<p>Your discoveries and books are saved.</p><button id="gardenReturn">Return to library</button>');$('gardenReturn').onclick=gardenLeave;};
+  $('help').textContent='GARDEN';$('help').onclick=gardenJournal;$('unstuck').onclick=()=>{gardenSpawn();toast('Returned to the garden gateway.');};
+ }else if(outdoorState.buttons){for(const b of outdoorState.buttons){$(b.id).textContent=b.text;$(b.id).onclick=b.onclick;}outdoorState.buttons=null;}
+}
+function gardenSpawn(){camera.position.set(0,GROUND_EYE,GARDEN_OUTSIDE.spawnZ);yaw=0;pitch=0;camera.rotation.set(pitch,yaw,0);outdoorState.jump=outdoorState.velocity=0;neutralizeArchiveInput();}
+function gardenEnter(){
+ if(outdoorState.active||trialState?.active||floorNow()!==0||upperLevel||stairTravel||ladderTravel||fallingFromBalcony)return false;
+ if(!playerSpotClear(0,GARDEN_PORTAL.returnZ,0))return false;
+ // Build once, before changing any player state. Asset errors leave the library usable.
+ try{if(!outdoorState.world)outdoorState.world=gardenBuildWorld();}catch(e){console.error('Garden startup:',e);toast('The garden gateway could not open. Try again.');return false;}
+ outdoorState.pose={x:0,y:GROUND_EYE,z:GARDEN_PORTAL.returnZ,yaw:0,pitch:0};
+ outdoorState.active=true;outdoorState.time=0;outdoorState.hud=0;
+ close();gardenSpawn();gardenButtonMode(true);
+ for(const id of ['npcQuestHUD','npcBark','adventureNotice','adventurePulse'])$(id).hidden=true;
+ storePlayerPose();gardenUpdateHUD();audioCue('key');toast('Moonbloom Gardens · Explore outside');return true;
+}
+function gardenLeave(){
+ if(!outdoorState.active)return false;
+ const p=outdoorState.pose;outdoorState.active=false;close();gardenButtonMode(false);
+ camera.position.set(p.x,p.y,p.z);yaw=p.yaw;pitch=p.pitch;camera.rotation.set(pitch,yaw,0);
+ upperLevel=stairTravel=ladderTravel=fallingFromBalcony=false;jumpOffset=jumpVelocity=0;neutralizeArchiveInput();
+ storePlayerPose();updateHUD();audioCue('key');toast('Returned to Arcane Archives.');return true;
+}
+function gardenJournal(){
+ const list=GARDEN_SITES.map((p,i)=>'<div class="adventure-card"><b>'+(outdoorState.found.includes(i)?'✓ ':'◇ ')+p.name+'</b><p>'+(outdoorState.found.includes(i)?'Discovered':'Find and activate the glowing sigil')+'</p></div>').join('');
+ panel('Moonbloom Gardens','<p>Explore the gardens freely. Four enchanted landmarks grant 20 XP each; find all four to earn 1 SP.</p><div class="adventure-card"><b>Hidden treasures · '+gardenChestCount()+'/2 opened</b><p>Keys: '+gardenKeyCount()+'/6 · Find two concealed chests among the garden’s secluded paths and stonework. Three keys unlock sprint; all six unlock higher jumping. The chests are not marked on the map.</p></div>'+list+'<button id="gardenOpenMap">Garden atlas</button>');$('gardenOpenMap').onclick=gardenMap;
+}
+function gardenMap(){
+ panel('Moonbloom Gardens · Atlas','<canvas id="mapCanvas" width="420" height="420"></canvas><p>◆ Undiscovered landmark · ✓ Discovered · ◉ Return gateway · ● You</p>');
+ const c=$('mapCanvas').getContext('2d'),pt=(x,z)=>[20+(x+34)/68*380,20+(z+34)/68*380];
+ c.fillStyle='#233829';c.fillRect(0,0,420,420);c.strokeStyle='#648068';c.lineWidth=2;c.strokeRect(30,30,360,360);const [mx,mz]=pt(0,0);
+ c.strokeStyle='#b3a78a';c.lineWidth=14;c.beginPath();c.moveTo(mx,36);c.lineTo(mx,385);c.moveTo(36,mz);c.lineTo(385,mz);c.stroke();c.beginPath();c.arc(mx,mz,41,0,Math.PI*2);c.stroke();
+ c.fillStyle='#469b92';c.beginPath();c.arc(mx,mz,24,0,Math.PI*2);c.fill();
+ c.font='bold 12px system-ui';c.textAlign='center';
+ for(let i=0;i<GARDEN_SITES.length;i++){const p=GARDEN_SITES[i],[x,z]=pt(p.x,p.z);c.fillStyle=outdoorState.found.includes(i)?'#94c49a':'#f7dc91';c.fillText(outdoorState.found.includes(i)?'✓':'◆',x,z);c.fillText(p.name,x,z+16);}
+ const [gx,gz]=pt(0,GARDEN_OUTSIDE.z);c.fillStyle='#9affcd';c.fillText('◉ Library',gx,gz);
+ const [x,z]=pt(camera.position.x,camera.position.z);c.fillStyle='#ffe69e';c.beginPath();c.arc(x,z,5,0,Math.PI*2);c.fill();c.strokeStyle='#ffe69e';c.lineWidth=2;c.beginPath();c.moveTo(x,z);c.lineTo(x-Math.sin(yaw)*15,z-Math.cos(yaw)*15);c.stroke();
+}
+function gardenUpdateHUD(){
+ archiveHudText('objective','🌿 Moonbloom Gardens · '+outdoorState.found.length+'/4 landmarks');
+ const p=gardenNearest(),target=p||{x:0,z:GARDEN_OUTSIDE.z,name:'Return gateway',d:Math.hypot(camera.position.x,camera.position.z-GARDEN_OUTSIDE.z)};
+ archiveHudText('adventureHUD','◇ '+adventureBearing(target.x,target.z)+' '+target.name+' · '+target.d.toFixed(1)+'m');
+ archiveHudText('carry','Keys '+gardenKeyCount()+'/6 · Chests '+gardenChestCount()+'/2');
+ archiveHudText('xp',xpAvailable()+' / '+xp+' · Lv'+levelNow());archiveHudText('points',points);
+ const aim=$('panel').style.display==='block'?null:gardenOutdoorTarget();
+ archiveHudText('hint',aim?.type==='chest'?(GARDEN_CHESTS[aim.id].title+(chests.has(aim.id)?' · Already opened':' · '+gardenKeyCount()+'/'+GARDEN_CHESTS[aim.id].need+' keys')):aim?.type==='return'?'Walk through or enter the library gateway':aim?.type==='relic'?'Activate the '+GARDEN_SITES[aim.id].name+' sigil':'Explore the gardens · MAP shows landmarks');
+ archiveHudText('act',aim?.type==='chest'?(chests.has(aim.id)?'INSPECT':gardenKeyCount()>=GARDEN_CHESTS[aim.id].need?'OPEN CHEST':'LOCKED CHEST'):aim?.type==='return'?'ENTER LIBRARY':aim?.type==='relic'?'DISCOVER':'INTERACT');
+}
+function gardenLibraryMap(ctx,floor){
+ if(floor!==0)return;const [x,z]=mapXY(0,GARDEN_PORTAL.z);ctx.fillStyle='#83ffba';ctx.beginPath();ctx.arc(x,z,6,0,Math.PI*2);ctx.fill();ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('GARDEN',x,z-9);ctx.textAlign='start';
+}
+function gardenStep(dt,now){
+ const s=outdoorState,w=s.world;camera.rotation.set(pitch,yaw,0);
+ if($('panel').style.display!=='block'){
+  let x=jx+(keysDown.KeyD?1:0)-(keysDown.KeyA?1:0),z=-jy+(keysDown.KeyW?1:0)-(keysDown.KeyS?1:0);
+  const len=Math.hypot(x,z);if(len>1){x/=len;z/=len;}
+  const speed=(chests.has(0)?4.4:3.1)*(1+Math.min(.2,(levelNow()-1)*.015))*(1+.15*swiftRank())*(keysDown.ShiftLeft?1.4:1)*dt;
+  const dx=(Math.cos(yaw)*x-Math.sin(yaw)*z)*speed,dz=(-Math.sin(yaw)*x-Math.cos(yaw)*z)*speed,old={x:camera.position.x,z:camera.position.z};
+  if(gardenWalkable(old.x+dx,old.z,w.blocks))camera.position.x+=dx;
+  if(gardenWalkable(camera.position.x,old.z+dz,w.blocks))camera.position.z+=dz;
+  if(s.jump<.15&&gardenCross(old,camera.position,GARDEN_OUTSIDE.z)){gardenLeave();return;}
+  if(jumpQueued&&s.jump<=.001){s.velocity=gardenJumpLaunch();s.jump=.01;}jumpQueued=false;
+  if(s.jump>0||s.velocity>0){s.velocity-=13.5*dt;s.jump=Math.max(0,s.jump+s.velocity*dt);if(!s.jump)s.velocity=0;}
+  camera.position.y=GROUND_EYE+s.jump;
+  audioFrame(now/1000,len>.15,false);
+ }else{jumpQueued=false;audioFrame(now/1000,false,false);}
+ s.time+=dt;w.gate.energy.uniforms.uTime.value=s.time;w.waterMat.uniforms.uTime.value=s.time;
+ for(const r of w.relics){const found=s.found.includes(r.id);r.gem.visible=r.orbit.visible=r.orbit2.visible=!found;r.gem.position.y=1.55+Math.sin(s.time*1.9+r.id)*.17;r.gem.rotation.y=s.time*.85;r.orbit.rotation.set(.45,s.time*.8,s.time*.3);r.orbit2.rotation.set(s.time*.6,1.15,s.time*.43);}
+ for(const chest of w.treasure){const target=chests.has(chest.id)?1:0;chest.open+=(target-chest.open)*Math.min(1,dt*5);chest.hinge.rotation.x=1.93*chest.open;chest.seal.visible=chest.open<.25;}
+ w.sky.position.copy(camera.position);camera.updateMatrixWorld();
+ s.hud+=dt;if(s.hud>.10){s.hud=0;gardenUpdateHUD();}
+ renderer.render(w.scene,camera);
+}
+// END MOONBLOOM GARDENS
+
+
 
 
 
@@ -5076,7 +5446,7 @@ let prev=performance.now(),hudTick=0;
 function loop(now){
  requestAnimationFrame(loop);
  if(archiveFramePaused(document.hidden,archiveContextLost)){prev=now;return;}
- const frameMs=now-prev;const dt=Math.max(0,Math.min(.05,frameMs/1000));prev=now;if(trialState.active){audioFrame(now/1000,false,false);trialTick(dt);return;}if(archiveQualitySample(archiveQuality,frameMs))archiveApplyQuality();audioFrame(now/1000,$('panel').style.display!=='block'&&(Math.abs(jx)+Math.abs(jy)>.15||keysDown.KeyW||keysDown.KeyA||keysDown.KeyS||keysDown.KeyD),magnetRank()>0&&magnetCycleActive&&inventory.length<satchelLimit());
+ const frameMs=now-prev;const dt=Math.max(0,Math.min(.05,frameMs/1000));prev=now;if(trialState.active){audioFrame(now/1000,false,false);trialTick(dt);return;}if(archiveQualitySample(archiveQuality,frameMs))archiveApplyQuality();if(outdoorState.active){gardenStep(dt,now);return;}gardenLibraryGate.energy.uniforms.uTime.value=now/1000;audioFrame(now/1000,$('panel').style.display!=='block'&&(Math.abs(jx)+Math.abs(jy)>.15||keysDown.KeyW||keysDown.KeyA||keysDown.KeyS||keysDown.KeyD),magnetRank()>0&&magnetCycleActive&&inventory.length<satchelLimit());
  const fairyReaction=animateFairy(now/1000);camera.rotation.set(pitch+fairyReaction.pitch,yaw+fairyReaction.yaw,fairyReaction.roll);
  if($('panel').style.display!=='block'){
   let x=jx+(keysDown.KeyD?1:0)-(keysDown.KeyA?1:0);
@@ -5092,11 +5462,13 @@ function loop(now){
    if(upperLevel&&!stairTravel&&!ladderTravel&&!fallingFromBalcony&&Math.abs(a)<19.6&&Math.abs(b)<22.8&&!onStairs&&!bridgeZone(a,b)){if(jumpOffset>.48&&jumpVelocity!==0){fallingFromBalcony=true;}else return false;}
    if(stairTravel&&!onStairs&&!bridgeZone(a,b))return false;
    // Wall shelving collision, while allowing approach to shelf faces.
+   if(!upperLevel&&!stairTravel&&gardenDoorBlocks(a,b,GARDEN_PORTAL.z))return false;
    return !archiveShelfCollision(a,b,Number(upperLevel||stairTravel&&camera.position.z<=STAIR_TOP));
   }
   const nx=oldX+dx,nz=oldZ+dz;
   if(can(nx,oldZ))camera.position.x=nx;
   if(can(camera.position.x,nz))camera.position.z=nz;
+  if(!upperLevel&&!stairTravel&&!ladderTravel&&!fallingFromBalcony&&jumpOffset<.15&&gardenCross({x:oldX,z:oldZ},camera.position,GARDEN_PORTAL.z)){if(gardenEnter())return;}
   if(!upperLevel&&!stairTravel&&!ladderTravel&&!fallingFromBalcony&&jumpOffset<.15&&trialCrossing({x:oldX,z:oldZ},camera.position)){trialEnter();if(trialState.active)return;}
   const stairSide=Math.abs(Math.abs(camera.position.x)-16.8)<1.85;
   const onStairs=stairSide&&camera.position.z>=STAIR_TOP&&camera.position.z<=STAIR_BOTTOM;
@@ -5118,7 +5490,7 @@ function loop(now){
    if(!upperLevel&&z>0){ladderTravel=true;upperLevel=true;toast('Climbed to the balcony')}
    else if(upperLevel&&z<0){ladderTravel=true;upperLevel=false;toast('Descended to the hall')}
   }
-  if(jumpQueued&&jumpOffset<=.001&&!fallingFromBalcony){jumpVelocity=5.2;jumpOffset=.01;}jumpQueued=false;
+  if(jumpQueued&&jumpOffset<=.001&&!fallingFromBalcony){jumpVelocity=gardenJumpLaunch();jumpOffset=.01;}jumpQueued=false;
   if(jumpOffset>0||jumpVelocity>0){jumpVelocity-=13.5*dt;jumpOffset=Math.max(0,jumpOffset+jumpVelocity*dt);if(jumpOffset===0)jumpVelocity=0;}
   if(fallingFromBalcony){upperLevel=false;stairTravel=false;ladderTravel=false;jumpVelocity=Math.min(jumpVelocity,-.1);jumpOffset=Math.max(0,jumpOffset+(jumpVelocity-=12*dt)*dt);if(jumpOffset===0)fallingFromBalcony=false;}
   const onStairSlope=Math.abs(Math.abs(camera.position.x)-16.8)<1.85&&camera.position.z>STAIR_TOP&&camera.position.z<STAIR_BOTTOM;
